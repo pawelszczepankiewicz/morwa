@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/campfire.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/light.png" id="2_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fire"]
+size = Vector2(30, 14)
+
+[node name="Campfire" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="Flame" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -13)
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -8)
+color = Color(1, 0.62, 0.32, 1)
+texture = ExtResource("2_light")
+texture_scale = 2.0
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fire")

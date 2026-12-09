@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/light.png" id="2_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_post"]
+size = Vector2(6, 4)
+
+[node name="Lantern" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(11, -34)
+color = Color(1, 0.8, 0.45, 1)
+texture = ExtResource("2_light")
+texture_scale = 1.6
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_post")
