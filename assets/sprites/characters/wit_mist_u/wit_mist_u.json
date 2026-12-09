@@ -1,0 +1,35 @@
+{
+ "frame_size": [
+  128,
+  120
+ ],
+ "anchor": [
+  64,
+  84
+ ],
+ "columns": 8,
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "rows": {
+    "down": 0,
+    "right": 1,
+    "up": 2,
+    "left": 3
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 11,
+   "loop": true,
+   "rows": {
+    "down": 4,
+    "right": 5,
+    "up": 6,
+    "left": 7
+   }
+  }
+ }
+}

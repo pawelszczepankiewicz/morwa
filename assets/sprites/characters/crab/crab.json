@@ -1,0 +1,79 @@
+{
+ "frame_size": [
+  96,
+  80
+ ],
+ "anchor": [
+  48,
+  46
+ ],
+ "columns": 6,
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "rows": {
+    "down": 0,
+    "right": 1,
+    "up": 2,
+    "left": 3
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "rows": {
+    "down": 4,
+    "right": 5,
+    "up": 6,
+    "left": 7
+   }
+  },
+  "warn": {
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "rows": {
+    "down": 8,
+    "right": 9,
+    "up": 10,
+    "left": 11
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "rows": {
+    "down": 12,
+    "right": 13,
+    "up": 14,
+    "left": 15
+   }
+  },
+  "hit": {
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "rows": {
+    "down": 16,
+    "right": 17,
+    "up": 18,
+    "left": 19
+   }
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "rows": {
+    "down": 20,
+    "right": 21,
+    "up": 22,
+    "left": 23
+   }
+  }
+ }
+}

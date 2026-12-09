@@ -1,0 +1,101 @@
+{
+ "frame_size": [
+  128,
+  120
+ ],
+ "anchor": [
+  64,
+  84
+ ],
+ "columns": 8,
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "rows": {
+    "down": 0,
+    "right": 1,
+    "up": 2,
+    "left": 3
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "rows": {
+    "down": 4,
+    "right": 5,
+    "up": 6,
+    "left": 7
+   }
+  },
+  "sit": {
+   "frames": 4,
+   "fps": 3,
+   "loop": true,
+   "rows": {
+    "down": 8,
+    "right": 9,
+    "up": 10,
+    "left": 11
+   }
+  },
+  "sleep": {
+   "frames": 2,
+   "fps": 2,
+   "loop": true,
+   "rows": {
+    "down": 12,
+    "right": 13,
+    "up": 14,
+    "left": 15
+   }
+  },
+  "work": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "rows": {
+    "down": 16,
+    "right": 17,
+    "up": 18,
+    "left": 19
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "rows": {
+    "down": 20,
+    "right": 21,
+    "up": 22,
+    "left": 23
+   }
+  },
+  "hit": {
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "rows": {
+    "down": 24,
+    "right": 25,
+    "up": 26,
+    "left": 27
+   }
+  },
+  "knocked": {
+   "frames": 5,
+   "fps": 9,
+   "loop": false,
+   "rows": {
+    "down": 28,
+    "right": 29,
+    "up": 30,
+    "left": 31
+   }
+  }
+ }
+}

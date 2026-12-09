@@ -1,0 +1,57 @@
+{
+ "frame_size": [
+  128,
+  120
+ ],
+ "anchor": [
+  64,
+  84
+ ],
+ "columns": 8,
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "rows": {
+    "down": 0,
+    "right": 1,
+    "up": 2,
+    "left": 3
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "rows": {
+    "down": 4,
+    "right": 5,
+    "up": 6,
+    "left": 7
+   }
+  },
+  "work": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "rows": {
+    "down": 8,
+    "right": 9,
+    "up": 10,
+    "left": 11
+   }
+  },
+  "hit": {
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "rows": {
+    "down": 12,
+    "right": 13,
+    "up": 14,
+    "left": 15
+   }
+  }
+ }
+}
