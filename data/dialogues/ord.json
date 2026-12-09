@@ -1,0 +1,201 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "flag",
+     "ord_dead_told"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Słyszałem dzwon z Wieży. Jeden raz, za mnie. Ładnie bił."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Ani kroku! …To nie barwy Wieży. Kto cię przysłał?"
+    ],
+    [
+     "hero",
+     "Wacław. Szuka ciała."
+    ],
+    [
+     "npc",
+     "To niech szuka. Jedno mu zostawiłem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Kto leży na plaży?",
+     "goto": "who",
+     "once": true
+    },
+    {
+     "text": "Przed czym uciekłeś?",
+     "goto": "why",
+     "if": [
+      [
+       "!flag",
+       "ord_talked"
+      ]
+     ]
+    },
+    {
+     "text": "Powiem, że nie żyjesz.",
+     "goto": "promise",
+     "if": [
+      [
+       "quest",
+       "kusznik",
+       "running"
+      ],
+      [
+       "flag",
+       "ord_talked"
+      ],
+      [
+       "!flag",
+       "ord_promise"
+      ]
+     ]
+    },
+    {
+     "text": "Wracasz ze mną do Wieży.",
+     "goto": "no",
+     "once": true
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "who": {
+   "say": [
+    [
+     "npc",
+     "Marynarz. Morze go oddało, a ja pożyczyłem mu płaszcz i imię."
+    ],
+    [
+     "npc",
+     "Jemu już wszystko jedno. Mnie jeszcze nie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "why": {
+   "say": [
+    [
+     "npc",
+     "Trzy noce temu stałem na głowie Grobli. Wysoka woda, mgła. I łódź. Bez światła."
+    ],
+    [
+     "npc",
+     "Dwóch w kapturach podało komendantowi skrzynkę. Tak jak piekarz podaje chleb. Jakby robili to co miesiąc."
+    ],
+    [
+     "npc",
+     "A on spojrzał w górę. Prosto na mnie. I nic nie powiedział."
+    ],
+    [
+     "hero",
+     "To chyba dobrze."
+    ],
+    [
+     "npc",
+     "Halbor zawsze coś mówi. Jak nie mówi nic, to znaczy, że już postanowił."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ord_talked"
+    ],
+    [
+     "quest_entry",
+     "kusznik",
+     "Ord żyje. Uciekł, bo widział, jak nocą łódź z lądu oddaje Halborowi skrzynkę. Podłożył na plaży obce ciało. Mogę powiedzieć Wacławowi prawdę – albo że Ord nie żyje."
+    ]
+   ],
+   "goto": "start"
+  },
+  "promise": {
+   "say": [
+    [
+     "npc",
+     "Zrobiłbyś to? …Dlaczego?"
+    ],
+    [
+     "hero",
+     "Bo mnie też ktoś woli martwego."
+    ],
+    [
+     "narr",
+     "Ord wyciąga zza pazuchy złożoną kartkę."
+    ],
+    [
+     "npc",
+     "Spisałem, co widziałem. Jak mnie znajdą, niech chociaż papier ucieknie."
+    ],
+    [
+     "npc",
+     "A jak kiedyś będziesz na Grobli w złym miejscu i o złej porze… patrz na mury."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "zeznanie_orda",
+     1
+    ],
+    [
+     "flag",
+     "ord_promise"
+    ],
+    [
+     "xp",
+     150
+    ]
+   ],
+   "goto": "start"
+  },
+  "no": {
+   "say": [
+    [
+     "npc",
+     "W worku. Innej drogi nie ma."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Nie było mnie tu. Ciebie też nie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Nie strzelam. Jeszcze."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

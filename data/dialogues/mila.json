@@ -1,0 +1,520 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "quest",
+     "paczka",
+     "done"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "O, mój słowny kurier."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "quest",
+     "paczka",
+     "failed"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Ty znowu. Trzymaj ręce przy sobie."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Tylko nie krzycz. Wszyscy tu krzyczą."
+    ],
+    [
+     "npc",
+     "Mila. Mówią na mnie Haczyk, bo rzeczy same mi się przyczepiają."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Dlaczego Haczyk?",
+     "goto": "why",
+     "once": true
+    },
+    {
+     "text": "Masz dla mnie zadanie?",
+     "goto": "job",
+     "if": [
+      [
+       "quest",
+       "paczka",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Kostek dostał paczkę.",
+     "goto": "job_done",
+     "if": [
+      [
+       "quest",
+       "paczka",
+       "running"
+      ],
+      [
+       "flag",
+       "paczka_delivered"
+      ],
+      [
+       "!flag",
+       "paczka_opened"
+      ]
+     ]
+    },
+    {
+     "text": "O tej paczce…",
+     "goto": "job_fail",
+     "if": [
+      [
+       "quest",
+       "paczka",
+       "running"
+      ],
+      [
+       "flag",
+       "paczka_opened"
+      ],
+      [
+       "!flag",
+       "mila_betrayed"
+      ]
+     ]
+    },
+    {
+     "text": "O tej paczce…",
+     "goto": "job_betrayed",
+     "if": [
+      [
+       "quest",
+       "paczka",
+       "running"
+      ],
+      [
+       "flag",
+       "mila_betrayed"
+      ]
+     ]
+    },
+    {
+     "text": "Straż zabrała mi paczkę.",
+     "goto": "job_lost",
+     "if": [
+      [
+       "quest",
+       "paczka",
+       "running"
+      ],
+      [
+       "flag",
+       "paczka_lost"
+      ]
+     ]
+    },
+    {
+     "text": "Co sądzisz o Kostku?",
+     "goto": "op_kostek",
+     "once": true
+    },
+    {
+     "text": "Naucz mnie otwierać zamki.",
+     "goto": "teach"
+    },
+    {
+     "text": "Jagna mówiła o mapie Oskolma.",
+     "goto": "maps",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ]
+     ],
+     "once": true
+    },
+    {
+     "text": "Widziałaś, jak Jagna pływa do floty?",
+     "goto": "fleet",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "!flag",
+       "mila_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Widziałaś, jak Jagna pływa do floty?",
+     "goto": "fleet_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "mila_saw"
+      ],
+      [
+       "flag",
+       "sojusz_jagna_no"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "why": {
+   "say": [
+    [
+     "npc",
+     "Bo jak coś leży źle, to się zaczepia. O mnie."
+    ],
+    [
+     "npc",
+     "Twoja sakiewka na przykład leży bardzo źle. Spokojnie, żartuję. Prawie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job": {
+   "say": [
+    [
+     "npc",
+     "Mam paczkę dla Kostka w Przystani. Zanieś mu ją i nie zaglądaj do środka."
+    ],
+    [
+     "npc",
+     "Zobaczę, czy umiesz nie zaglądać. To rzadka umiejętność."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zaniosę.",
+     "goto": "job_accept"
+    },
+    {
+     "text": "Nie jestem posłańcem.",
+     "goto": "start"
+    }
+   ]
+  },
+  "job_accept": {
+   "do": [
+    [
+     "give",
+     "paczka_mili",
+     1
+    ],
+    [
+     "quest_start",
+     "paczka",
+     "Mila Haczyk dała mi paczkę dla Kostka w Przystani. Mam do niej nie zaglądać."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Pieczęć jest woskowa. Woskowe pieczęcie bardzo łatwo się łamią. Tak tylko mówię."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_done": {
+   "do": [
+    [
+     "quest_done",
+     "paczka",
+     "Paczka doszła cała. Mila poprze mnie u Jagny.",
+     "Paczka doszła cała. Mila jest zadowolona."
+    ],
+    [
+     "xp",
+     250
+    ],
+    [
+     "flag",
+     "support_mila"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Pieczęć cała, Kostek zadowolony. Dobrze."
+    ],
+    [
+     "npc",
+     "Masz mój głos u Jagny. A jak kiedyś zechcesz się nauczyć otwierać zamki – wróć.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Umiesz dotrzymać słowa, choć nie jesteś nasz. Jak kiedyś zechcesz się nauczyć otwierać zamki – wróć.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_fail": {
+   "do": [
+    [
+     "quest_fail",
+     "paczka",
+     "Mila wie, że otworzyłem paczkę. Nie poprze mnie u Jagny."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Czuć od ciebie ciekawość. I czarną sól."
+    ],
+    [
+     "npc",
+     "Nie ma mnie dla ciebie. Szukaj poparcia gdzie indziej."
+    ]
+   ],
+   "goto": "end"
+  },
+  "op_kostek": {
+   "say": [
+    [
+     "npc",
+     "Kostek sprzedałby własną matkę, gdyby dało się ją zważyć."
+    ],
+    [
+     "npc",
+     "Ale płaci w terminie. Na Morwie to cecha świętych."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Pilnuj kieszeni. Ja bym pilnowała."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Śpię z nożem pod poduszką. Chcesz sprawdzić, które z nas szybciej się budzi?"
+    ]
+   ],
+   "goto": "end"
+  },
+  "teach": {
+   "say": [
+    [
+     "npc",
+     "Zamek to taki uparty człowiek. Trzeba wiedzieć, kiedy pchnąć, a kiedy odpuścić."
+    ],
+    [
+     "npc",
+     "Lewo, prawo – słuchaj, jak klika. Pomylisz się, zaczynasz od nowa. Za bardzo się pomylisz – wytrych pęka."
+    ]
+   ],
+   "do": [
+    [
+     "teach"
+    ]
+   ],
+   "goto": "end"
+  },
+  "maps": {
+   "say": [
+    [
+     "npc",
+     "Starzec śpi od drugiej do szóstej. W dzień siedzi przy ogniu i gapi się w mgłę."
+    ],
+    [
+     "npc",
+     "Łowca kładzie się przed północą, dziewczyna od kamieni zaraz po. Między drugą a piątą w Kręgach nikt nie patrzy."
+    ],
+    [
+     "npc",
+     "Zdejmiesz skórę, to rano wszyscy będą wiedzieć, że ktoś był."
+    ],
+    [
+     "npc",
+     "Ale ty jesteś kartograf, nie? Ty możesz popatrzeć trochę dłużej."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "kradziez_map",
+     "Mila: między drugą a piątą w nocy w Kamiennych Kręgach wszyscy śpią. Zdjętą skórę zauważą rano. Ale kartograf może mapę przerysować – jeśli ma czym."
+    ]
+   ],
+   "goto": "start"
+  },
+  "fleet": {
+   "say": [
+    [
+     "npc",
+     "Trzy noce temu. Wzięła małą łódź, a wróciła bez mapy."
+    ],
+    [
+     "npc",
+     "Myślała, że śpię. Ja nigdy nie śpię, kiedy ktoś wiosłuje cicho."
+    ],
+    [
+     "npc",
+     "Jak pójdziesz z tym do Teo, pójdę z tobą. Na łodzi z kości nie ma dla mnie miejsca. Sprawdziłam."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "mila_saw"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Mila widziała, jak Jagna płynęła nocą do floty i wróciła bez mapy. Pójdzie ze mną do Teo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "fleet_s": {
+   "say": [
+    [
+     "npc",
+     "Trzy noce temu. Wzięła małą łódź, a wróciła bez mapy."
+    ],
+    [
+     "npc",
+     "Myślała, że śpię. Ja nigdy nie śpię, kiedy ktoś wiosłuje cicho."
+    ],
+    [
+     "npc",
+     "Jak pójdziesz z tym do Teo, pójdę z tobą. Na łodzi z kości nie ma dla mnie miejsca."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "mila_saw"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Mila widziała, jak Jagna pływała nocą do floty. Pójdzie ze mną do Teo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_betrayed": {
+   "say": [
+    [
+     "npc",
+     "Nie kończ. Wiem, kto, komu i za ile."
+    ],
+    [
+     "npc",
+     "Trzydzieści bursztynów. Myślałam, że jestem warta więcej."
+    ]
+   ],
+   "do": [
+    [
+     "quest_fail",
+     "paczka",
+     "Mila wie, że ją wydałem. Nie poprze mnie u Jagny."
+    ]
+   ],
+   "goto": "end"
+  },
+  "job_lost": {
+   "say": [
+    [
+     "npc",
+     "Wiem. Wacław od rana chodzi dumny jak kogut."
+    ],
+    [
+     "npc",
+     "Ale ja siedzę tutaj, a nie w Wieży. Czyli nie powiedziałeś, od kogo."
+    ],
+    [
+     "npc",
+     "Sól jest tania. Zamknięta gęba nie. Masz mój głos u Jagny.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Sól jest tania. Zamknięta gęba nie. Zapamiętam.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "do": [
+    [
+     "quest_done",
+     "paczka",
+     "Straciłem paczkę, ale nie wydałem Mili. Poprze mnie u Jagny.",
+     "Straciłem paczkę, ale nie wydałem Mili."
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "flag",
+     "support_mila"
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

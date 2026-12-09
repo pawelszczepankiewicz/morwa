@@ -1,0 +1,474 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Psst. Ty. Nowy. Wyglądasz jak ktoś, kto potrzebuje rzeczy. A ja mam rzeczy."
+    ],
+    [
+     "npc",
+     "Kostek. Handluję wszystkim, co morze wyrzuci, a Strażnicy nie zdążą zarekwirować."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Pokaż, co masz.",
+     "goto": "trade"
+    },
+    {
+     "text": "Skąd bierzesz towar?",
+     "goto": "goods",
+     "once": true
+    },
+    {
+     "text": "Masz dla mnie jakąś robotę?",
+     "goto": "job",
+     "if": [
+      [
+       "quest",
+       "kosci",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam twoje kości.",
+     "goto": "job_done",
+     "if": [
+      [
+       "quest",
+       "kosci",
+       "running"
+      ],
+      [
+       "has",
+       "kosc_topielca",
+       5
+      ]
+     ]
+    },
+    {
+     "text": "Ile kości jeszcze potrzebujesz?",
+     "goto": "job_progress",
+     "if": [
+      [
+       "quest",
+       "kosci",
+       "running"
+      ],
+      [
+       "!has",
+       "kosc_topielca",
+       5
+      ]
+     ]
+    },
+    {
+     "text": "Co sądzisz o Strażnikach?",
+     "goto": "op_guards",
+     "once": true
+    },
+    {
+     "text": "Mam paczkę od Mili.",
+     "goto": "paczka",
+     "if": [
+      [
+       "has",
+       "paczka_mili",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Jagny?",
+     "goto": "support_yes",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "proba_wrakarzy",
+       "running"
+      ],
+      [
+       "flag",
+       "support_kostek"
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Jagny?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_wrakarzy",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_kostek"
+      ]
+     ]
+    },
+    {
+     "text": "Odpływ przyjdzie cztery dni wcześniej.",
+     "goto": "ebb_tell",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "done"
+      ],
+      [
+       "!flag",
+       "ebb_told_kostek"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "trade": {
+   "say": [
+    [
+     "npc",
+     "Tylko nie macaj towaru, jeśli nie płacisz."
+    ]
+   ],
+   "do": [
+    [
+     "trade"
+    ]
+   ],
+   "goto": "end"
+  },
+  "goods": {
+   "say": [
+    [
+     "npc",
+     "Statki się rozbijają. Rafy są ostre, a nocą ktoś czasem zapala nie tę latarnię, co trzeba."
+    ],
+    [
+     "npc",
+     "Ja tylko sprzedaję. Ręce mam czyste. Prawie."
+    ],
+    [
+     "npc",
+     "Mam nawet papier i atrament. Nikt tu nie umie pisać, więc tanio. No, prawie tanio."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job": {
+   "say": [
+    [
+     "npc",
+     "Kości topielców. Przynieś mi pięć. Nie pytaj po co."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Po co ci kości?",
+     "goto": "job_why",
+     "once": true
+    },
+    {
+     "text": "Załatwione.",
+     "goto": "job_accept"
+    },
+    {
+     "text": "Nie teraz.",
+     "goto": "start"
+    }
+   ]
+  },
+  "job_why": {
+   "say": [
+    [
+     "npc",
+     "Mówiłem, nie pytaj. No dobra: mielę je na proszek i sprzedaję Strażnikom jako lek na ból zębów."
+    ],
+    [
+     "hero",
+     "I działa?"
+    ],
+    [
+     "npc",
+     "Nie wiem. Ale nikt jeszcze nie wrócił, żeby się poskarżyć."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Załatwione.",
+     "goto": "job_accept"
+    },
+    {
+     "text": "Nie teraz.",
+     "goto": "start"
+    }
+   ]
+  },
+  "job_accept": {
+   "do": [
+    [
+     "quest_start",
+     "kosci",
+     "Kostek chce pięciu kości topielca. Mieli je na „lekarstwo” dla Strażników. Wolę nie wiedzieć więcej."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Wiedziałem, że się dogadamy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_progress": {
+   "say": [
+    [
+     "npc",
+     "Pięć to pięć. Umiesz liczyć do pięciu? To licz dalej."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_done": {
+   "do": [
+    [
+     "take",
+     "kosc_topielca",
+     5
+    ],
+    [
+     "quest_done",
+     "kosci",
+     "Oddałem Kostkowi pięć kości topielca. Strażników niedługo przestaną boleć zęby."
+    ],
+    [
+     "xp",
+     150
+    ],
+    [
+     "give",
+     "bursztyn",
+     40
+    ],
+    [
+     "flag",
+     "support_kostek"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Piękne. Jeszcze pachną morzem. Masz, czterdzieści bursztynów, jak się umawialiśmy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Wróć z pełniejszą sakiewką."
+    ]
+   ],
+   "goto": "end"
+  },
+  "op_guards": {
+   "say": [
+    [
+     "npc",
+     "Blaszaki z Wieży? Biorą myto od powietrza, którym oddychasz."
+    ],
+    [
+     "npc",
+     "Ale płacą za mój proszek na zęby, więc kocham ich jak braci. Biednych, głupich braci."
+    ]
+   ],
+   "goto": "start"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Kradną?! Gdzie?! …A, to ty."
+    ],
+    [
+     "npc",
+     "Sklep zamknięty. Przyjdź, jak słońce wstanie. I nie dotykaj kieszeni."
+    ]
+   ],
+   "goto": "end"
+  },
+  "paczka": {
+   "do": [
+    [
+     "take",
+     "paczka_mili",
+     1
+    ],
+    [
+     "flag",
+     "paczka_delivered"
+    ],
+    [
+     "quest_entry",
+     "paczka",
+     "Oddałem paczkę Kostkowi. Mogę wrócić do Mili."
+    ],
+    [
+     "give",
+     "bursztyn",
+     15
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Od Mili? Pieczęć cała… No proszę, uczciwy kurier. Ginący gatunek."
+    ],
+    [
+     "npc",
+     "Masz piętnaście za fatygę."
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_yes": {
+   "say": [
+    [
+     "npc",
+     "Już to zrobiłem, kiedy przyniosłeś kości. Dobry dostawca to skarb."
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Przynieś mi te kości topielców, to pogadamy o poparciu. Interes to interes."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ebb_tell": {
+   "say": [
+    [
+     "npc",
+     "Cztery dni? Skąd to masz?"
+    ],
+    [
+     "hero",
+     "Zmierzyłem wodę przy starych Znakach. Tobiasz policzył."
+    ],
+    [
+     "npc",
+     "Taka wieść jest warta więcej niż bursztyn. Dam ci sto, a sprzedam za tysiąc."
+    ],
+    [
+     "npc",
+     "Po kawałku. Każdemu z osobna, i każdemu w tajemnicy."
+    ],
+    [
+     "hero",
+     "Do wieczora będzie wiedziała cała wyspa."
+    ],
+    [
+     "npc",
+     "Do wieczora? Do obiadu."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ebb_told_kostek"
+    ],
+    [
+     "flag",
+     "ebb_public"
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ],
+    [
+     "quest_entry",
+     "wiesc",
+     "Sprzedałem wieść Kostkowi za sto bursztynu. Do obiadu będzie wiedziała cała wyspa."
+    ]
+   ],
+   "goto": "wiesc_close"
+  },
+  "wiesc_close": {
+   "branch": [
+    {
+     "if": [
+      [
+       "quest",
+       "wiesc",
+       "running"
+      ]
+     ],
+     "goto": "wiesc_done"
+    }
+   ],
+   "goto": "start"
+  },
+  "wiesc_done": {
+   "do": [
+    [
+     "quest_done",
+     "wiesc",
+     "Powiedziałem. Teraz to już nie tylko moja tajemnica – i nie tylko mój kłopot."
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  }
+ },
+ "greet": [
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Nocą ceny są wyższe. Ryzyko zawodowe."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "quest",
+     "kosci",
+     "done"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "O, mój ulubiony dostawca kości."
+    ]
+   ]
+  }
+ ]
+}

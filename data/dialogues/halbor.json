@@ -1,0 +1,1510 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "flag",
+     "halbor_distrust"
+    ],
+    [
+     "faction",
+     "straznicy"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Strażniku. Jeszcze strażniku."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "flag",
+     "zlodziej_straznicy"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Złodziej śmie pokazywać mi się na oczy? Mów szybko i wynoś się."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "flag",
+     "intruz_halbor"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Myszkowałeś w mojej kwaterze. Drugi raz nie będę taki miły."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "straznicy"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Strażniku."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "wrakarze"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Śmierdzisz smołą z wraków. Czego?"
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "flag",
+     "mapa_stolen"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Ktoś był w mojej skrzyni. Jak się dowiem kto, Grobla będzie miała nowy kamień."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Wygnaniec w mojej Wieży. Albo przyszedłeś służyć, albo kraść. Które?"
+    ],
+    [
+     "hero",
+     "Rozglądam się."
+    ],
+    [
+     "npc",
+     "Rozglądaj się szybko. Halbor, komendant Strażników Grobli. To ja decyduję, kto przejdzie, kiedy morze odejdzie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Czym właściwie jest Grobla?",
+     "goto": "grobla",
+     "once": true
+    },
+    {
+     "text": "Ile kosztuje przejście?",
+     "goto": "pass",
+     "once": true
+    },
+    {
+     "text": "Chcę wstąpić do Strażników.",
+     "goto": "join",
+     "if": [
+      [
+       "quest",
+       "proba_straznikow",
+       "none"
+      ],
+      [
+       "no_faction"
+      ],
+      [
+       "!flag",
+       "zlodziej_straznicy"
+      ]
+     ]
+    },
+    {
+     "text": "Mam poparcie Broga, Wacława i Kamienia.",
+     "goto": "night",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "proba_straznikow",
+       "running"
+      ],
+      [
+       "flag",
+       "support_brog"
+      ],
+      [
+       "flag",
+       "support_waclaw"
+      ],
+      [
+       "flag",
+       "support_kamien"
+      ]
+     ]
+    },
+    {
+     "text": "Topielce nie żyją. Mury stoją.",
+     "goto": "gate",
+     "if": [
+      [
+       "quest",
+       "proba_straznikow",
+       "running"
+      ],
+      [
+       "flag",
+       "defense_done"
+      ],
+      [
+       "no_faction"
+      ]
+     ]
+    },
+    {
+     "text": "Byłem na królewskim wraku.",
+     "goto": "wrak",
+     "if": [
+      [
+       "quest",
+       "krolewski_wrak",
+       "running"
+      ],
+      [
+       "flag",
+       "opened_c_krolewski_wrak"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ]
+     ]
+    },
+    {
+     "text": "Topielce w królewskich zbrojach, komendancie.",
+     "goto": "patrol",
+     "if": [
+      [
+       "quest",
+       "patrol",
+       "running"
+      ],
+      [
+       "flag",
+       "patrol_reported"
+      ]
+     ]
+    },
+    {
+     "text": "Odpływ przyjdzie cztery dni wcześniej.",
+     "goto": "ebb_tell",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "done"
+      ],
+      [
+       "!flag",
+       "ebb_told_halbor"
+      ]
+     ]
+    },
+    {
+     "text": "Masz dla mnie rozkazy, komendancie?",
+     "goto": "order_offer",
+     "if": [
+      [
+       "chapter",
+       3
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "quest",
+       "patrol",
+       "done"
+      ],
+      [
+       "quest",
+       "rozkaz_z_ladu",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam skrzynkę z łodzi.",
+     "goto": "order_box",
+     "if": [
+      [
+       "quest",
+       "rozkaz_z_ladu",
+       "running"
+      ],
+      [
+       "has",
+       "skrzynka_z_pieczecia",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Mam skrzynkę. Pieczęć pękła.",
+     "goto": "order_broken",
+     "if": [
+      [
+       "quest",
+       "rozkaz_z_ladu",
+       "running"
+      ],
+      [
+       "has",
+       "skrzynka_zlamana",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Łodzi nie było.",
+     "goto": "order_lost",
+     "if": [
+      [
+       "quest",
+       "rozkaz_z_ladu",
+       "running"
+      ],
+      [
+       "flag",
+       "rozkaz_kept"
+      ]
+     ]
+    },
+    {
+     "text": "Wiem, z kim piszesz listy, komendancie.",
+     "goto": "colors",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "!flag",
+       "barwy_talked"
+      ]
+     ]
+    },
+    {
+     "text": "Zmieniłem zdanie. Pomogę ci.",
+     "goto": "colors_side",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "flag",
+       "leader_enemy"
+      ]
+     ]
+    },
+    {
+     "text": "Ten kamienny klin na twoim biurku…",
+     "goto": "klin",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "!flag",
+       "klin_given"
+      ],
+      [
+       "!flag",
+       "opened_c_klin"
+      ],
+      [
+       "!flag",
+       "klin_refused"
+      ]
+     ]
+    },
+    {
+     "text": "Kupię od ciebie ten klin. (200 bursztynów)",
+     "goto": "klin_buy",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "flag",
+       "klin_refused"
+      ],
+      [
+       "!flag",
+       "klin_given"
+      ],
+      [
+       "!flag",
+       "opened_c_klin"
+      ],
+      [
+       "has",
+       "bursztyn",
+       200
+      ]
+     ]
+    },
+    {
+     "text": "Ile chcesz za ten klin?",
+     "goto": "klin_price",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "flag",
+       "klin_refused"
+      ],
+      [
+       "!flag",
+       "klin_given"
+      ],
+      [
+       "!flag",
+       "opened_c_klin"
+      ],
+      [
+       "!has",
+       "bursztyn",
+       200
+      ]
+     ]
+    },
+    {
+     "text": "Staniesz z całą wyspą na Grobli?",
+     "goto": "ally",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "sojusz_halbor_no"
+      ]
+     ]
+    },
+    {
+     "text": "Dwieście bursztynów za moją głowę?",
+     "goto": "h_ask",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "podpis_h",
+       "running"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "grobla": {
+   "say": [
+    [
+     "npc",
+     "Kamienna droga pod wodą. Raz na siedem lat morze oddaje ją na trzy dni."
+    ],
+    [
+     "npc",
+     "Bez porządku na Grobli ludzie zadeptaliby się nawzajem. Porządek to ja."
+    ]
+   ],
+   "goto": "start"
+  },
+  "pass": {
+   "say": [
+    [
+     "npc",
+     "Tysiąc bursztynów albo służba. Przepustek nie rozdaję za uśmiech."
+    ]
+   ],
+   "goto": "start"
+  },
+  "join": {
+   "say": [
+    [
+     "npc",
+     "Strażnik musi mieć poparcie. Brog, Wacław i Kamień – każdy z nich musi za tobą poręczyć."
+    ],
+    [
+     "npc",
+     "Potem staniesz z nami na murach. Topielce przychodzą od Grobli, kiedy woda wraca nocą."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "proba_straznikow",
+     "Komendant Halbor przyjmie mnie do Strażników Grobli, jeśli poręczą za mnie Brog, Wacław i sierżant Kamień. Potem czeka mnie noc na murach."
+    ]
+   ],
+   "goto": "start"
+  },
+  "night": {
+   "say": [
+    [
+     "npc",
+     "Dobrze. Dziś w nocy, po dziewiątej, bądź na dziedzińcu Wieży."
+    ],
+    [
+     "npc",
+     "Zobaczymy, ile jesteś wart, kiedy morze przyśle swoich."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "defense_set"
+    ],
+    [
+     "quest_entry",
+     "proba_straznikow",
+     "Mam poparcie całej trójki. Po dziewiątej wieczorem mam stanąć na dziedzińcu Wieży – topielce przyjdą od Grobli."
+    ]
+   ],
+   "goto": "start"
+  },
+  "joined": {
+   "say": [
+    [
+     "npc",
+     "Stałeś na murach jak trzeba. Od dziś jesteś Strażnikiem Grobli."
+    ],
+    [
+     "npc",
+     "Masz pancerz. Brog nauczy cię walczyć jak mistrz."
+    ],
+    [
+     "npc",
+     "A teraz się prześpij. Morze jest za spokojne, a ja nie lubię, kiedy jest za spokojne."
+    ]
+   ],
+   "do": [
+    [
+     "join",
+     "straznicy"
+    ],
+    [
+     "flag",
+     "joined_guards"
+    ],
+    [
+     "give",
+     "pancerz_straznika",
+     1
+    ],
+    [
+     "quest_done",
+     "proba_straznikow",
+     "Zostałem Strażnikiem Grobli. Dostałem pancerz i prawo nauki u Broga."
+    ],
+    [
+     "xp",
+     1000
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "I nie dotykaj niczego po drodze."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Kto… Straż! …A, to ty."
+    ],
+    [
+     "npc",
+     "Masz trzy oddechy, żeby wyjaśnić, co robisz przy moim łóżku. Jeden już minął."
+    ]
+   ],
+   "goto": "end"
+  },
+  "wrak": {
+   "say": [
+    [
+     "npc",
+     "Na „Białej Czapli”? Mów. Co znalazłeś?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Bursztyn i kilka flaszek. Nic więcej.",
+     "goto": "wrak_lie"
+    },
+    {
+     "text": "List z pieczęcią. Do ciebie, komendancie.",
+     "goto": "wrak_truth",
+     "if": [
+      [
+       "has",
+       "pieczec_seweryna",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "wrak_lie": {
+   "do": [
+    [
+     "quest_done",
+     "krolewski_wrak",
+     "Zdałem relację z królewskiego wraku. Wyspa huczy od plotek."
+    ],
+    [
+     "xp",
+     800
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "…Dobrze. Bursztyn zostaw sobie. Za fatygę."
+    ],
+    [
+     "narr",
+     "Halbor przez chwilę patrzy na ciebie za długo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "wrak_truth": {
+   "do": [
+    [
+     "take",
+     "pieczec_seweryna",
+     1
+    ],
+    [
+     "flag",
+     "halbor_has_letter"
+    ],
+    [
+     "quest_done",
+     "krolewski_wrak",
+     "Zdałem relację z królewskiego wraku. Wyspa huczy od plotek."
+    ],
+    [
+     "xp",
+     800
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "…Dobrze, że trafił do mnie."
+    ],
+    [
+     "npc",
+     "Zapomnij, co przeczytałeś, Strażniku. Na tej wyspie zapominanie to najzdrowsza z umiejętności."
+    ]
+   ],
+   "goto": "start"
+  },
+  "patrol": {
+   "say": [
+    [
+     "npc",
+     "Kamień mi mówił. Kamień za dużo mówi."
+    ],
+    [
+     "npc",
+     "Morze wyrzuca różne rzeczy, Wit. Stare zbroje też."
+    ],
+    [
+     "hero",
+     "Te zbroje chodziły."
+    ],
+    [
+     "npc",
+     "To niech chodzą. Od tego mam ludzi na murach."
+    ],
+    [
+     "npc",
+     "Dobrze się spisałeś. Od dziś nie jesteś rekrutem. Weź ten miecz – i zapomnij o herbach."
+    ]
+   ],
+   "do": [
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "miecz_grobli",
+     1
+    ],
+    [
+     "xp",
+     1200
+    ],
+    [
+     "quest_done",
+     "patrol",
+     "Halbor awansował mnie na strażnika Grobli i dał mi miecz. Kazał zapomnieć o herbach. To już drugi raz, kiedy każe mi o czymś zapomnieć."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ebb_tell": {
+   "say": [
+    [
+     "narr",
+     "Halbor przestaje pisać. Pióro zawisa nad papierem."
+    ],
+    [
+     "npc",
+     "Cztery dni. Skąd to wiesz?"
+    ],
+    [
+     "hero",
+     "Zmierzyłem wodę przy starych Znakach. I policzyłem."
+    ],
+    [
+     "npc",
+     "Kto jeszcze to wie?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Nikt poza mną.",
+     "goto": "ebb_alone"
+    },
+    {
+     "text": "Pomógł mi ślepy Tobiasz.",
+     "goto": "ebb_tobiasz"
+    }
+   ]
+  },
+  "ebb_alone": {
+   "say": [
+    [
+     "npc",
+     "Niech tak zostanie. To nie jest wiedza dla Przystani."
+    ],
+    [
+     "npc",
+     "Masz. Za fatygę. I za milczenie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ebb_told_halbor"
+    ],
+    [
+     "give",
+     "bursztyn",
+     150
+    ],
+    [
+     "quest_entry",
+     "wiesc",
+     "Powiedziałem Halborowi. Zapłacił za milczenie i zapytał, kto jeszcze wie."
+    ]
+   ],
+   "goto": "wiesc_close"
+  },
+  "ebb_tobiasz": {
+   "say": [
+    [
+     "npc",
+     "Ślepiec liczy lepiej niż moi oficerowie. Szkoda, że tyle gada."
+    ],
+    [
+     "narr",
+     "Halbor wraca do pisania. Bardzo szybko."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ebb_told_halbor"
+    ],
+    [
+     "flag",
+     "halbor_knows_tobiasz"
+    ],
+    [
+     "give",
+     "bursztyn",
+     150
+    ],
+    [
+     "quest_entry",
+     "wiesc",
+     "Powiedziałem Halborowi – i o Tobiaszu też. „Szkoda, że tyle gada.” Nie podobało mi się, jak to powiedział."
+    ]
+   ],
+   "goto": "wiesc_close"
+  },
+  "wiesc_close": {
+   "branch": [
+    {
+     "if": [
+      [
+       "quest",
+       "wiesc",
+       "running"
+      ]
+     ],
+     "goto": "wiesc_done"
+    }
+   ],
+   "goto": "start"
+  },
+  "wiesc_done": {
+   "do": [
+    [
+     "quest_done",
+     "wiesc",
+     "Powiedziałem. Teraz to już nie tylko moja tajemnica – i nie tylko mój kłopot."
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  },
+  "order_offer": {
+   "say": [
+    [
+     "npc",
+     "Nocą z lądu przypłynie łódź. Bez światła."
+    ],
+    [
+     "npc",
+     "Przybije do głowy Grobli, kiedy woda będzie wysoka. Odbierzesz od nich skrzynkę."
+    ],
+    [
+     "npc",
+     "Przyniesiesz mi ją zamkniętą. Nie pytasz, nie otwierasz, nie gadasz."
+    ],
+    [
+     "hero",
+     "Łódź z lądu? Myślałem, że jedyna droga to Grobla."
+    ],
+    [
+     "npc",
+     "Dla wygnańców. Ja tu nie jestem wygnańcem, strażniku. Ja tu pilnuję porządku."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "rozkaz_z_ladu",
+     "Halbor: nocą, przy wysokiej wodzie, do głowy Grobli przypłynie łódź z lądu. Mam odebrać skrzynkę i oddać mu ją zamkniętą. Bez pytań."
+    ]
+   ],
+   "goto": "start"
+  },
+  "order_box": {
+   "say": [
+    [
+     "narr",
+     "Halbor obraca skrzynkę w dłoniach. Długo patrzy na lak."
+    ],
+    [
+     "npc",
+     "Cała. Dobrze."
+    ],
+    [
+     "npc",
+     "Mówili coś?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Ich pan pyta, czy kartograf żyje.",
+     "goto": "order_truth",
+     "if": [
+      [
+       "!flag",
+       "seweryn_thinks_dead"
+      ]
+     ]
+    },
+    {
+     "text": "Ich pan dziękuje za wieść o kartografie.",
+     "goto": "order_thanks",
+     "if": [
+      [
+       "flag",
+       "seweryn_thinks_dead"
+      ]
+     ]
+    },
+    {
+     "text": "Nic nie mówili.",
+     "goto": "order_quiet"
+    }
+   ]
+  },
+  "order_truth": {
+   "say": [
+    [
+     "npc",
+     "…Na lądzie zawsze o kogoś pytają."
+    ],
+    [
+     "narr",
+     "Halbor nie patrzy ci w oczy. Pierwszy raz, odkąd go znasz."
+    ]
+   ],
+   "goto": "order_promote"
+  },
+  "order_thanks": {
+   "say": [
+    [
+     "npc",
+     "Za wieść? Ja nic takiego nie…"
+    ],
+    [
+     "npc",
+     "Nieważne. Na lądzie wiedzą lepiej."
+    ],
+    [
+     "narr",
+     "Halbor długo patrzy w okno. Ktoś pisze za niego listy i właśnie się o tym dowiedział."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "halbor_confused"
+    ]
+   ],
+   "goto": "order_promote"
+  },
+  "order_quiet": {
+   "say": [
+    [
+     "npc",
+     "I dobrze. Mniej gadania, dłużej się żyje."
+    ]
+   ],
+   "goto": "order_promote"
+  },
+  "order_promote": {
+   "say": [
+    [
+     "npc",
+     "Od dziś jesteś dziesiętnikiem Wieży. Dziesięciu chłopa słucha ciebie, a ty słuchasz mnie."
+    ],
+    [
+     "npc",
+     "Weź ten sygnet. Rozkazy pieczętuje się porządnie. Pamiętaj o tym."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "skrzynka_z_pieczecia",
+     1
+    ],
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "sygnet_dziesietnika",
+     1
+    ],
+    [
+     "xp",
+     1500
+    ],
+    [
+     "quest_done",
+     "rozkaz_z_ladu",
+     "Oddałem Halborowi skrzynkę z zapieczętowanym lakiem. Zostałem dziesiętnikiem Wieży."
+    ]
+   ],
+   "goto": "start"
+  },
+  "order_broken": {
+   "say": [
+    [
+     "narr",
+     "Halbor bierze skrzynkę. Kciukiem dotyka pękniętego laku."
+    ],
+    [
+     "npc",
+     "Pękła. Sama?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Taka przypłynęła.",
+     "goto": "order_broken_lie"
+    },
+    {
+     "text": "Otworzyłem ją.",
+     "goto": "order_broken_truth"
+    }
+   ]
+  },
+  "order_broken_lie": {
+   "say": [
+    [
+     "npc",
+     "Łżesz jak wrakarz. Ale łżesz mi w oczy, więc masz chociaż odwagę."
+    ],
+    [
+     "npc",
+     "Dziesiętnikiem nie będziesz. Wynoś się."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "skrzynka_zlamana",
+     1
+    ],
+    [
+     "flag",
+     "halbor_distrust"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_fail",
+     "rozkaz_z_ladu",
+     "Oddałem Halborowi skrzynkę ze złamaną pieczęcią i skłamałem, że taka przypłynęła. Nie uwierzył. Awansu nie będzie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "order_broken_truth": {
+   "say": [
+    [
+     "npc",
+     "Czytałeś."
+    ],
+    [
+     "hero",
+     "Czytałem. Wygnańcy mają zostać na wyspie, kiedy woda wróci."
+    ],
+    [
+     "npc",
+     "Rozkazy się wykonuje, strażniku. Nie czyta."
+    ],
+    [
+     "npc",
+     "Masz szczęście, że jeszcze cię potrzebuję. Zejdź mi z oczu."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "skrzynka_zlamana",
+     1
+    ],
+    [
+     "flag",
+     "halbor_distrust"
+    ],
+    [
+     "flag",
+     "halbor_knows_wit_read"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_fail",
+     "rozkaz_z_ladu",
+     "Przyznałem się Halborowi, że czytałem rozkaz. Wie, że wiem. Awansu nie będzie – i od dziś muszę uważać na plecy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "order_lost": {
+   "say": [
+    [
+     "npc",
+     "Ta łódź przypływa od siedmiu lat. Nigdy się nie spóźniła."
+    ],
+    [
+     "npc",
+     "Albo kłamiesz, albo morze cię nie lubi. Jedno i drugie źle wróży dziesiętnikowi."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "halbor_distrust"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_fail",
+     "rozkaz_z_ladu",
+     "Powiedziałem Halborowi, że łodzi nie było. Nie uwierzył. Awansu nie będzie – ale rozkaz Seweryna mam przy sobie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors": {
+   "say": [
+    [
+     "narr",
+     "Halbor odkłada pióro. Powoli, jakby ważyło więcej niż miecz."
+    ],
+    [
+     "npc",
+     "Wiesz. No to słuchaj, skoro już wiesz."
+    ],
+    [
+     "npc",
+     "Siedem lat temu stałem na Grobli i patrzyłem, jak woda zabiera pół setki ludzi w żelazie. Moich ludzi."
+    ],
+    [
+     "npc",
+     "Seweryn obiecał, że tym razem morze odejdzie na zawsze. Nikt więcej nie utonie na Grobli."
+    ],
+    [
+     "npc",
+     "Ułaskawienie dla mnie i dla każdego, kto zostanie wierny. Ziemia pod Wilgarią."
+    ],
+    [
+     "hero",
+     "Pod wyspą bije Serce. Jeśli stanie, Głębia wypuści wszystkich topielców naraz."
+    ],
+    [
+     "npc",
+     "Bajki Ludu Mgieł. Słyszę je od dwudziestu lat."
+    ],
+    [
+     "npc",
+     "Pomóż mi, kartografie. Napiszę na ląd, że utonąłeś. Seweryn przestanie cię szukać, a ty dostaniesz nowe imię."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "barwy_talked"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Halbor się przyznał. Seweryn obiecał mu ułaskawienie i ziemię, a strażnikom koniec z wyspą. W serce pod wyspą nie wierzy. Chce, żebym mu pomógł."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Pomogę ci.",
+     "goto": "colors_side"
+    },
+    {
+     "text": "Nie. Ludzie na murach dowiedzą się, komu służą.",
+     "goto": "colors_refuse"
+    }
+   ]
+  },
+  "colors_side": {
+   "say": [
+    [
+     "npc",
+     "Mądrze. Weź to. Z tym listem żaden strażnik cię nie zatrzyma – ani tu, ani na lądzie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sided_halbor"
+    ],
+    [
+     "give",
+     "list_zelazny",
+     1
+    ],
+    [
+     "give",
+     "bursztyn",
+     300
+    ],
+    [
+     "flag",
+     "sided_leader"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Stanąłem po stronie Halbora. Mam list żelazny i obietnicę nowego imienia. Brama Grobli otworzy się przed ludźmi z lądu – a ja będę o tym wiedział pierwszy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors_refuse": {
+   "say": [
+    [
+     "npc",
+     "Ludzie na murach słuchają mnie, nie ciebie."
+    ],
+    [
+     "npc",
+     "Wynoś się z mojej kwatery, zanim zmienię zdanie co do twojego życia."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_enemy"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Odmówiłem Halborowi. Sam nic mu nie zrobię – ale Kamień służył królowi dwadzieścia lat i nie dostał żadnej ziemi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "klin": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "sided_halbor"
+      ]
+     ],
+     "goto": "klin_yes"
+    }
+   ],
+   "goto": "klin_no"
+  },
+  "klin_yes": {
+   "say": [
+    [
+     "npc",
+     "Ten przycisk do papierów? Leży tu dłużej niż ja."
+    ],
+    [
+     "npc",
+     "Bierz, skoro dla kartografa to skarb. Mnie wystarczy byle kamień."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "klin_grobli",
+     1
+    ],
+    [
+     "flag",
+     "klin_given"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Halbor oddał mi kamienny klin, którym przyciskał papiery. Nie wie, co oddał. Część drogi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "klin_no": {
+   "say": [
+    [
+     "npc",
+     "Nic z Wieży nie wychodzi bez mojej zgody. A zgody nie masz."
+    ],
+    [
+     "npc",
+     "Wynoś się, zanim zacznę się zastanawiać, po co ci przycisk do papierów."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "klin_refused"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Halbor nie odda klina. Leży na jego biurku w Wieży – w dzień Halbor przy nim siedzi, nocą śpi kilka kroków dalej."
+    ]
+   ],
+   "goto": "start"
+  },
+  "klin_buy": {
+   "say": [
+    [
+     "npc",
+     "Dwieście za przycisk do papierów?"
+    ],
+    [
+     "narr",
+     "Halbor przelicza bursztyn dwa razy. Potem odsuwa od siebie kamień."
+    ],
+    [
+     "npc",
+     "Bierz. I nie mów mi, po co ci on."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     200
+    ],
+    [
+     "give",
+     "klin_grobli",
+     1
+    ],
+    [
+     "flag",
+     "klin_given"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Kupiłem od Halbora kamienny klin za dwieście bursztynów. Część drogi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "klin_price": {
+   "say": [
+    [
+     "npc",
+     "Dwieście bursztynów. Nie targuję się."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ally": {
+   "say": [
+    [
+     "npc",
+     "Na Grobli stanie Wieża. Sama. I otworzy bramę, komu trzeba."
+    ],
+    [
+     "npc",
+     "Z Wrakarzami i dzikusami z lasu możesz sobie stać ty, kartografie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sojusz_halbor_no"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Halbor nie stanie z nikim. Dopóki on dowodzi Wieżą, sojuszu nie będzie. Kamień nie uwierzy w samo gadanie – potrzebuje czegoś na piśmie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "gate": {
+   "say": [
+    [
+     "npc",
+     "Mury tak. Brama nie. Ktoś odsunął rygiel od środka."
+    ],
+    [
+     "npc",
+     "Byłeś na dziedzińcu. Kto?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Bodo. Ma klucze.",
+     "goto": "gate_bodo"
+    },
+    {
+     "text": "Nikt. Puścił stary rygiel.",
+     "goto": "gate_nobody"
+    },
+    {
+     "text": "Ktoś, kto ma klucze i nie chodzi w smole.",
+     "goto": "gate_you",
+     "if": [
+      [
+       "flag",
+       "gate_clue"
+      ]
+     ]
+    }
+   ]
+  },
+  "gate_bodo": {
+   "say": [
+    [
+     "npc",
+     "Też tak myślę."
+    ],
+    [
+     "narr",
+     "Następnego dnia Bodo chodzi z podbitym okiem i nikomu nie patrzy w twarz."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "bodo_blamed"
+    ]
+   ],
+   "goto": "joined"
+  },
+  "gate_nobody": {
+   "say": [
+    [
+     "narr",
+     "Halbor przygląda ci się chwilę dłużej, niż trzeba."
+    ],
+    [
+     "npc",
+     "Stary rygiel. Tak właśnie wpiszę."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "gate_quiet"
+    ]
+   ],
+   "goto": "joined"
+  },
+  "gate_you": {
+   "say": [
+    [
+     "narr",
+     "W kwaterze robi się bardzo cicho. Słychać, jak za oknem kapie woda."
+    ],
+    [
+     "npc",
+     "Masz wyobraźnię, wygnańcze. W straży to przypadłość, która mija. Albo zabija."
+    ],
+    [
+     "npc",
+     "Wolę takich mieć blisko."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "gate_accused"
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "joined"
+  },
+  "h_ask": {
+   "say": [
+    [
+     "npc",
+     "Gdybym chciał twojej głowy, nie płaciłbym dwustu. Kazałbym."
+    ],
+    [
+     "narr",
+     "Bierze kartkę i pierwszy raz wygląda na zaniepokojonego."
+    ],
+    [
+     "npc",
+     "To prawie moja ręka. Pochylona, jak trzeba. Tylko że ja nie robię takich ładnych „g”."
+    ],
+    [
+     "npc",
+     "Ktoś na tej wyspie podpisuje się mną. I umie to robić."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     150
+    ],
+    [
+     "quest_entry",
+     "podpis_h",
+     "Halbor twierdzi, że to nie jego pismo: ktoś je podrabia, i to dobrze. Pierwszy raz widziałem, żeby się czegoś bał."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

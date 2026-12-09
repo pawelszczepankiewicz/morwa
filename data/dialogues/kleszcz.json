@@ -1,0 +1,204 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Nie stój mi w świetle. Kuję."
+    ],
+    [
+     "npc",
+     "Kleszcz. Płatnerz. Wszystko, co tu nosi blachę albo skorupę, przeszło przez moje ręce."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Z czego robisz zbroje na tej wyspie?",
+     "goto": "what",
+     "once": true
+    },
+    {
+     "text": "Zrobisz mi pancerz?",
+     "goto": "offer",
+     "if": [
+      [
+       "quest",
+       "pancerz_krabi",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam sześć skorup i sto bursztynu.",
+     "goto": "craft",
+     "if": [
+      [
+       "quest",
+       "pancerz_krabi",
+       "running"
+      ],
+      [
+       "has",
+       "skorupa_kraba",
+       6
+      ],
+      [
+       "has",
+       "bursztyn",
+       100
+      ]
+     ]
+    },
+    {
+     "text": "Naucz mnie walczyć.",
+     "goto": "teach",
+     "if": [
+      [
+       "faction",
+       "wrakarze"
+      ]
+     ]
+    },
+    {
+     "text": "Naucz mnie walczyć.",
+     "goto": "teach_no",
+     "if": [
+      [
+       "!faction",
+       "wrakarze"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "what": {
+   "say": [
+    [
+     "npc",
+     "Żelazo przychodzi z wrakami, a wraki nie przychodzą na zamówienie."
+    ],
+    [
+     "npc",
+     "Za to kraby przychodzą co odpływ. Skorupa kraba skalnego trzyma cios lepiej niż niejedna kolczuga z lądu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "offer": {
+   "say": [
+    [
+     "npc",
+     "Przynieś sześć skorup kraba i sto bursztynu."
+    ],
+    [
+     "npc",
+     "Zrobię ci pancerz, w którym nawet krab cię nie pozna. Pod warunkiem, że nie zjesz zaliczki."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "pancerz_krabi",
+     "Płatnerz Kleszcz z Zatoki Wraków zrobi mi pancerz z krabich skorup: sześć skorup i sto bursztynu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "craft": {
+   "do": [
+    [
+     "take",
+     "skorupa_kraba",
+     6
+    ],
+    [
+     "take",
+     "bursztyn",
+     100
+    ],
+    [
+     "give",
+     "pancerz_krabi",
+     1
+    ],
+    [
+     "quest_done",
+     "pancerz_krabi",
+     "Kleszcz wykuł mi pancerz z krabich skorup. Śmierdzi morzem, ale trzyma."
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Sześć skorup, sto bursztynu. Daj mi chwilę."
+    ],
+    [
+     "narr",
+     "Kleszcz pracuje długo i w milczeniu. Kiedy kończy, rzuca ci pancerz z czerwonych skorup."
+    ],
+    [
+     "npc",
+     "Noś na zdrowie. Jak pęknie – przynieś kraba."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Zamknij usta, jak wychodzisz. Iskry latają."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Śnię o kowadle. Nie przeszkadzaj kowadłu."
+    ]
+   ],
+   "goto": "end"
+  },
+  "teach": {
+   "say": [
+    [
+     "npc",
+     "Kuję ostrza od dwudziestu lat. Jak myślisz, kto je próbuje pierwszy?"
+    ],
+    [
+     "npc",
+     "Bij jak młotem: z barku, do końca i bez żalu."
+    ]
+   ],
+   "do": [
+    [
+     "teach"
+    ]
+   ],
+   "goto": "end"
+  },
+  "teach_no": {
+   "say": [
+    [
+     "npc",
+     "Swoich uczę. Reszcie sprzedaję żelazo i życzę szczęścia."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

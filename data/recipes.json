@@ -1,0 +1,38 @@
+{
+ "pieczony_krab": {
+  "label": "Upiecz mięso kraba",
+  "station": "ogien",
+  "needs": {
+   "mieso_kraba": 1
+  },
+  "gives": {
+   "pieczony_krab": 1
+  },
+  "time": 2.0
+ },
+ "napar_z_mchu": {
+  "label": "Uwarz napar z mchu",
+  "station": "alchemia",
+  "needs": {
+   "ziele_mgly": 2
+  },
+  "gives": {
+   "napar_z_mchu": 1
+  },
+  "time": 3.0
+ },
+ "esencja_plywow": {
+  "label": "Destyluj esencję pływów",
+  "station": "alchemia",
+  "needs": {
+   "napar_z_mchu": 1,
+   "skorupa_kraba": 1,
+   "ziele_mgly": 1
+  },
+  "gives": {
+   "esencja_plywow": 1
+  },
+  "time": 4.0,
+  "talent": "alchemia"
+ }
+}

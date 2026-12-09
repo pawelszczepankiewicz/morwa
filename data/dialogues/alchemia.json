@@ -1,0 +1,19 @@
+{
+ "station": "alchemia",
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Moździerz, kilka flaszek, pęki suszonych ziół. Ilma nie lubi, jak ktoś rusza jej rzeczy – ale nie patrzy."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Odejdź.",
+     "goto": "end"
+    }
+   ]
+  }
+ }
+}

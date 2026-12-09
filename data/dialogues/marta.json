@@ -1,0 +1,472 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "stock",
+     "kostek",
+     "obraczka_josta"
+    ],
+    [
+     "quest",
+     "siec",
+     "done"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Byłam dziś u Kostka. Leżała między guzikami."
+    ],
+    [
+     "npc",
+     "Obrączka Josta. Mojego Josta. Kostek mówi, że od ciebie."
+    ],
+    [
+     "npc",
+     "Po ryby już nie przychodź."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Po zmroku ryby śpią. Ja też powinnam."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "quest",
+     "siec",
+     "done"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "A, mój bohater od sieci. Głodny?"
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Nie stój mi nad wodą, cieniu z morza. Ryby się płoszą."
+    ],
+    [
+     "npc",
+     "Marta. Łowię. Sprzedaję. Czasem wyławiam coś, czego nie chciałam."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Co tu łowisz?",
+     "goto": "fish",
+     "once": true
+    },
+    {
+     "text": "Coś dziwnego dzieje się z tym stawem?",
+     "goto": "pond",
+     "once": true,
+     "if": [
+      [
+       "said",
+       "marta:fish"
+      ]
+     ]
+    },
+    {
+     "text": "Masz jakiś kłopot?",
+     "goto": "quest_offer",
+     "if": [
+      [
+       "quest",
+       "siec",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam twoją sieć.",
+     "goto": "quest_done",
+     "if": [
+      [
+       "quest",
+       "siec",
+       "running"
+      ],
+      [
+       "has",
+       "siec_marty",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Mam twoją sieć. I obrączkę.",
+     "goto": "quest_ring",
+     "if": [
+      [
+       "quest",
+       "siec",
+       "running"
+      ],
+      [
+       "has",
+       "siec_marty",
+       1
+      ],
+      [
+       "has",
+       "obraczka_josta",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Ten topielec miał na palcu to.",
+     "goto": "ring_late",
+     "if": [
+      [
+       "quest",
+       "siec",
+       "done"
+      ],
+      [
+       "has",
+       "obraczka_josta",
+       1
+      ],
+      [
+       "!flag",
+       "marta_wie"
+      ]
+     ]
+    },
+    {
+     "text": "Masz dla mnie rybę?",
+     "goto": "fish_daily",
+     "if": [
+      [
+       "quest",
+       "siec",
+       "done"
+      ],
+      [
+       "daily",
+       "marta_fish"
+      ],
+      [
+       "!stock",
+       "kostek",
+       "obraczka_josta"
+      ]
+     ]
+    },
+    {
+     "text": "Co myślisz o Ilmie?",
+     "goto": "op_ilma",
+     "once": true
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "fish": {
+   "say": [
+    [
+     "npc",
+     "Ryby, jak się da. Topielce, jak się nie da."
+    ],
+    [
+     "npc",
+     "Staw jest połączony z morzem pod ziemią. Tak mówi Ilma. Ja wiem tyle, że ryby przychodzą morskie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "pond": {
+   "say": [
+    [
+     "npc",
+     "Woda jest słona od tygodnia. Staw. Słony."
+    ],
+    [
+     "npc",
+     "I stoi wyżej niż zwykle. Tobiasz by powiedział, że to nic. On zawsze tak mówi, a potem chowa się na strychu."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "pond_salty"
+    ]
+   ],
+   "goto": "start"
+  },
+  "quest_offer": {
+   "say": [
+    [
+     "npc",
+     "Moja najlepsza sieć zaplątała się na topielcu przy zachodnim brzegu stawu."
+    ],
+    [
+     "npc",
+     "Łazi z nią teraz jak z welonem. Panna młoda, psiamać."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Przyniosę ci ją.",
+     "goto": "quest_accept"
+    },
+    {
+     "text": "Nie moja sprawa.",
+     "goto": "start"
+    }
+   ]
+  },
+  "quest_accept": {
+   "do": [
+    [
+     "quest_start",
+     "siec",
+     "Marta Sieciarka zgubiła sieć – zaplątała się na topielcu przy zachodnim brzegu stawu. Mam ją odzyskać."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Tylko jej nie potnij. A topielca możesz."
+    ]
+   ],
+   "goto": "start"
+  },
+  "quest_done": {
+   "do": [
+    [
+     "take",
+     "siec_marty",
+     1
+    ],
+    [
+     "quest_done",
+     "siec",
+     "Oddałem Marcie sieć. Od teraz mogę u niej codziennie dostać rybę."
+    ],
+    [
+     "xp",
+     250
+    ],
+    [
+     "give",
+     "suszona_ryba",
+     3
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Moja sieć! Trochę pachnie topielcem, ale ryby nie wybrzydzają."
+    ],
+    [
+     "npc",
+     "Masz. A jak będziesz głodny, przyjdź raz na dzień – coś się znajdzie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "fish_daily": {
+   "do": [
+    [
+     "give",
+     "suszona_ryba",
+     2
+    ],
+    [
+     "mark_today",
+     "marta_fish"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Bierz, póki ciepłe. Znaczy – póki suche."
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_ilma": {
+   "say": [
+    [
+     "npc",
+     "Mówi do kamieni i kamienie chyba jej odpowiadają."
+    ],
+    [
+     "npc",
+     "Ale jak mówi, że będzie sztorm, to zwijam sieci. Nigdy się nie pomyliła."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Nie wpadnij do wody. Wyławianie kosztuje."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Śpię. Ryby też śpią. Idź sobie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "quest_ring": {
+   "say": [
+    [
+     "narr",
+     "Marta bierze obrączkę i przestaje się śmiać."
+    ],
+    [
+     "npc",
+     "…Jost."
+    ],
+    [
+     "narr",
+     "Nasuwa ją na kciuk, bo z innych palców spada."
+    ],
+    [
+     "npc",
+     "Dwa lata mówiłam sobie, że uciekł na ląd. Że jest gdzieś głupi i szczęśliwy."
+    ],
+    [
+     "npc",
+     "A on krążył wokół stawu z moją siecią na plecach. Jakby chciał wrócić do domu i nie pamiętał, gdzie są drzwi."
+    ],
+    [
+     "hero",
+     "Nie wiedziałem."
+    ],
+    [
+     "npc",
+     "Nikt nie wiedział. Dobrze, że to ty, a nie jakiś pijak z Wieży."
+    ],
+    [
+     "npc",
+     "Czekaj. Jego harpun wisi nad drzwiami. Niech wisi u kogoś, kto wraca."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "siec_marty",
+     1
+    ],
+    [
+     "take",
+     "obraczka_josta",
+     1
+    ],
+    [
+     "quest_done",
+     "siec",
+     "Topielec z siecią Marty był jej mężem, Jostem. Oddałem jej obrączkę. Dała mi jego harpun."
+    ],
+    [
+     "xp",
+     450
+    ],
+    [
+     "give",
+     "harpun_josta",
+     1
+    ],
+    [
+     "flag",
+     "marta_wie"
+    ]
+   ],
+   "goto": "start"
+  },
+  "ring_late": {
+   "say": [
+    [
+     "narr",
+     "Marta bierze obrączkę i przestaje się śmiać."
+    ],
+    [
+     "npc",
+     "…Jost."
+    ],
+    [
+     "narr",
+     "Nasuwa ją na kciuk, bo z innych palców spada."
+    ],
+    [
+     "npc",
+     "Dwa lata mówiłam sobie, że uciekł na ląd. Że jest gdzieś głupi i szczęśliwy."
+    ],
+    [
+     "npc",
+     "A on krążył wokół stawu z moją siecią na plecach. Jakby chciał wrócić do domu i nie pamiętał, gdzie są drzwi."
+    ],
+    [
+     "hero",
+     "Nie wiedziałem."
+    ],
+    [
+     "npc",
+     "Nikt nie wiedział. Dobrze, że to ty, a nie jakiś pijak z Wieży."
+    ],
+    [
+     "npc",
+     "Czekaj. Jego harpun wisi nad drzwiami. Niech wisi u kogoś, kto wraca."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "obraczka_josta",
+     1
+    ],
+    [
+     "xp",
+     250
+    ],
+    [
+     "give",
+     "harpun_josta",
+     1
+    ],
+    [
+     "flag",
+     "marta_wie"
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Mała skrzynka okuta żelazem. Na zamku niebieski lak z rybą w koronie – pieczęć Seweryna."
+    ],
+    [
+     "narr",
+     "Halbor kazał jej nie otwierać."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Złam pieczęć.",
+     "goto": "open"
+    },
+    {
+     "text": "Zostaw ją w spokoju.",
+     "goto": "end"
+    }
+   ]
+  },
+  "open": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "seweryn_thinks_dead"
+      ]
+     ],
+     "goto": "open_b"
+    }
+   ],
+   "say": [
+    [
+     "narr",
+     "Lak pęka z suchym trzaskiem. W środku złożony arkusz grubego papieru."
+    ],
+    [
+     "narr",
+     "Pismo kancelaryjne, równe jak od linijki. Czytasz raz, potem drugi."
+    ],
+    [
+     "hero",
+     "Alchemicy. Schody pod wodą. I wszyscy wygnańcy mają zostać, kiedy woda wróci."
+    ],
+    [
+     "hero",
+     "„Piszesz, że kartograf żyje”… Halbor donosi na mnie na ląd. A Seweryn mu odpisuje."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "rozkaz_read"
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Złamałem pieczęć. Seweryn, Kanclerz Pływów, pisze do Halbora: flota stanie u raf trzy dni przed odpływem, alchemicy zejdą pierwsi do schodów pod wodą, brama Grobli otworzy się tylko przed nimi. Wygnańcy mają zostać na wyspie, kiedy woda wróci. A mnie mają zabrać razem z rachunkami."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Przepisz list i zapieczętuj skrzynkę na nowo.",
+     "goto": "copy",
+     "if": [
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zatrzymaj list, a skrzynkę wyrzuć do morza.",
+     "goto": "keep"
+    },
+    {
+     "text": "Włóż list z powrotem.",
+     "goto": "back"
+    }
+   ]
+  },
+  "open_b": {
+   "say": [
+    [
+     "narr",
+     "Lak pęka z suchym trzaskiem. W środku złożony arkusz grubego papieru."
+    ],
+    [
+     "narr",
+     "Pismo kancelaryjne, równe jak od linijki. Czytasz raz, potem drugi."
+    ],
+    [
+     "hero",
+     "Alchemicy. Schody pod wodą. I wszyscy wygnańcy mają zostać, kiedy woda wróci."
+    ],
+    [
+     "hero",
+     "„Dobra wieść o kartografie”… Seweryn uwierzył, że utonąłem. Halbor nic o tym nie wie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "rozkaz_read"
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Złamałem pieczęć. Seweryn, Kanclerz Pływów, pisze do Halbora: flota stanie u raf trzy dni przed odpływem, alchemicy zejdą pierwsi do schodów pod wodą, brama Grobli otworzy się tylko przed nimi. Wygnańcy mają zostać na wyspie, kiedy woda wróci. O mnie: „dobra wieść o kartografie”. Seweryn myśli, że nie żyję."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Przepisz list i zapieczętuj skrzynkę na nowo.",
+     "goto": "copy",
+     "if": [
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zatrzymaj list, a skrzynkę wyrzuć do morza.",
+     "goto": "keep"
+    },
+    {
+     "text": "Włóż list z powrotem.",
+     "goto": "back"
+    }
+   ]
+  },
+  "copy": {
+   "say": [
+    [
+     "narr",
+     "Kartograf zawsze nosi przy sobie wosk i rylec. Tę pieczęć znasz lepiej niż własny podpis."
+    ],
+    [
+     "narr",
+     "Sam ją rysowałeś na mapach dla kancelarii. Przepisujesz rozkaz litera w literę."
+    ]
+   ],
+   "do": [
+    [
+     "work",
+     5,
+     "skrzynka",
+     "copied"
+    ]
+   ],
+   "goto": "end"
+  },
+  "copied": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "seweryn_thinks_dead"
+      ]
+     ],
+     "goto": "copied_b"
+    }
+   ],
+   "say": [
+    [
+     "narr",
+     "Lak grzany nad hubką, odcisk, chwila czekania. Ryba w koronie wygląda jak nowa."
+    ],
+    [
+     "hero",
+     "Halbor nie pozna. Nikt nie pozna."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "odpis_rozkazu",
+     1
+    ],
+    [
+     "flag",
+     "rozkaz_proof"
+    ],
+    [
+     "flag",
+     "rozkaz_resealed"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Przepisałem rozkaz i zapieczętowałem skrzynkę na nowo. Halbor nie pozna. Odpis mam przy sobie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "copied_b": {
+   "say": [
+    [
+     "narr",
+     "Lak grzany nad hubką, odcisk, chwila czekania. Ryba w koronie wygląda jak nowa."
+    ],
+    [
+     "hero",
+     "Halbor nie pozna. Nikt nie pozna."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "odpis_rozkazu_b",
+     1
+    ],
+    [
+     "flag",
+     "rozkaz_proof"
+    ],
+    [
+     "flag",
+     "rozkaz_resealed"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Przepisałem rozkaz i zapieczętowałem skrzynkę na nowo. Halbor nie pozna. Odpis mam przy sobie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "keep": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "seweryn_thinks_dead"
+      ]
+     ],
+     "goto": "keep_b"
+    }
+   ],
+   "say": [
+    [
+     "narr",
+     "Chowasz list za pazuchę. Pustą skrzynkę ciskasz do morza – niech myślą, że ją zabrało."
+    ]
+   ],
+   "do": [
+    [
+     "lose",
+     "skrzynka_z_pieczecia",
+     1
+    ],
+    [
+     "give",
+     "rozkaz_seweryna",
+     1
+    ],
+    [
+     "flag",
+     "rozkaz_proof"
+    ],
+    [
+     "flag",
+     "rozkaz_kept"
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Zatrzymałem rozkaz, a skrzynkę wrzuciłem do morza. Halbor będzie na nią czekał na próżno."
+    ]
+   ],
+   "goto": "end"
+  },
+  "keep_b": {
+   "say": [
+    [
+     "narr",
+     "Chowasz list za pazuchę. Pustą skrzynkę ciskasz do morza – niech myślą, że ją zabrało."
+    ]
+   ],
+   "do": [
+    [
+     "lose",
+     "skrzynka_z_pieczecia",
+     1
+    ],
+    [
+     "give",
+     "rozkaz_seweryna_b",
+     1
+    ],
+    [
+     "flag",
+     "rozkaz_proof"
+    ],
+    [
+     "flag",
+     "rozkaz_kept"
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Zatrzymałem rozkaz, a skrzynkę wrzuciłem do morza. Halbor będzie na nią czekał na próżno."
+    ]
+   ],
+   "goto": "end"
+  },
+  "back": {
+   "say": [
+    [
+     "narr",
+     "Wkładasz list z powrotem. Złamanego laku nie da się skleić palcami."
+    ]
+   ],
+   "do": [
+    [
+     "lose",
+     "skrzynka_z_pieczecia",
+     1
+    ],
+    [
+     "give",
+     "skrzynka_zlamana",
+     1
+    ],
+    [
+     "flag",
+     "rozkaz_broken"
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Włożyłem list z powrotem, ale pieczęć jest złamana. Halbor to zobaczy."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

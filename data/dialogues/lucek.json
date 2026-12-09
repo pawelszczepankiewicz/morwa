@@ -1,0 +1,278 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Hik… Przyjaciel! Postawisz mi?"
+    ],
+    [
+     "npc",
+     "Lucek jestem. Kiedyś byłem bosmanem. Potem statek się rozbił, a ja zostałem. Wierny jak kotwica."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Hela mówi, że jesteś jej winien trzydzieści bursztynów.",
+     "goto": "debt",
+     "if": [
+      [
+       "quest",
+       "dlug",
+       "running"
+      ],
+      [
+       "!flag",
+       "lucek_paid"
+      ]
+     ]
+    },
+    {
+     "text": "Co słychać w Przystani?",
+     "goto": "gossip",
+     "once": true
+    },
+    {
+     "text": "Widziałem cię przy gołębniku.",
+     "goto": "pigeons",
+     "if": [
+      [
+       "quest",
+       "golebie",
+       "running"
+      ],
+      [
+       "flag",
+       "golebie_seen"
+      ],
+      [
+       "!flag",
+       "golebie_lucek"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "debt": {
+   "say": [
+    [
+     "npc",
+     "Hela… dobra kobieta. Pamiętliwa."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Oddaj, albo pogadamy inaczej.",
+     "goto": "threat_ok",
+     "if": [
+      [
+       "stat",
+       "str",
+       15
+      ]
+     ]
+    },
+    {
+     "text": "Oddaj, albo pogadamy inaczej.",
+     "goto": "threat_fail",
+     "if": [
+      [
+       "!stat",
+       "str",
+       15
+      ]
+     ]
+    },
+    {
+     "text": "Postawię ci groga, a ty oddasz dług.",
+     "goto": "grog",
+     "if": [
+      [
+       "has",
+       "grog",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Oddam za ciebie.",
+     "goto": "pay",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       30
+      ]
+     ]
+    },
+    {
+     "text": "Jeszcze wrócę.",
+     "goto": "start"
+    }
+   ]
+  },
+  "threat_ok": {
+   "say": [
+    [
+     "npc",
+     "Spokojnie, spokojnie! Mam… o, trzydzieści. Akurat tyle. Przypadek."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "lucek_paid"
+    ],
+    [
+     "xp",
+     100
+    ]
+   ],
+   "goto": "start"
+  },
+  "threat_fail": {
+   "say": [
+    [
+     "npc",
+     "Ty? Mnie? Hik."
+    ],
+    [
+     "npc",
+     "Usiądź, zanim się przewrócisz. Silniejszych ode mnie morze już zabrało."
+    ]
+   ],
+   "goto": "start"
+  },
+  "grog": {
+   "say": [
+    [
+     "npc",
+     "Grog… za grog wszystko. Masz. Ostatnie, przysięgam na morze."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "grog",
+     1
+    ],
+    [
+     "flag",
+     "lucek_paid"
+    ],
+    [
+     "xp",
+     100
+    ]
+   ],
+   "goto": "start"
+  },
+  "pay": {
+   "say": [
+    [
+     "npc",
+     "Ty… prawdziwy przyjaciel! Lucek nie zapomina."
+    ],
+    [
+     "npc",
+     "Lucek pamięta różne rzeczy. Na przykład że w skrzyni Heli trzyma się więcej, niż Hela mówi. Hik. Nic nie mówiłem."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     30
+    ],
+    [
+     "flag",
+     "lucek_paid"
+    ],
+    [
+     "flag",
+     "lucek_friend"
+    ],
+    [
+     "xp",
+     150
+    ]
+   ],
+   "goto": "start"
+  },
+  "gossip": {
+   "say": [
+    [
+     "npc",
+     "Marta mówi, że staw się zasolił. Tobiasz mówi, że to nic. Hela mówi, żebym nie gadał."
+    ],
+    [
+     "npc",
+     "To nie gadam. Hik."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Wróć z grogiem!"
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Mmm… mamo, jeszcze pięć minut…"
+    ]
+   ],
+   "goto": "end"
+  },
+  "pigeons": {
+   "say": [
+    [
+     "npc",
+     "Gołębnik? Jaki gołębnik? A, ten gołębnik."
+    ],
+    [
+     "npc",
+     "Ja tylko przypinam listy! Ktoś zostawia je w beczce przy studni, a obok listu flaszkę."
+    ],
+    [
+     "npc",
+     "Nie wiem kto. Nigdy nie widziałem. Przysięgam na swoją wątrobę."
+    ],
+    [
+     "hero",
+     "Kiedy będzie następny list?"
+    ],
+    [
+     "npc",
+     "Zawsze jest, kiedy przyjdę. Jakby ktoś wiedział, że przyjdę."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "golebie_lucek"
+    ],
+    [
+     "quest_entry",
+     "golebie",
+     "Lucek przypina gołębiom listy, które ktoś zostawia w beczce przy studni na placu. Razem z flaszką. Zajrzę do tej beczki."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

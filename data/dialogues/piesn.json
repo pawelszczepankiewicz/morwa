@@ -1,0 +1,139 @@
+{
+ "nodes": {
+  "verse_1": {
+   "say": [
+    [
+     "narr",
+     "Przykładasz kamień do ucha. Najpierw szum, potem głos – cichy, jakby ktoś śpiewał pod piaskiem."
+    ],
+    [
+     "narr",
+     "„Woda odchodzi, lecz nie odchodzi daleko,"
+    ],
+    [
+     "narr",
+     "czeka pod piaskiem i liczy nasze kroki.”"
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "piesn_przyplywu",
+     "Pierwsza zwrotka, na Łachach: „Woda odchodzi, lecz nie odchodzi daleko, czeka pod piaskiem i liczy nasze kroki.”"
+    ]
+   ],
+   "goto": "end"
+  },
+  "verse_2": {
+   "say": [
+    [
+     "narr",
+     "Kamień drży tak mocno, że trudno go utrzymać. Głos jest blisko, tuż pod kamieniami Grobli."
+    ],
+    [
+     "narr",
+     "„Kamienna droga nie prowadzi do domu,"
+    ],
+    [
+     "narr",
+     "kamienna droga trzyma drzwi zamknięte.”"
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "piesn_przyplywu",
+     "Druga zwrotka, pod Groblą: „Kamienna droga nie prowadzi do domu, kamienna droga trzyma drzwi zamknięte.”"
+    ]
+   ],
+   "goto": "end"
+  },
+  "verse_3": {
+   "say": [
+    [
+     "narr",
+     "Woda stoi wysoko. Kamień jest ciepły jak żywa dłoń."
+    ],
+    [
+     "narr",
+     "„Kto odbierze morzu oddech,"
+    ],
+    [
+     "narr",
+     "ten pierwszy usłyszy, jak krzyczy.”"
+    ],
+    [
+     "narr",
+     "Potem cisza. Nagła, jakby ktoś zatkał morzu usta."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "piesn_przyplywu",
+     "Trzecia zwrotka, w Zatoce: „Kto odbierze morzu oddech, ten pierwszy usłyszy, jak krzyczy.” Potem cisza – tak jak mówiła Ivi."
+    ]
+   ],
+   "goto": "end"
+  },
+  "master_voice": {
+   "say": [
+    [
+     "narr",
+     "Trzeci kamień jest ciepły. Kiedy dotyka dwóch pozostałych, brzęczenie składa się w słowa."
+    ],
+    [
+     "narr",
+     "„…nie pokazuj mu liczb… on patrzy…”"
+    ],
+    [
+     "hero",
+     "Mistrzu?"
+    ],
+    [
+     "narr",
+     "Kamienie milkną. W lesie jest bardzo cicho."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "stone_voice"
+    ]
+   ],
+   "goto": "master_where"
+  },
+  "master_where": {
+   "branch": [
+    {
+     "if": [
+      [
+       "quest",
+       "slad_mistrza",
+       "none"
+      ]
+     ],
+     "goto": "master_new"
+    }
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "slad_mistrza",
+     "Trzy śpiewające kamienie Ivi przemówiły razem głosem mojego mistrza: „nie pokazuj mu liczb, on patrzy”. Komu?"
+    ]
+   ],
+   "goto": "end"
+  },
+  "master_new": {
+   "do": [
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Trzy śpiewające kamienie Ivi przemówiły razem głosem mojego mistrza: „nie pokazuj mu liczb, on patrzy”. Mistrz był na tej wyspie. Nigdy mi o tym nie powiedział."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

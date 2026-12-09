@@ -1,0 +1,492 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Słyszysz? …Nie, ty nie słyszysz. Kamienie śpiewają, kiedy morze odchodzi."
+    ],
+    [
+     "npc",
+     "Jestem Ivi. Starsi mówią, że mam dar. Ja mówię, że mam za dobre uszy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Co śpiewają kamienie?",
+     "goto": "song",
+     "once": true
+    },
+    {
+     "text": "Mogę ci jakoś pomóc?",
+     "goto": "job",
+     "if": [
+      [
+       "quest",
+       "kamienie",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam twoje kamienie.",
+     "goto": "job_done",
+     "if": [
+      [
+       "quest",
+       "kamienie",
+       "running"
+      ],
+      [
+       "has",
+       "spiewajacy_kamien",
+       3
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Oskolma?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_mgly",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_ivi"
+      ]
+     ]
+    },
+    {
+     "text": "Coś cię gryzie?",
+     "goto": "song_offer",
+     "if": [
+      [
+       "chapter",
+       2
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "quest",
+       "piesn_przyplywu",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Gdzie mam słuchać?",
+     "goto": "song_where",
+     "if": [
+      [
+       "quest",
+       "piesn_przyplywu",
+       "running"
+      ],
+      [
+       "!flag",
+       "piesn_told"
+      ]
+     ]
+    },
+    {
+     "text": "Zgubiłem twój kamień.",
+     "goto": "song_stone",
+     "if": [
+      [
+       "quest",
+       "piesn_przyplywu",
+       "running"
+      ],
+      [
+       "!has",
+       "spiewajacy_kamien",
+       1
+      ],
+      [
+       "!flag",
+       "piesn_told"
+      ]
+     ]
+    },
+    {
+     "text": "Wysłuchałem pieśni.",
+     "goto": "song_done",
+     "if": [
+      [
+       "quest",
+       "piesn_przyplywu",
+       "running"
+      ],
+      [
+       "flag",
+       "piesn_1"
+      ],
+      [
+       "flag",
+       "piesn_2"
+      ],
+      [
+       "flag",
+       "piesn_3"
+      ],
+      [
+       "!flag",
+       "piesn_told"
+      ]
+     ]
+    },
+    {
+     "text": "Oskolm każe mi śpiewać na schodach.",
+     "goto": "verse",
+     "if": [
+      [
+       "quest",
+       "glos_glebi",
+       "running"
+      ],
+      [
+       "!flag",
+       "glos_verse"
+      ]
+     ]
+    },
+    {
+     "text": "Gdzie jest Kamień pieśni?",
+     "goto": "stone",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "flag",
+       "oskolm_gone"
+      ],
+      [
+       "!has",
+       "kamien_piesni",
+       1
+      ],
+      [
+       "!flag",
+       "opened_c_stary_kamien"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "song": {
+   "say": [
+    [
+     "npc",
+     "Że Grobla jest zmęczona. Że oddycha coraz płycej."
+    ],
+    [
+     "npc",
+     "Ślepy Tobiasz z Przystani mówi to samo, tylko liczbami. Lubię go."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job": {
+   "say": [
+    [
+     "npc",
+     "Trzy śpiewające kamienie zgubiły się w lesie. Mgła je przeniosła, jak przenosi wszystko."
+    ],
+    [
+     "npc",
+     "Przynieś mi je. Poznasz je po tym, że cicho brzęczą, kiedy przyłożysz ucho."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "kamienie",
+     "Ivi zgubiła trzy śpiewające kamienie gdzieś w Mglistym Lesie. Mam je odnaleźć."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_done": {
+   "do": [
+    [
+     "take",
+     "spiewajacy_kamien",
+     3
+    ],
+    [
+     "quest_done",
+     "kamienie",
+     "Oddałem Ivi śpiewające kamienie. Powie Oskolmowi, że mgła mnie lubi.",
+     "Oddałem Ivi śpiewające kamienie."
+    ],
+    [
+     "xp",
+     350
+    ],
+    [
+     "give",
+     "esencja_plywow",
+     1
+    ],
+    [
+     "flag",
+     "support_ivi"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Wróciły. Słyszę je wszystkie naraz…"
+    ],
+    [
+     "npc",
+     "Dziękuję. Powiem Oskolmowi, że mgła cię lubi.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Dziękuję. Mgła cię lubi.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Najpierw kamienie. Potem ja."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Nadstaw ucha, jak będziesz szedł przez las."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Śniło mi się morze bez wody."
+    ],
+    [
+     "npc",
+     "…Idź już."
+    ]
+   ],
+   "goto": "end"
+  },
+  "song_offer": {
+   "say": [
+    [
+     "npc",
+     "Pieśń przypływu się urywa. Odkąd ten królewski statek uderzył w rafy."
+    ],
+    [
+     "npc",
+     "Zawsze w tym samym miejscu. Jakby ktoś zatkał morzu usta."
+    ],
+    [
+     "hero",
+     "Co mam zrobić?"
+    ],
+    [
+     "npc",
+     "Posłuchać za mnie. Starsi nie puszczą mnie ani na Łachy, ani pod Wieżę."
+    ],
+    [
+     "npc",
+     "Weź ten kamień. Przyłóż go do ucha tam, gdzie morze dotyka lądu, ale we właściwej chwili."
+    ],
+    [
+     "npc",
+     "Na Łachach, kiedy woda odejdzie najdalej. Pod Groblą, w nocy. I w Zatoce, kiedy woda stanie najwyżej."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "spiewajacy_kamien",
+     1
+    ],
+    [
+     "quest_start",
+     "piesn_przyplywu",
+     "Ivi mówi, że pieśń przypływu się urywa. Dała mi śpiewający kamień. Mam posłuchać w trzech miejscach: na środku Łach przy najniższej wodzie, pod Groblą w nocy i na pomoście w Zatoce Wraków przy najwyższej wodzie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "song_where": {
+   "say": [
+    [
+     "npc",
+     "Na Łachach przy najniższej wodzie. Pod Groblą w nocy. W Zatoce, na pomoście, przy najwyższej wodzie."
+    ],
+    [
+     "npc",
+     "Kamień sam ci powie, kiedy trafisz."
+    ]
+   ],
+   "goto": "start"
+  },
+  "song_stone": {
+   "say": [
+    [
+     "npc",
+     "Kamienie nie giną. Kamienie odchodzą."
+    ],
+    [
+     "npc",
+     "Masz, weź drugi. I trzymaj go bliżej niż sakiewkę."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "spiewajacy_kamien",
+     1
+    ]
+   ],
+   "goto": "start"
+  },
+  "song_done": {
+   "say": [
+    [
+     "npc",
+     "Powiedz mi ją. Słowo w słowo."
+    ],
+    [
+     "narr",
+     "Wit powtarza trzy zwrotki. Ivi słucha z zamkniętymi oczami."
+    ],
+    [
+     "npc",
+     "„Kamienna droga trzyma drzwi zamknięte”… Tego nie było w pieśni, kiedy byłam mała."
+    ],
+    [
+     "npc",
+     "Idź do Oskolma. On wie, co to znaczy. Tylko nie powie ci wszystkiego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "piesn_told"
+    ],
+    [
+     "quest_entry",
+     "piesn_przyplywu",
+     "Ivi wysłuchała pieśni. Tej zwrotki o drzwiach nie było w pieśni, kiedy była mała. Odesłała mnie do Oskolma."
+    ]
+   ],
+   "goto": "start"
+  },
+  "verse": {
+   "say": [
+    [
+     "npc",
+     "Zwrotka o drzwiach? Śpiewa się ją cicho, prawie bez głosu."
+    ],
+    [
+     "npc",
+     "„Kamienna droga trzyma drzwi zamknięte, a za drzwiami śpi to, co oddycha.”"
+    ],
+    [
+     "npc",
+     "Nie śpiewaj jej nigdzie indziej. I nie śpiewaj jej dwa razy."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "glos_verse"
+    ],
+    [
+     "quest_entry",
+     "glos_glebi",
+     "Ivi nauczyła mnie zwrotki: „Kamienna droga trzyma drzwi zamknięte, a za drzwiami śpi to, co oddycha.”"
+    ]
+   ],
+   "goto": "verse_stone"
+  },
+  "verse_stone": {
+   "branch": [
+    {
+     "if": [
+      [
+       "has",
+       "spiewajacy_kamien",
+       1
+      ]
+     ],
+     "goto": "start"
+    }
+   ],
+   "say": [
+    [
+     "npc",
+     "Nie masz kamienia? Weź ten. Bez niego Głębia cię nie usłyszy."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "spiewajacy_kamien",
+     1
+    ]
+   ],
+   "goto": "start"
+  },
+  "stone": {
+   "say": [
+    [
+     "npc",
+     "Oskolm wziął go, kiedy odchodził. Słyszę go jeszcze – tam, gdzie kończy się Ścieżka Mgły."
+    ],
+    [
+     "npc",
+     "Przy Starym Kamieniu. Oskolm nie wróci. Ale kamień chce wrócić."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Ivi słyszy Kamień pieśni przy Starym Kamieniu, na końcu Ścieżki Mgły."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

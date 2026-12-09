@@ -1,0 +1,922 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Siadaj, nalej sobie. A nie, nie ma czego. Ja wypiłem."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "quest",
+     "kufer",
+     "done"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Mój ulubiony nurek! Wciąż suchy?"
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Nowa twarz! Pijesz? Nie? To po co żyjesz?"
+    ],
+    [
+     "npc",
+     "Gruby Teo, bosman. Kiedyś na prawdziwym statku, teraz na tym pomoście. Pomost przynajmniej nie tonie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Co wiesz o pływach?",
+     "goto": "tides",
+     "once": true
+    },
+    {
+     "text": "Co to za wrak na Łachach?",
+     "goto": "wreck",
+     "once": true
+    },
+    {
+     "text": "Masz dla mnie robotę?",
+     "goto": "job",
+     "if": [
+      [
+       "quest",
+       "kufer",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam kufer kapitana.",
+     "goto": "job_done",
+     "if": [
+      [
+       "quest",
+       "kufer",
+       "running"
+      ],
+      [
+       "has",
+       "kufer_kapitana",
+       1
+      ],
+      [
+       "!flag",
+       "kufer_opened"
+      ]
+     ]
+    },
+    {
+     "text": "Mam kufer kapitana.",
+     "goto": "job_open",
+     "if": [
+      [
+       "quest",
+       "kufer",
+       "running"
+      ],
+      [
+       "has",
+       "kufer_kapitana",
+       1
+      ],
+      [
+       "flag",
+       "kufer_opened"
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Jagny?",
+     "goto": "support_no",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "proba_wrakarzy",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_teo"
+      ]
+     ]
+    },
+    {
+     "text": "Co myślisz o Jagnie?",
+     "goto": "op_jagna",
+     "once": true
+    },
+    {
+     "text": "Jak idzie budowa łodzi?",
+     "goto": "boat",
+     "if": [
+      [
+       "flag",
+       "boat_parts_given"
+      ],
+      [
+       "!flag",
+       "boat_built"
+      ]
+     ]
+    },
+    {
+     "text": "Jagna sprzedała rafy koronie.",
+     "goto": "council",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "flag",
+       "mila_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Gdzie jest kościana róża Jagny?",
+     "goto": "rose",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "flag",
+       "jagna_gone"
+      ],
+      [
+       "!has",
+       "roza_raf",
+       1
+      ],
+      [
+       "!flag",
+       "roza_told"
+      ],
+      [
+       "!flag",
+       "flagship_burned"
+      ]
+     ]
+    },
+    {
+     "text": "Gdzie jest kościana róża Jagny?",
+     "goto": "rose_washed",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "flag",
+       "jagna_gone"
+      ],
+      [
+       "!has",
+       "roza_raf",
+       1
+      ],
+      [
+       "flag",
+       "flagship_burned"
+      ]
+     ]
+    },
+    {
+     "text": "Zatoka stanie z całą wyspą na Grobli?",
+     "goto": "ally",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "flag",
+       "teo_leader"
+      ],
+      [
+       "!flag",
+       "sojusz_wrakarze"
+      ]
+     ]
+    },
+    {
+     "text": "Jagna sprzedała rafy koronie.",
+     "goto": "council_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "jagna_gone"
+      ],
+      [
+       "flag",
+       "sojusz_jagna_no"
+      ],
+      [
+       "flag",
+       "mila_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Jagna sprzedała rafy koronie.",
+     "goto": "council_no_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "jagna_gone"
+      ],
+      [
+       "flag",
+       "sojusz_jagna_no"
+      ],
+      [
+       "!flag",
+       "mila_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Co zrobimy z flotą?",
+     "goto": "fire_offer",
+     "if": [
+      [
+       "chapter",
+       5
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Flagowiec płonie.",
+     "goto": "fire_done",
+     "if": [
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "running"
+      ],
+      [
+       "flag",
+       "flagship_burned"
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ]
+     ]
+    },
+    {
+     "text": "Jagna sprzedała rafy koronie.",
+     "goto": "council_no",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "!flag",
+       "mila_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "tides": {
+   "say": [
+    [
+     "npc",
+     "Woda schodzi z Łach dwa razy na dobę: nad ranem i po południu. Na siedem godzin, czasem krócej."
+    ],
+    [
+     "npc",
+     "Potem wraca i sięga do pasa. Trzeźwy przebrnie. Pijanego z workiem bursztynu raz zabrała. Worka szkoda."
+    ]
+   ],
+   "goto": "start"
+  },
+  "wreck": {
+   "say": [
+    [
+     "npc",
+     "„Szczupak”. Rozbił się zeszłej jesieni. Kapitan miał kufer, którego nikt jeszcze nie wyciągnął."
+    ],
+    [
+     "npc",
+     "Woda pilnuje go lepiej niż straż. A topielce pilnują wody."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job": {
+   "say": [
+    [
+     "npc",
+     "Przynieś mi kufer kapitana ze „Szczupaka”. Najlepiej przy odpływie, bo po pas w wodzie nikt jeszcze nie uciekł topielcom."
+    ],
+    [
+     "npc",
+     "Podzielimy się uczciwie: ja biorę zawartość, ty moją dozgonną wdzięczność. I trochę bursztynu."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Biorę to.",
+     "goto": "job_accept"
+    },
+    {
+     "text": "Później.",
+     "goto": "start"
+    }
+   ]
+  },
+  "job_accept": {
+   "do": [
+    [
+     "quest_start",
+     "kufer",
+     "Gruby Teo chce kufra kapitana z wraku „Szczupaka” na Łachach. Najłatwiej dojść do wraku podczas odpływu – rano albo przed wieczorem."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "I nie otwieraj go! Żartuję, i tak nie dasz rady. Kłódka z lądu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_done": {
+   "do": [
+    [
+     "take",
+     "kufer_kapitana",
+     1
+    ],
+    [
+     "quest_done",
+     "kufer",
+     "Oddałem Teo kufer ze „Szczupaka”. Teo poprze mnie u Jagny.",
+     "Oddałem Teo kufer ze „Szczupaka”."
+    ],
+    [
+     "xp",
+     400
+    ],
+    [
+     "give",
+     "bursztyn",
+     50
+    ],
+    [
+     "flag",
+     "support_teo"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Ha! Jeszcze mokry. Kapitan by płakał. Ja też płaczę – ze szczęścia."
+    ],
+    [
+     "npc",
+     "Pięćdziesiąt bursztynów, jak obiecałem. I mój głos u Jagny, jeśli chcesz do nas.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Pięćdziesiąt bursztynów, jak obiecałem.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Poprę każdego, kto przyniesie mi kufer ze „Szczupaka”. Taka jest cena mojej przyjaźni. Niska, co?"
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_jagna": {
+   "say": [
+    [
+     "npc",
+     "Ruda jest jak sztorm. Lepiej przy niej nie stać na otwartym pokładzie."
+    ],
+    [
+     "npc",
+     "Ale nikt lepiej nie wie, gdzie morze coś wyrzuci."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Uważaj na przypływ. I na Milę. W tej kolejności albo odwrotnie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Zzz… jeszcze jeden… co? Rano. Wszystko rano."
+    ]
+   ],
+   "goto": "end"
+  },
+  "boat": {
+   "say": [
+    [
+     "npc",
+     "Żebra są twardsze niż moje postanowienia."
+    ],
+    [
+     "npc",
+     "A postanowiłem nie pić do wieczora. Więc pracuj, nie gadaj."
+    ]
+   ],
+   "goto": "start"
+  },
+  "council": {
+   "say": [
+    [
+     "npc",
+     "Mila mówi to samo co ty?"
+    ],
+    [
+     "hero",
+     "Mila widziała, jak płynie nocą do floty."
+    ],
+    [
+     "narr",
+     "Teo długo patrzy na kadłub, który łata od rana."
+    ],
+    [
+     "npc",
+     "Dwanaście miejsc na łodzi. Nas jest trzydziestu. Liczyć umiem, chłopcze."
+    ],
+    [
+     "npc",
+     "Zwołam radę kapitanów. Jak Jagna zechce, niech się tłumaczy."
+    ],
+    [
+     "narr",
+     "Rada trwa do świtu. Rano łodzi z kości nie ma na brzegu, a Jagny nie ma w Zatoce."
+    ],
+    [
+     "npc",
+     "Wzięła łódź i ośmiu najwierniejszych. Niech ją rafy osądzą."
+    ],
+    [
+     "npc",
+     "Od dziś Zatoka słucha rady. A rada słucha mnie. Na razie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_deposed"
+    ],
+    [
+     "flag",
+     "jagna_gone"
+    ],
+    [
+     "unflag",
+     "boat_built"
+    ],
+    [
+     "flag",
+     "teo_leader"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Rada kapitanów wysłuchała Mili i mnie. Jagna odpłynęła nocą łodzią z kości z ośmioma najwierniejszymi. Zatoką rządzi teraz rada – czyli Gruby Teo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "council_no": {
+   "say": [
+    [
+     "npc",
+     "Jagna? Nasza Jagna?"
+    ],
+    [
+     "npc",
+     "Takie rzeczy mówi się przy świadkach, chłopcze. Inaczej to tylko złość młodego na starszego."
+    ]
+   ],
+   "goto": "start"
+  },
+  "rose": {
+   "say": [
+    [
+     "npc",
+     "Nosiła ją na szyi. Odpłynęła z nią do floty."
+    ],
+    [
+     "npc",
+     "Chcesz ją? To musisz zajrzeć na flagowiec. Ja bym tam nie zaglądał."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "roza_told"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Teo: Jagna zabrała kościaną różę ze sobą na flagowiec."
+    ]
+   ],
+   "goto": "start"
+  },
+  "rose_washed": {
+   "say": [
+    [
+     "npc",
+     "Odpłynęła z nią na flagowiec. A flagowiec, jak wiesz, już nie pływa."
+    ],
+    [
+     "narr",
+     "Teo sięga za pazuchę i wyjmuje kościaną różę na nadpalonym rzemieniu."
+    ],
+    [
+     "npc",
+     "Morze oddało ją dziś rano, razem z kawałkiem relingu. Jagny nie oddało."
+    ],
+    [
+     "npc",
+     "Bierz. Mnie ona tylko przypomina, ile było miejsc na łodzi."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "roza_raf",
+     1
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Morze wyrzuciło kościaną różę Jagny na brzeg. Teo mi ją oddał. Część raf."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ally": {
+   "say": [
+    [
+     "npc",
+     "Rada mówi: stoimy. Ja mówię: niech blaszaki pierwsze dostaną po hełmach."
+    ],
+    [
+     "npc",
+     "Na łodzi było dwanaście miejsc. Na Grobli zmieszczą się wszyscy."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sojusz_wrakarze"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Teo: Zatoka stanie na Grobli razem z innymi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "council_s": {
+   "say": [
+    [
+     "npc",
+     "Mila mówi to samo co ty?"
+    ],
+    [
+     "hero",
+     "Mila widziała, jak Jagna płynie nocą do floty."
+    ],
+    [
+     "npc",
+     "Dwanaście miejsc na łodzi. Nas jest trzydziestu. Liczyć umiem, nawet jak ktoś nie jest z Zatoki."
+    ],
+    [
+     "narr",
+     "Rada trwa do świtu. Rano łodzi z kości nie ma na brzegu, a Jagny nie ma w Zatoce."
+    ],
+    [
+     "npc",
+     "Wzięła łódź i ośmiu najwierniejszych. Od dziś Zatoka słucha rady."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "jagna_gone"
+    ],
+    [
+     "unflag",
+     "boat_built"
+    ],
+    [
+     "flag",
+     "teo_leader"
+    ],
+    [
+     "xp",
+     1000
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Rada kapitanów wysłuchała Mili. Jagna odpłynęła do floty łodzią z kości. Zatoką rządzi rada – czyli Gruby Teo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "fire_offer": {
+   "say": [
+    [
+     "npc",
+     "Flota stoi za rafami jak u siebie w porcie. Pora im przypomnieć, czyja to zatoka."
+    ],
+    [
+     "npc",
+     "Flagowiec ma prochownię na dziobie. Jedna iskra i będzie fajerwerk aż do lądu."
+    ],
+    [
+     "npc",
+     "Łódkę zostawiłem przy głowie Grobli. Wiosła owinięte szmatami. Płyń nocą."
+    ],
+    [
+     "hero",
+     "A jak wrócę?"
+    ],
+    [
+     "npc",
+     "Wiosłuj, jakby cię goniło całe królestwo. Bo będzie."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "ogien_na_flagowcu",
+     "Za rafami stoi królewski flagowiec. W prochowni na dziobie ma beczki prochu dla kusz i dział. Nocą, łódką spod głowy Grobli, mam dopłynąć, podpalić lont i wrócić, zanim wybuchnie."
+    ],
+    [
+     "flag",
+     "ogien_boat"
+    ]
+   ],
+   "goto": "start"
+  },
+  "fire_done": {
+   "say": [
+    [
+     "npc",
+     "Ha! Takiego ognia ta zatoka jeszcze nie widziała, a widziała niejeden."
+    ],
+    [
+     "npc",
+     "Rada stawia ci beczkę. Pustą, bo pełną wypiliśmy na twoją cześć."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     4000
+    ],
+    [
+     "quest_done",
+     "ogien_na_flagowcu",
+     "Flagowiec spłonął. Flota za rafami straciła okręt kanclerza i połowę prochu. Przy odpływie będą ostrożniejsi – i wolniejsi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "council_no_s": {
+   "goto": "council_no"
+  },
+  "job_open": {
+   "say": [
+    [
+     "npc",
+     "Hm. Wieko chodzi jak drzwi od karczmy. Ktoś tu był przede mną."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Morze.",
+     "goto": "job_sea"
+    },
+    {
+     "text": "Ja. Szukałem swojego nazwiska.",
+     "goto": "job_name"
+    }
+   ]
+  },
+  "job_sea": {
+   "say": [
+    [
+     "npc",
+     "Morze. Z kordem."
+    ],
+    [
+     "npc",
+     "Dwadzieścia bursztynów. Resztę niech ci dopłaci morze."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "kufer_kapitana",
+     1
+    ],
+    [
+     "quest_done",
+     "kufer",
+     "Oddałem Teo otwarty kufer i zwaliłem na morze. Nie uwierzył. Teo poprze mnie u Jagny.",
+     "Oddałem Teo otwarty kufer i zwaliłem na morze. Nie uwierzył."
+    ],
+    [
+     "xp",
+     400
+    ],
+    [
+     "give",
+     "bursztyn",
+     20
+    ],
+    [
+     "flag",
+     "support_teo"
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_name": {
+   "say": [
+    [
+     "npc",
+     "I znalazłeś?"
+    ],
+    [
+     "hero",
+     "Znalazłem."
+    ],
+    [
+     "narr",
+     "Teo długo ogląda dno kufra."
+    ],
+    [
+     "npc",
+     "Ja na swojej liście byłem trzeci. Też z dobrą datą."
+    ],
+    [
+     "npc",
+     "Masz pięćdziesiąt, jak obiecałem. Głos u Jagny też. Tacy jak my muszą na siebie głosować.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Masz pięćdziesiąt, jak obiecałem. Tacy jak my nie powinni się oszukiwać.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "kufer_kapitana",
+     1
+    ],
+    [
+     "quest_done",
+     "kufer",
+     "Przyznałem się Teo, że otworzyłem kufer. Jego też wpisano na listę, zanim cokolwiek zrobił. Teo poprze mnie u Jagny.",
+     "Przyznałem się Teo, że otworzyłem kufer. Jego też wpisano na listę, zanim cokolwiek zrobił."
+    ],
+    [
+     "xp",
+     500
+    ],
+    [
+     "give",
+     "bursztyn",
+     50
+    ],
+    [
+     "flag",
+     "support_teo"
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

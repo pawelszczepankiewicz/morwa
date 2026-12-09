@@ -1,0 +1,1026 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "flag",
+     "mapa_raf_taken"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Ktoś zdjął skórę z mojej ramy. Mgła wie, kto chodzi nocą po Kręgach."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "mgla"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Mgła cię zna. Siadaj przy ogniu."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "straznicy"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Nosisz barwy Grobli. Mgła pamięta i to."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "wrakarze"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Pachniesz smołą i cudzym nieszczęściem. Mów."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Stój na skraju kręgu. Dalej nie wchodzą ci, których mgła nie zna."
+    ],
+    [
+     "npc",
+     "Oskolm. Starszy Ludu. Mów krótko – kamienie słuchają, a nie lubią gadulstwa."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Czym jest Lud Mgieł?",
+     "goto": "folk",
+     "once": true
+    },
+    {
+     "text": "Czego chcecie od odpływu?",
+     "goto": "ebb",
+     "once": true
+    },
+    {
+     "text": "Chcę dołączyć do Ludu Mgieł.",
+     "goto": "join",
+     "if": [
+      [
+       "quest",
+       "proba_mgly",
+       "none"
+      ],
+      [
+       "no_faction"
+      ]
+     ]
+    },
+    {
+     "text": "Mam poparcie Ilmy, Tarna i Ivi.",
+     "goto": "path",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "proba_mgly",
+       "running"
+      ],
+      [
+       "flag",
+       "support_ilma"
+      ],
+      [
+       "flag",
+       "support_tarn"
+      ],
+      [
+       "flag",
+       "support_ivi"
+      ]
+     ]
+    },
+    {
+     "text": "Jestem gotów. Pokaż mi Ścieżkę.",
+     "goto": "go",
+     "if": [
+      [
+       "flag",
+       "mist_explained"
+      ],
+      [
+       "night"
+      ],
+      [
+       "!flag",
+       "mist_trial_active"
+      ],
+      [
+       "!flag",
+       "mist_trial_done"
+      ],
+      [
+       "no_weapon"
+      ],
+      [
+       "no_faction"
+      ]
+     ]
+    },
+    {
+     "text": "Jestem gotów. Pokaż mi Ścieżkę.",
+     "goto": "iron",
+     "if": [
+      [
+       "flag",
+       "mist_explained"
+      ],
+      [
+       "night"
+      ],
+      [
+       "!flag",
+       "mist_trial_active"
+      ],
+      [
+       "!flag",
+       "mist_trial_done"
+      ],
+      [
+       "!no_weapon"
+      ]
+     ]
+    },
+    {
+     "text": "Kiedy mogę wejść na Ścieżkę?",
+     "goto": "when",
+     "if": [
+      [
+       "flag",
+       "mist_explained"
+      ],
+      [
+       "!night"
+      ],
+      [
+       "!flag",
+       "mist_trial_done"
+      ]
+     ]
+    },
+    {
+     "text": "Doszedłem do Starego Kamienia.",
+     "goto": "joined",
+     "if": [
+      [
+       "flag",
+       "mist_trial_done"
+      ],
+      [
+       "quest",
+       "proba_mgly",
+       "running"
+      ],
+      [
+       "no_faction"
+      ]
+     ]
+    },
+    {
+     "text": "Byłem na królewskim wraku.",
+     "goto": "wrak",
+     "if": [
+      [
+       "quest",
+       "krolewski_wrak",
+       "running"
+      ],
+      [
+       "flag",
+       "opened_c_krolewski_wrak"
+      ],
+      [
+       "faction",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Ivi przysyła mnie z pieśnią.",
+     "goto": "song",
+     "if": [
+      [
+       "quest",
+       "piesn_przyplywu",
+       "running"
+      ],
+      [
+       "flag",
+       "piesn_told"
+      ]
+     ]
+    },
+    {
+     "text": "Wrakarze chcą twojej mapy raf.",
+     "goto": "maps_warn",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "!flag",
+       "mapa_raf_gone"
+      ]
+     ]
+    },
+    {
+     "text": "Kamienie wciąż milczą?",
+     "goto": "voice_offer",
+     "if": [
+      [
+       "chapter",
+       3
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "quest",
+       "piesn_przyplywu",
+       "done"
+      ],
+      [
+       "quest",
+       "glos_glebi",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Głębia odpowiedziała.",
+     "goto": "voice_report",
+     "if": [
+      [
+       "quest",
+       "glos_glebi",
+       "running"
+      ],
+      [
+       "flag",
+       "glos_heard"
+      ]
+     ]
+    },
+    {
+     "text": "Rozmawiałeś z ludźmi z lądu.",
+     "goto": "colors",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "!flag",
+       "barwy_talked"
+      ]
+     ]
+    },
+    {
+     "text": "Twój najstarszy kamień…",
+     "goto": "stone",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "!flag",
+       "kamien_piesni_given"
+      ],
+      [
+       "!has",
+       "kamien_piesni",
+       1
+      ],
+      [
+       "!flag",
+       "stone_refused"
+      ]
+     ]
+    },
+    {
+     "text": "Krąg stanie z całą wyspą na Grobli?",
+     "goto": "ally",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "sojusz_oskolm_no"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "folk": {
+   "say": [
+    [
+     "npc",
+     "Byliśmy tu, zanim pierwsza łódź z wygnańcami uderzyła o rafę."
+    ],
+    [
+     "npc",
+     "Budowaliśmy Groblę, kiedy wasi królowie jeszcze jedli palcami. Dziś pilnujemy tego, co zostało."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ebb": {
+   "say": [
+    [
+     "npc",
+     "Niczego. Odpływ to Oddech Morza. Kto chce go ukraść, ten się udusi."
+    ],
+    [
+     "npc",
+     "Ale wy, obcy, i tak będziecie biec po Grobli. Zawsze biegniecie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "join": {
+   "say": [
+    [
+     "npc",
+     "Mgła nie przyjmuje obcych. Ale czasem przyjmuje tych, za których ktoś poręczy."
+    ],
+    [
+     "npc",
+     "Ilma, Tarn i Ivi. Jeśli troje z nich powie twoje imię przy ogniu – pokażę ci Ścieżkę Mgły."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "proba_mgly",
+     "Starszy Oskolm pokaże mi Ścieżkę Mgły, jeśli poręczą za mnie Ilma, łowca Tarn i Ivi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "path": {
+   "say": [
+    [
+     "npc",
+     "Ścieżka Mgły zaczyna się za kręgiem, na wschodzie. Cztery kamienie, potem Stary Kamień."
+    ],
+    [
+     "npc",
+     "Idziesz nocą. Bez żelaza – broń zostaw w sakwie, nie w ręce i nie u pasa."
+    ],
+    [
+     "npc",
+     "Gdy będziesz gotów, przyjdź do mnie po zmroku."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "mist_explained"
+    ],
+    [
+     "quest_entry",
+     "proba_mgly",
+     "Troje poręczyło. Ścieżka Mgły: nocą, bez broni (zdjętej, nie tylko schowanej), od kręgu na wschód – cztery kamienie i Stary Kamień. Zacząć mam od rozmowy z Oskolmem po zmroku."
+    ]
+   ],
+   "goto": "start"
+  },
+  "when": {
+   "say": [
+    [
+     "npc",
+     "Mgła wstaje po zmroku. Wtedy przyjdź."
+    ]
+   ],
+   "goto": "start"
+  },
+  "iron": {
+   "say": [
+    [
+     "npc",
+     "Czuję żelazo przy twoim boku."
+    ],
+    [
+     "npc",
+     "Zdejmij je, zanim staniesz na Ścieżce. Mgła nie przepuszcza tych, którzy przychodzą z ostrzem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "go": {
+   "say": [
+    [
+     "npc",
+     "Idź. Kamienie same powiedzą ci, dokąd."
+    ],
+    [
+     "npc",
+     "A jeśli zabłądzisz – nie wołaj. Mgła lubi, jak ktoś woła."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "mist_trial_active"
+    ],
+    [
+     "flag",
+     "mist_step",
+     0
+    ]
+   ],
+   "goto": "end"
+  },
+  "joined": {
+   "say": [
+    [
+     "npc",
+     "Mgła cię przepuściła. To więcej, niż mogę powiedzieć o większości ludzi."
+    ],
+    [
+     "npc",
+     "Od dziś jesteś z Ludu Mgieł. Weź płaszcz."
+    ],
+    [
+     "npc",
+     "Tarn nauczy cię noża, Ilma – zwinności. Reszty nauczy cię mgła."
+    ],
+    [
+     "npc",
+     "Dziś odpocznij. Kamienie są niespokojne. Coś idzie od morza."
+    ]
+   ],
+   "do": [
+    [
+     "join",
+     "mgla"
+    ],
+    [
+     "give",
+     "plaszcz_mgiel",
+     1
+    ],
+    [
+     "quest_done",
+     "proba_mgly",
+     "Przeszedłem Ścieżkę Mgły. Jestem z Ludu Mgieł."
+    ],
+    [
+     "xp",
+     1000
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Niech mgła cię skryje."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "…Kamienie mówiły, że przyjdziesz. Nie mówiły, że w nocy."
+    ],
+    [
+     "npc",
+     "Odejdź."
+    ]
+   ],
+   "goto": "end"
+  },
+  "wrak": {
+   "say": [
+    [
+     "npc",
+     "Statek z koroną na żaglu, rozbity o nasze rafy."
+    ],
+    [
+     "npc",
+     "Morze się broni. Ale korona ma wiele statków, a morze tylko jeden oddech."
+    ],
+    [
+     "hero",
+     "W ładowni był list. Ktoś na lądzie wie o Grobli więcej niż my."
+    ],
+    [
+     "npc",
+     "Ktoś zawsze wie więcej. Pytanie, kto zapłaci za tę wiedzę."
+    ]
+   ],
+   "do": [
+    [
+     "quest_done",
+     "krolewski_wrak",
+     "Zdałem relację z królewskiego wraku. Wyspa huczy od plotek."
+    ],
+    [
+     "xp",
+     800
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ]
+   ],
+   "goto": "start"
+  },
+  "song": {
+   "say": [
+    [
+     "npc",
+     "Powiedz ostatnią zwrotkę."
+    ],
+    [
+     "hero",
+     "„Kto odbierze morzu oddech, ten pierwszy usłyszy, jak krzyczy.”"
+    ],
+    [
+     "narr",
+     "Oskolm długo milczy. Ogień trzaska."
+    ],
+    [
+     "npc",
+     "Ktoś chce odebrać morzu oddech. Pieśń nie kłamie. Ona tylko nie mówi kto."
+    ],
+    [
+     "hero",
+     "A drzwi? Kamienna droga, która trzyma drzwi zamknięte?"
+    ],
+    [
+     "npc",
+     "Na to jeszcze za wcześnie. Dla ciebie i dla mnie."
+    ],
+    [
+     "npc",
+     "Słuchałeś dobrze. Od dziś jesteś słuchającym. Noś to blisko serca."
+    ],
+    [
+     "npc",
+     "I weź kieł. Tarn mówi, że masz do niego rękę."
+    ]
+   ],
+   "do": [
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "zab_oddechu",
+     1
+    ],
+    [
+     "give",
+     "kiel_mgly",
+     1
+    ],
+    [
+     "xp",
+     1200
+    ],
+    [
+     "quest_done",
+     "piesn_przyplywu",
+     "Oskolm wysłuchał pieśni. Ktoś chce „odebrać morzu oddech”. O drzwiach nie chciał mówić. Zostałem słuchającym."
+    ]
+   ],
+   "goto": "start"
+  },
+  "maps_warn": {
+   "say": [
+    [
+     "npc",
+     "Wiem, że chcą. Ich łodzie od tygodnia kręcą się przy rafach."
+    ],
+    [
+     "npc",
+     "Nie wiedziałem tylko, że przyślą kartografa. Dobrze, że przyszedłeś najpierw do mnie."
+    ],
+    [
+     "narr",
+     "Oskolm wstaje i idzie do ziemianki. Wraca z pustymi rękami."
+    ],
+    [
+     "npc",
+     "Skóry już nie ma na ramie. Mgła ją schowała."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "mapa_raf_gone"
+    ],
+    [
+     "flag",
+     "mapa_raf_hidden"
+    ],
+    [
+     "flag",
+     "oskolm_warned"
+    ],
+    [
+     "xp",
+     500
+    ],
+    [
+     "quest_entry",
+     "kradziez_map",
+     "Powiedziałem Oskolmowi, czego chce Jagna. Schował mapę raf. Jagnie będę musiał coś powiedzieć."
+    ]
+   ],
+   "goto": "start"
+  },
+  "voice_offer": {
+   "say": [
+    [
+     "npc",
+     "Milczą. Odkąd morze oddaje ludzi w żelazie, Ivi słyszy już tylko szum."
+    ],
+    [
+     "npc",
+     "Na wschodnim krańcu Łach są stare schody. Prowadzą do Głębi – tam, skąd przyszliśmy."
+    ],
+    [
+     "npc",
+     "Zejdziesz na nie o świcie, w najniższej wodzie. Z kamieniem w dłoni."
+    ],
+    [
+     "npc",
+     "I zaśpiewasz zwrotkę, której ci nie przetłumaczyłem. Ivi cię jej nauczy."
+    ],
+    [
+     "hero",
+     "A jeśli Głębia odpowie?"
+    ],
+    [
+     "npc",
+     "To powtórzysz mi każde słowo. Każde."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "glos_glebi",
+     "Oskolm: kamienie milkną. Ivi ma mnie nauczyć zwrotki o drzwiach. Potem o świcie, w najniższej wodzie, zejdę ze śpiewającym kamieniem na stare schody na wschodnim krańcu Łach. Jeśli Głębia odpowie – każde słowo dla Oskolma."
+    ]
+   ],
+   "goto": "start"
+  },
+  "voice_report": {
+   "say": [
+    [
+     "npc",
+     "Mów. Słowo w słowo."
+    ],
+    [
+     "hero",
+     "Serce bije za szybko. Ktoś kłuje je z lądu, przez kamienną drogę."
+    ],
+    [
+     "hero",
+     "Kiedy morze odejdzie, drzwi staną otworem. Niech nikt nie wchodzi z żelazem."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "I jeszcze: drzwi nie są dla starszych.",
+     "goto": "voice_all"
+    },
+    {
+     "text": "To wszystko.",
+     "goto": "voice_hide"
+    }
+   ]
+  },
+  "voice_all": {
+   "say": [
+    [
+     "narr",
+     "Oskolm zamyka oczy. Ogień trzaska bardzo długo."
+    ],
+    [
+     "npc",
+     "…Tak powiedziała?"
+    ],
+    [
+     "npc",
+     "Do nas Głębia od trzech pokoleń mówi tylko szumem. A do obcego mówi pełnymi zdaniami."
+    ],
+    [
+     "npc",
+     "Zapomnij te ostatnie słowa, Wit. Dla dobra Kręgów."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "glos_truth"
+    ]
+   ],
+   "goto": "voice_end"
+  },
+  "voice_hide": {
+   "say": [
+    [
+     "npc",
+     "Drzwi staną otworem…"
+    ],
+    [
+     "narr",
+     "Oskolm uśmiecha się pierwszy raz, odkąd go znasz."
+    ],
+    [
+     "npc",
+     "Czekaliśmy siedem razy po siedem lat."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "glos_hidden"
+    ]
+   ],
+   "goto": "voice_end"
+  },
+  "voice_end": {
+   "say": [
+    [
+     "npc",
+     "Zaniosłeś pieśń do Głębi i przyniosłeś jej odpowiedź. Od dziś jesteś niosącym pieśń."
+    ],
+    [
+     "npc",
+     "Ta łuska leżała na najniższym stopniu, kiedy byłem młody. Teraz jest twoja."
+    ]
+   ],
+   "do": [
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "luska_glebi",
+     1
+    ],
+    [
+     "xp",
+     1500
+    ],
+    [
+     "quest_done",
+     "glos_glebi",
+     "Powtórzyłem Oskolmowi słowa Głębi i zostałem niosącym pieśń. Starszyzna czeka na drzwi, które otworzą się przy odpływie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors": {
+   "say": [
+    [
+     "narr",
+     "Oskolm nie odrywa wzroku od ognia."
+    ],
+    [
+     "npc",
+     "Rozmawiałem z ludźmi, którzy obiecali nam dom."
+    ],
+    [
+     "npc",
+     "Kiedy morze odejdzie na zawsze, Głębia wyjdzie na słońce. Nasze miasto. Po trzech pokoleniach w ziemiankach."
+    ],
+    [
+     "npc",
+     "Potrzebują tylko pieśni, która otwiera drzwi. My ją mamy. Ty też ją masz."
+    ],
+    [
+     "hero",
+     "Kiedy Serce stanie, z Głębi wyjdą wszyscy topielcy. Budowniczy mi to powiedział."
+    ],
+    [
+     "npc",
+     "Budowniczowie wygnali nas z Głębi. Ich duch powie wszystko, żebyśmy nie wrócili."
+    ],
+    [
+     "npc",
+     "Zaśpiewasz z nami przy odpływie, niosący pieśń? Ludzie z lądu dotrzymają słowa. Muszą."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "barwy_talked"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Oskolm układa się z ludźmi z lądu. Obiecali Ludowi Mgieł zatopione miasto, kiedy morze odejdzie – w zamian za pieśń, która otwiera drzwi do Serca."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zaśpiewam.",
+     "goto": "colors_side"
+    },
+    {
+     "text": "Nie. Ta pieśń otworzy drzwi im, nie nam.",
+     "goto": "colors_refuse"
+    }
+   ]
+  },
+  "colors_side": {
+   "say": [
+    [
+     "npc",
+     "Krąg cię nie zapomni."
+    ],
+    [
+     "narr",
+     "Oskolm wciska ci w dłoń trzy flakoniki z zielonym światłem w środku."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sided_oskolm"
+    ],
+    [
+     "flag",
+     "sided_leader"
+    ],
+    [
+     "give",
+     "esencja_plywow",
+     3
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Obiecałem Oskolmowi, że zaśpiewam pieśń drzwi, kiedy morze odejdzie. Ludzie z lądu obiecali Ludowi Mgieł jego miasto. Budowniczy mówi, że to kłamstwo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors_refuse": {
+   "say": [
+    [
+     "npc",
+     "Więc jesteś tylko obcym w płaszczu mgieł."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_enemy"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Odmówiłem Oskolmowi. Ilma chce czego innego niż on, ale bez świadka krąg jej nie posłucha. Tarn chodzi nocami po lesie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "stone": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "sided_oskolm"
+      ]
+     ],
+     "goto": "stone_yes"
+    }
+   ],
+   "goto": "stone_no"
+  },
+  "stone_yes": {
+   "say": [
+    [
+     "npc",
+     "Pierwszy kamień? Zaśpiewasz z nim przy odpływie. Tak będzie najlepiej."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "kamien_piesni",
+     1
+    ],
+    [
+     "flag",
+     "kamien_piesni_given"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Oskolm dał mi Kamień pieśni – myśli, że zaśpiewam nim pieśń drzwi. Część pieśni."
+    ]
+   ],
+   "goto": "start"
+  },
+  "stone_no": {
+   "say": [
+    [
+     "npc",
+     "Pierwszy kamień nie opuści Kręgu. Nie dla obcego."
+    ],
+    [
+     "npc",
+     "Leży tam, gdzie śpię. I tam zostanie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "stone_refused"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Oskolm nie odda Kamienia pieśni. Trzyma go w swojej ziemiance i śpi przy niej od drugiej do szóstej."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ally": {
+   "say": [
+    [
+     "npc",
+     "Krąg stanie tam, gdzie pieśń. Nie obok blaszaków i złodziei wraków."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sojusz_oskolm_no"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Oskolm nie stanie obok innych. Dopóki on prowadzi Krąg, sojuszu nie będzie. Ilma chce czego innego, ale krąg posłucha tylko kogoś z Ludu. Tarn chodzi nocami po lesie."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

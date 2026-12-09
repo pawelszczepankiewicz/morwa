@@ -1,0 +1,346 @@
+{
+ "topielec": {
+  "name": "Topielec",
+  "hp": 55,
+  "damage": 9,
+  "protection": 2,
+  "xp": 60,
+  "loot": [
+   [
+    "kosc_topielca",
+    1,
+    1,
+    1.0
+   ],
+   [
+    "bursztyn",
+    3,
+    8,
+    0.4
+   ]
+  ],
+  "frames": "skeleton",
+  "behavior": "hunter",
+  "active": "always",
+  "sight": 120,
+  "speed": 40,
+  "lunge": 55,
+  "windup": 0.14
+ },
+ "topielec_noc": {
+  "name": "Topielec",
+  "hp": 75,
+  "damage": 15,
+  "protection": 2,
+  "xp": 60,
+  "loot": [
+   [
+    "kosc_topielca",
+    1,
+    1,
+    1.0
+   ],
+   [
+    "bursztyn",
+    3,
+    8,
+    0.4
+   ]
+  ],
+  "frames": "skeleton",
+  "behavior": "hunter",
+  "active": "night",
+  "sight": 150,
+  "speed": 48,
+  "lunge": 70,
+  "windup": 0.14
+ },
+ "krab": {
+  "name": "Krab skalny",
+  "frames": "crab",
+  "hp": 32,
+  "damage": 7,
+  "protection": 4,
+  "xp": 25,
+  "behavior": "territorial",
+  "active": "low_tide",
+  "sight": 60,
+  "speed": 46,
+  "loot": [
+   [
+    "mieso_kraba",
+    1,
+    1,
+    0.8
+   ],
+   [
+    "skorupa_kraba",
+    1,
+    1,
+    1.0
+   ]
+  ],
+  "returns": 2,
+  "lunge": 70,
+  "rest": [
+   0.6,
+   1.0
+  ]
+ },
+ "topielec_kapitan": {
+  "name": "Topielec-kapitan",
+  "frames": "skeleton_captain",
+  "hp": 320,
+  "damage": 24,
+  "protection": 6,
+  "xp": 300,
+  "behavior": "hunter",
+  "active": "chapter2",
+  "sight": 140,
+  "speed": 40,
+  "loot": [
+   [
+    "bursztyn",
+    20,
+    40,
+    1.0
+   ],
+   [
+    "kosc_topielca",
+    2,
+    2,
+    1.0
+   ]
+  ],
+  "poise": 3,
+  "windup": 0.3,
+  "charge": 200,
+  "lunge": 70,
+  "reach": 26
+ },
+ "topielec_zbrojny": {
+  "name": "Topielec w zbroi",
+  "frames": "skeleton_armored",
+  "hp": 170,
+  "damage": 22,
+  "protection": 8,
+  "xp": 180,
+  "behavior": "hunter",
+  "active": "chapter2_night",
+  "sight": 130,
+  "speed": 34,
+  "loot": [
+   [
+    "napiersnik_z_herbem",
+    1,
+    1,
+    1.0
+   ],
+   [
+    "bursztyn",
+    5,
+    15,
+    0.6
+   ]
+  ],
+  "poise": 2,
+  "guard": true,
+  "windup": 0.2,
+  "lunge": 55
+ },
+ "topielec_glebi": {
+  "name": "Topielec z Głębi",
+  "frames": "skeleton_armored",
+  "hp": 170,
+  "damage": 24,
+  "protection": 10,
+  "xp": 220,
+  "behavior": "hunter",
+  "active": "always",
+  "sight": 140,
+  "speed": 40,
+  "loot": [
+   [
+    "bursztyn",
+    10,
+    25,
+    0.8
+   ],
+   [
+    "napar_z_mchu",
+    1,
+    1,
+    0.25
+   ]
+  ],
+  "poise": 2,
+  "windup": 0.2,
+  "lunge": 70,
+  "charge": 170
+ },
+ "straznik_serca": {
+  "name": "Strażnik Serca",
+  "frames": "stone_guardian",
+  "hp": 1000,
+  "damage": 42,
+  "protection": 14,
+  "xp": 1000,
+  "behavior": "hunter",
+  "active": "flag:guardian_awake",
+  "statue": true,
+  "sight": 280,
+  "speed": 32,
+  "reach": 34,
+  "loot": [
+   [
+    "oko_straznika",
+    1,
+    1,
+    1.0
+   ],
+   [
+    "bursztyn",
+    40,
+    60,
+    1.0
+   ]
+  ],
+  "poise": 5,
+  "windup": 0.4,
+  "heavy": true,
+  "slam": 64,
+  "lunge": 40,
+  "off_balance": 1.6
+ },
+ "zolnierz_korony": {
+  "name": "Żołnierz korony",
+  "frames": "royal_marine",
+  "hp": 190,
+  "damage": 27,
+  "protection": 11,
+  "xp": 260,
+  "behavior": "hunter",
+  "active": "always",
+  "sight": 100,
+  "speed": 48,
+  "loot": [
+   [
+    "bursztyn",
+    8,
+    20,
+    0.8
+   ],
+   [
+    "napar_z_mchu",
+    1,
+    1,
+    0.3
+   ]
+  ],
+  "poise": 2,
+  "guard": true,
+  "windup": 0.18,
+  "lunge": 75,
+  "rest": [
+   0.7,
+   1.1
+  ]
+ },
+ "dowodca_korony": {
+  "name": "Dowódca korony",
+  "frames": "royal_marine",
+  "hp": 520,
+  "damage": 34,
+  "protection": 14,
+  "xp": 800,
+  "behavior": "hunter",
+  "active": "always",
+  "sight": 150,
+  "speed": 50,
+  "loot": [
+   [
+    "bursztyn",
+    40,
+    80,
+    1.0
+   ]
+  ],
+  "poise": 3,
+  "guard": true,
+  "windup": 0.25,
+  "lunge": 80,
+  "charge": 210,
+  "rest": [
+   0.6,
+   1.0
+  ]
+ },
+ "kusznik_korony": {
+  "name": "Kusznik korony",
+  "frames": "royal_marine",
+  "hp": 110,
+  "damage": 24,
+  "protection": 6,
+  "xp": 240,
+  "behavior": "hunter",
+  "active": "always",
+  "sight": 170,
+  "speed": 44,
+  "loot": [
+   [
+    "bursztyn",
+    8,
+    20,
+    0.8
+   ],
+   [
+    "napar_z_mchu",
+    1,
+    1,
+    0.3
+   ]
+  ],
+  "poise": 1,
+  "guard": false,
+  "windup": 0.18,
+  "lunge": 75,
+  "rest": [
+   1.4,
+   2.0
+  ],
+  "shoot": true
+ },
+ "najemnik": {
+  "name": "Najemnik",
+  "hp": 95,
+  "damage": 17,
+  "protection": 4,
+  "xp": 220,
+  "loot": [
+   [
+    "bursztyn",
+    20,
+    45,
+    1.0
+   ],
+   [
+    "napar_z_mchu",
+    1,
+    1,
+    0.5
+   ]
+  ],
+  "frames": "tarn",
+  "tint": "#8a8296",
+  "behavior": "hunter",
+  "active": "always",
+  "sight": 200,
+  "speed": 54,
+  "lunge": 90,
+  "windup": 0.12,
+  "rest": [
+   0.6,
+   1.0
+  ]
+ }
+}

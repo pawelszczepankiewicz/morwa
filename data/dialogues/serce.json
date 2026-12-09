@@ -1,0 +1,158 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "W kamiennej misie bije światło. Wolno, potem szybciej, potem znowu wolno."
+    ],
+    [
+     "narr",
+     "Za każdym uderzeniem woda w kanałach podnosi się o palec i opada."
+    ],
+    [
+     "hero",
+     "Serce Pływów…"
+    ],
+    [
+     "narr",
+     "W kamieniu wokół misy są trzy puste gniazda. Każde innego kształtu."
+    ],
+    [
+     "hero",
+     "Trzy części klucza. Trzy gniazda.",
+     [
+      [
+       "flag",
+       "key_told"
+      ]
+     ]
+    ],
+    [
+     "hero",
+     "Trzy gniazda. Coś tu kiedyś było. Ktoś to zabrał – albo rozdał.",
+     [
+      [
+       "!flag",
+       "key_told"
+      ]
+     ]
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     500
+    ],
+    [
+     "quest_entry",
+     "ostatni_budowniczy",
+     "Widziałem Serce Pływów. Kamienna misa, w niej światło, które bije jak żywe. Wokół trzy puste gniazda, każde innego kształtu."
+    ]
+   ],
+   "goto": "end"
+  },
+  "choice": {
+   "say": [
+    [
+     "narr",
+     "Serce bije szybko i nierówno, jakby się spieszyło. Trzy gniazda czekają na Klucz."
+    ],
+    [
+     "narr",
+     "Gdzieś za tobą Budowniczy mówi cicho: „Zamknąć, oddać albo odwrócić. Czwartej drogi nie ma.”"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zamknij Serce.",
+     "goto": "close"
+    },
+    {
+     "text": "Oddaj Serce koronie.",
+     "goto": "give"
+    },
+    {
+     "text": "Odwróć pływ.",
+     "goto": "reverse"
+    },
+    {
+     "text": "Jeszcze nie.",
+     "goto": "end"
+    }
+   ]
+  },
+  "close": {
+   "say": [
+    [
+     "narr",
+     "Wkładasz Klucz w gniazda. Kamień, kość i kamień pasują, jakby nigdy ich stamtąd nie wyjmowano."
+    ],
+    [
+     "hero",
+     "Lewo. Niech śpi."
+    ]
+   ],
+   "do": [
+    [
+     "quest_done",
+     "serce_w_rekach",
+     "Zamknąłem Serce. Morze wróci i już nie odejdzie."
+    ],
+    [
+     "ending",
+     "zamknac"
+    ]
+   ],
+   "goto": "end"
+  },
+  "give": {
+   "say": [
+    [
+     "narr",
+     "Wkładasz Klucz w gniazda. Kamień, kość i kamień pasują, jakby nigdy ich stamtąd nie wyjmowano."
+    ],
+    [
+     "hero",
+     "Prawo. Niech staje."
+    ]
+   ],
+   "do": [
+    [
+     "quest_done",
+     "serce_w_rekach",
+     "Oddałem Serce koronie. Morze odejdzie na zawsze – razem z wyspą."
+    ],
+    [
+     "ending",
+     "oddac"
+    ]
+   ],
+   "goto": "end"
+  },
+  "reverse": {
+   "say": [
+    [
+     "narr",
+     "Wkładasz Klucz w gniazda. Kamień, kość i kamień pasują, jakby nigdy ich stamtąd nie wyjmowano."
+    ],
+    [
+     "hero",
+     "W kółko. Niech oddycha za wszystkich."
+    ]
+   ],
+   "do": [
+    [
+     "quest_done",
+     "serce_w_rekach",
+     "Odwróciłem pływ. Morze weźmie Groblę i flotę."
+    ],
+    [
+     "ending",
+     "odwrocic"
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

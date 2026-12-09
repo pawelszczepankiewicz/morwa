@@ -1,0 +1,92 @@
+{
+ "nodes": {
+  "start": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "kufer_opened"
+      ]
+     ],
+     "goto": "empty"
+    }
+   ],
+   "say": [
+    [
+     "narr",
+     "Sól zjadła zamek. Wystarczyłoby podważyć wieko."
+    ],
+    [
+     "narr",
+     "Teo nie mówił, żeby nie otwierać. Teo tylko tak patrzył."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Podważ wieko.",
+     "goto": "open"
+    },
+    {
+     "text": "Zostaw.",
+     "goto": "end"
+    }
+   ]
+  },
+  "open": {
+   "say": [
+    [
+     "narr",
+     "Trzydzieści bursztynów, pusta butelka i rejestr w natłuszczonym płótnie."
+    ],
+    [
+     "hero",
+     "„Do wysadzenia na Morwie”. Skazańcy. Numer szesnaście: Wit, królewski kartograf."
+    ],
+    [
+     "narr",
+     "Patrzysz na datę. Potem jeszcze raz."
+    ],
+    [
+     "hero",
+     "Zeszła jesień. Wpisali mnie na listę pół roku przed śmiercią mistrza."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "kufer_opened"
+    ],
+    [
+     "give",
+     "lista_skazancow",
+     1
+    ],
+    [
+     "give",
+     "bursztyn",
+     30
+    ],
+    [
+     "xp",
+     150
+    ],
+    [
+     "quest_entry",
+     "kto_mnie_wrobil",
+     "W kufrze ze „Szczupaka” był rejestr skazańców z zeszłej jesieni. Z moim nazwiskiem. Wyrok był gotowy pół roku przed zbrodnią."
+    ]
+   ],
+   "goto": "end"
+  },
+  "empty": {
+   "say": [
+    [
+     "narr",
+     "Pusta butelka. Pachnie lepiej niż większość ludzi na tej wyspie."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

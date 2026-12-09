@@ -1,0 +1,553 @@
+{
+ "intro": "first",
+ "nodes": {
+  "first": {
+   "say": [
+    [
+     "narr",
+     "Pod ścianą stoi postać z mgły. Przez jej płaszcz widać kamienie."
+    ],
+    [
+     "npc",
+     "Długo nikt nie schodził tu żywy."
+    ],
+    [
+     "npc",
+     "Mówisz językiem lądu, ale pachniesz morzem. Siadaj. Mam czas. Mam go aż za dużo."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "ostatni_budowniczy",
+     "W Głębi spotkałem ducha. Mówi jak ktoś, kto pamięta, jak kładziono pierwszy kamień Grobli. Chcę wiedzieć, czym ona naprawdę jest."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Kim jesteś?",
+     "goto": "who",
+     "once": true
+    },
+    {
+     "text": "Czym jest Grobla?",
+     "goto": "grobla",
+     "if": [
+      [
+       "said",
+       "budowniczy:who"
+      ]
+     ],
+     "once": true
+    },
+    {
+     "text": "Co bije pod wyspą?",
+     "goto": "heart",
+     "if": [
+      [
+       "said",
+       "budowniczy:grobla"
+      ]
+     ],
+     "once": true
+    },
+    {
+     "text": "Czego chcą ludzie z lądu?",
+     "goto": "land",
+     "if": [
+      [
+       "said",
+       "budowniczy:heart"
+      ]
+     ],
+     "once": true
+    },
+    {
+     "text": "Siedem lat temu był tu kartograf.",
+     "goto": "master",
+     "if": [
+      [
+       "said",
+       "budowniczy:who"
+      ]
+     ],
+     "once": true
+    },
+    {
+     "text": "Jak ich powstrzymać?",
+     "goto": "key",
+     "if": [
+      [
+       "said",
+       "budowniczy:land"
+      ]
+     ],
+     "once": true
+    },
+    {
+     "text": "Jak przejść obok strażnika?",
+     "goto": "guardian",
+     "if": [
+      [
+       "said",
+       "budowniczy:who"
+      ],
+      [
+       "!flag",
+       "guardian_passed"
+      ],
+      [
+       "!quest",
+       "straznik_serca",
+       "done"
+      ]
+     ]
+    },
+    {
+     "text": "Mam trzy części klucza.",
+     "goto": "assemble",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "has",
+       "klin_grobli",
+       1
+      ],
+      [
+       "has",
+       "roza_raf",
+       1
+      ],
+      [
+       "has",
+       "kamien_piesni",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Gdzie szukać części klucza?",
+     "goto": "parts",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "who": {
+   "say": [
+    [
+     "npc",
+     "Byłem ostatnim z tych, którzy postawili kamienną drogę. Wy nazywacie ją Groblą."
+    ],
+    [
+     "npc",
+     "Moi bracia zasnęli. Ja zostałem, żeby ktoś pamiętał."
+    ],
+    [
+     "hero",
+     "Wygląda na to, że wszyscy zapomnieli."
+    ],
+    [
+     "npc",
+     "Dlatego wciąż tu jestem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "grobla": {
+   "say": [
+    [
+     "npc",
+     "To nie jest droga. To zapora."
+    ],
+    [
+     "npc",
+     "Trzyma morze z dala od tego, co bije pod wyspą. Droga to tylko jej grzbiet, po którym chodzą głupcy."
+    ],
+    [
+     "hero",
+     "Strażnicy biorą za przejście opłatę."
+    ],
+    [
+     "npc",
+     "Biorą opłatę za spacer po murze, który trzyma ich przy życiu. Ludzie się nie zmieniają."
+    ]
+   ],
+   "goto": "start"
+  },
+  "heart": {
+   "say": [
+    [
+     "npc",
+     "Pod wyspą bije Serce Pływów. Co siedem lat bierze oddech i wtedy morze odchodzi."
+    ],
+    [
+     "npc",
+     "To wasz Wielki Odpływ. Oddech, nic więcej. I nic mniej."
+    ],
+    [
+     "npc",
+     "Teraz oddycha szybciej. Ktoś je kłuje z drugiej strony kamiennej drogi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "land": {
+   "say": [
+    [
+     "npc",
+     "Pod dnem zalewu leży bursztyn. Więcej niż kamieni na całej wyspie."
+    ],
+    [
+     "npc",
+     "Ludzie z lądu chcą, żeby Serce przestało bić. Wtedy morze odejdzie na zawsze i odsłoni wszystko."
+    ],
+    [
+     "hero",
+     "A wyspa?"
+    ],
+    [
+     "npc",
+     "Serce trzyma też drzwi. Kiedy stanie, Głębia wypuści wszystkich, których morze wzięło przez tysiąc lat."
+    ],
+    [
+     "npc",
+     "Najpierw umrze wyspa. Potem przyjdzie kolej na ląd. Tego twój król nie wie."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "ostatni_budowniczy",
+     "Budowniczy: Grobla to zapora, a Wielki Odpływ to oddech Serca Pływów. Ludzie z lądu chcą zatrzymać Serce, żeby odsłonić bursztyn pod zalewem. Ale Serce trzyma też drzwi Głębi – jeśli stanie, wyjdą wszyscy topielcy naraz. Najpierw zginie wyspa, potem ląd."
+    ]
+   ],
+   "goto": "start"
+  },
+  "master": {
+   "say": [
+    [
+     "npc",
+     "Był. Liczył wodę, tak jak ty. Zrozumiał szybciej niż ty."
+    ],
+    [
+     "npc",
+     "Chciał wrócić na ląd i ostrzec swojego króla. Mówił, że król go wysłucha."
+    ],
+    [
+     "hero",
+     "Nie wysłuchał. Mistrz zginął, a mnie oskarżono o jego śmierć."
+    ],
+    [
+     "npc",
+     "Król słucha tego, kto stoi bliżej. Ktoś stał bliżej niż twój mistrz."
+    ],
+    [
+     "hero",
+     "Seweryn. Kanclerz Pływów."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "master_truth"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_entry",
+     "kto_mnie_wrobil",
+     "Duch Budowniczego: mój mistrz był w Głębi siedem lat temu. Zrozumiał, czym jest Serce, i chciał ostrzec króla. Ktoś stał bliżej króla. Mistrz zginął, a ja trafiłem na Morwę. Seweryn – Kanclerz Pływów."
+    ]
+   ],
+   "goto": "start"
+  },
+  "key": {
+   "say": [
+    [
+     "npc",
+     "Serce można zamknąć. Można je oddać. Można je odwrócić."
+    ],
+    [
+     "npc",
+     "Do każdej z tych trzech rzeczy trzeba Klucza Pływów."
+    ],
+    [
+     "hero",
+     "Gdzie jest ten klucz?"
+    ],
+    [
+     "npc",
+     "Rozbiłem go na trzy części i dałem trzem strażnikom wyspy."
+    ],
+    [
+     "npc",
+     "Tym, którzy trzymają drogę. Tym, którzy znają rafy. I tym, którzy pamiętają pieśni."
+    ],
+    [
+     "npc",
+     "Dziś trzymają je ludzie, którzy nie wiedzą, co mają w rękach. Albo wiedzą aż za dobrze."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "key_told"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "ostatni_budowniczy",
+     "Budowniczy: Serce można zamknąć, oddać albo odwrócić – zawsze Kluczem Pływów. Klucz rozbito na trzy części: dla tych, którzy trzymają drogę, znają rafy i pamiętają pieśni. Strażnicy, Wrakarze, Lud Mgieł. Każda frakcja ma kawałek – i pewnie o tym nie wie."
+    ]
+   ],
+   "goto": "colors"
+  },
+  "guardian": {
+   "say": [
+    [
+     "npc",
+     "Strażnik nie przepuści żelaza. Postawiliśmy go przeciw ludziom z lądu, a oni zawsze przychodzą z żelazem."
+    ],
+    [
+     "npc",
+     "Zejdź do niego z pustymi rękami. Albo z taką ilością żelaza, żeby wystarczyło."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Wróć. Tutaj nic się nie spieszy. Poza wodą."
+    ]
+   ],
+   "goto": "end"
+  },
+  "colors": {
+   "branch": [
+    {
+     "if": [
+      [
+       "faction",
+       "straznicy"
+      ]
+     ],
+     "goto": "colors_straznicy"
+    },
+    {
+     "if": [
+      [
+       "faction",
+       "wrakarze"
+      ]
+     ],
+     "goto": "colors_wrakarze"
+    },
+    {
+     "if": [
+      [
+       "faction",
+       "mgla"
+      ]
+     ],
+     "goto": "colors_mgla"
+    }
+   ],
+   "goto": "start"
+  },
+  "colors_straznicy": {
+   "say": [
+    [
+     "hero",
+     "Ktoś na wyspie pomaga im od dawna. I chyba wiem kto."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "prawdziwe_barwy",
+     "Seweryn pisał do „komendanta H.”, a łódź z lądu przypływa do Halbora od siedmiu lat. Jeśli korona zatrzyma Serce, to Halbor otworzy jej bramę. Muszę z nim pomówić – i zdecydować, czy go zdemaskować, czy mu pomóc."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors_wrakarze": {
+   "say": [
+    [
+     "hero",
+     "Ktoś na wyspie pomaga im od dawna. I chyba wiem kto."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "prawdziwe_barwy",
+     "Jagna chciała pokazać mapę raf „właściwym ludziom”. Jeśli to ludzie z floty, Jagna prowadzi koronę przez rafy. Muszę z nią pomówić. Mila zawsze wie, kto pływa nocą."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors_mgla": {
+   "say": [
+    [
+     "hero",
+     "Ktoś na wyspie pomaga im od dawna. I chyba wiem kto."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "prawdziwe_barwy",
+     "Oskolm czeka na „otwarte drzwi” od siedmiu razy po siedem lat. Ktoś musiał mu je obiecać – ktoś, komu zależy, żeby Serce stanęło. Muszę z nim pomówić. Tarn chodzi nocami po lesie, może coś widział."
+    ]
+   ],
+   "goto": "start"
+  },
+  "parts": {
+   "say": [
+    [
+     "npc",
+     "Kamień drogi już masz.",
+     [
+      [
+       "has",
+       "klin_grobli",
+       1
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Kamień drogi leży tam, gdzie ktoś nim przyciska papiery. Ludzie lubią przyciskać papiery.",
+     [
+      [
+       "!has",
+       "klin_grobli",
+       1
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Kość raf już masz.",
+     [
+      [
+       "has",
+       "roza_raf",
+       1
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Kość raf wisi na szyi kogoś, kto patrzy na morze jak na drogę ucieczki.",
+     [
+      [
+       "!has",
+       "roza_raf",
+       1
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Kamień pieśni już masz.",
+     [
+      [
+       "has",
+       "kamien_piesni",
+       1
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Kamień pieśni oddycha tam, gdzie śpi ten, kto pamięta najstarsze pieśni.",
+     [
+      [
+       "!has",
+       "kamien_piesni",
+       1
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "assemble": {
+   "say": [
+    [
+     "narr",
+     "Duch kładzie dłonie nad trzema kawałkami. Kamień, kość i kamień zrastają się bez jednego dźwięku."
+    ],
+    [
+     "npc",
+     "Klucz Pływów. Ostatni raz trzymał go ktoś żywy, kiedy kładliśmy pierwszy kamień Grobli."
+    ],
+    [
+     "npc",
+     "Teraz wybór należy do ciebie. Zamknąć, oddać albo odwrócić."
+    ],
+    [
+     "npc",
+     "Przy odpływie, kiedy Serce weźmie oddech. Ani chwili wcześniej."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "klin_grobli",
+     1
+    ],
+    [
+     "take",
+     "roza_raf",
+     1
+    ],
+    [
+     "take",
+     "kamien_piesni",
+     1
+    ],
+    [
+     "give",
+     "klucz_plywow",
+     1
+    ],
+    [
+     "xp",
+     5000
+    ],
+    [
+     "quest_done",
+     "klucz_plywow",
+     "Budowniczy złożył trzy części w Klucz Pływów. Przy Wielkim Odpływie, kiedy Serce weźmie oddech, zdecyduję: zamknąć je, oddać czy odwrócić."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

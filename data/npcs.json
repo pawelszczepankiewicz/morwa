@@ -1,0 +1,804 @@
+{
+ "ilma": {
+  "name": "Ilma",
+  "frames": "mage",
+  "dialogue": "ilma",
+  "teach": [
+   "dex1",
+   "dex5",
+   "alchemia"
+  ],
+  "schedule": [
+   {
+    "from": 6,
+    "to": 20,
+    "spot": "ilma_post",
+    "act": "idle",
+    "face": "down"
+   },
+   {
+    "from": 20,
+    "to": 23,
+    "spot": "fire_l",
+    "act": "sit",
+    "face_to": "campfire"
+   },
+   {
+    "from": 23,
+    "to": 6,
+    "spot": "ilma_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "faction": "mgla",
+  "home": "world",
+  "voice": "female_old"
+ },
+ "brog": {
+  "name": "Brog",
+  "frames": "brog",
+  "dialogue": "brog",
+  "teach": [
+   "str1",
+   "str5",
+   "1h_1",
+   "1h_2"
+  ],
+  "schedule": [
+   {
+    "from": 7,
+    "to": 12,
+    "spot": "brog_work",
+    "act": "work",
+    "face": "left"
+   },
+   {
+    "from": 12,
+    "to": 13,
+    "spot": "fire_r",
+    "act": "sit",
+    "face_to": "campfire"
+   },
+   {
+    "from": 13,
+    "to": 19,
+    "spot": "brog_work",
+    "act": "work",
+    "face": "left"
+   },
+   {
+    "from": 19,
+    "to": 23,
+    "spot": "fire_r",
+    "act": "sit",
+    "face_to": "campfire"
+   },
+   {
+    "from": 23,
+    "to": 7,
+    "spot": "brog_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "faction": "straznicy",
+  "voice": "male_deep"
+ },
+ "kostek": {
+  "name": "Kostek",
+  "frames": "kostek",
+  "dialogue": "kostek",
+  "trade": {
+   "amber": 400,
+   "stock": {
+    "suszona_ryba": 10,
+    "napar_z_mchu": 6,
+    "esencja_plywow": 2,
+    "topor_wrakarza": 1,
+    "kurtka_wrakarza": 1,
+    "miecz_straznika": 1,
+    "pancerz_straznika": 1,
+    "pierscien_mgly": 1,
+    "wytrych": 4,
+    "przybory_kartografa": 1
+   }
+  },
+  "schedule": [
+   {
+    "from": 8,
+    "to": 22,
+    "spot": "kostek_post",
+    "act": "idle",
+    "face": "down"
+   },
+   {
+    "from": 22,
+    "to": 2,
+    "spot": "fire_f",
+    "act": "sit",
+    "face_to": "campfire"
+   },
+   {
+    "from": 2,
+    "to": 8,
+    "spot": "kostek_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "faction": "wrakarze",
+  "voice": "male"
+ },
+ "waclaw": {
+  "name": "Wacław",
+  "frames": "knight",
+  "dialogue": "waclaw",
+  "schedule": [
+   {
+    "from": 6,
+    "to": 18,
+    "route": [
+     "plaza_s",
+     "road_w",
+     "plaza_s",
+     "road_e",
+     "plaza_n"
+    ],
+    "act": "patrol"
+   },
+   {
+    "from": 18,
+    "to": 22,
+    "spot": "fire_b",
+    "act": "sit",
+    "face_to": "campfire"
+   },
+   {
+    "from": 22,
+    "to": 6,
+    "spot": "waclaw_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "faction": "straznicy",
+  "voice": "male"
+ },
+ "marta": {
+  "name": "Marta",
+  "frames": "marta",
+  "dialogue": "marta",
+  "schedule": [
+   {
+    "from": 5,
+    "to": 12,
+    "spot": "pond_n",
+    "act": "work",
+    "face": "down"
+   },
+   {
+    "from": 12,
+    "to": 13,
+    "spot": "marta_post",
+    "act": "idle",
+    "face": "down"
+   },
+   {
+    "from": 13,
+    "to": 18,
+    "spot": "pond_n",
+    "act": "work",
+    "face": "down"
+   },
+   {
+    "from": 18,
+    "to": 22,
+    "spot": "fire_f",
+    "act": "sit",
+    "face_to": "campfire"
+   },
+   {
+    "from": 22,
+    "to": 5,
+    "spot": "marta_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "faction": "przystan",
+  "voice": "female"
+ },
+ "ognisko": {
+  "name": "Ognisko",
+  "dialogue": "ognisko"
+ },
+ "lozko": {
+  "name": "Łóżko",
+  "dialogue": "lozko",
+  "prompt": [
+   [[["flag", "lozko_karczma"]], "Prześpij się w swoim łóżku"],
+   [[], "Obejrzyj: Łóżko"]
+  ]
+ },
+ "jagna": {
+  "name": "Ruda Jagna",
+  "frames": "jagna",
+  "dialogue": "jagna",
+  "schedule": [
+   {
+    "from": 9,
+    "to": 21,
+    "spot": "jagna_post",
+    "act": "idle",
+    "face": "down"
+   },
+   {
+    "from": 21,
+    "to": 3,
+    "spot": "bay_fire_l",
+    "act": "sit",
+    "face_to": "bay_fire"
+   },
+   {
+    "from": 3,
+    "to": 9,
+    "spot": "jagna_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "faction": "wrakarze",
+  "voice": "female",
+  "gone_if": [
+   [
+    "flag",
+    "jagna_gone"
+   ]
+  ]
+ },
+ "teo": {
+  "name": "Gruby Teo",
+  "frames": "teo",
+  "dialogue": "teo",
+  "schedule": [
+   {
+    "from": 6,
+    "to": 12,
+    "spot": "teo_work",
+    "act": "work",
+    "face": "right"
+   },
+   {
+    "from": 12,
+    "to": 14,
+    "spot": "bay_fire_r",
+    "act": "sit",
+    "face_to": "bay_fire"
+   },
+   {
+    "from": 14,
+    "to": 20,
+    "spot": "teo_work",
+    "act": "work",
+    "face": "right"
+   },
+   {
+    "from": 20,
+    "to": 2,
+    "spot": "bay_fire_r",
+    "act": "sit",
+    "face_to": "bay_fire"
+   },
+   {
+    "from": 2,
+    "to": 6,
+    "spot": "teo_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "faction": "wrakarze",
+  "voice": "male"
+ },
+ "mila": {
+  "name": "Mila Haczyk",
+  "frames": "mila",
+  "dialogue": "mila",
+  "schedule": [
+   {
+    "from": 11,
+    "to": 19,
+    "route": [
+     "mila_post",
+     "bay_road",
+     "bay_shore"
+    ],
+    "act": "patrol"
+   },
+   {
+    "from": 19,
+    "to": 4,
+    "spot": "bay_fire_f",
+    "act": "sit",
+    "face_to": "bay_fire"
+   },
+   {
+    "from": 4,
+    "to": 11,
+    "spot": "mila_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "faction": "wrakarze",
+  "teach": [
+   "zamki",
+   "zamki_drogo"
+  ],
+  "voice": "female_young"
+ },
+ "halbor": {
+  "name": "Komendant Halbor",
+  "frames": "halbor",
+  "dialogue": "halbor",
+  "faction": "straznicy",
+  "home": "wieza",
+  "schedule": [
+   {
+    "from": 7,
+    "to": 20,
+    "spot": "halbor_desk",
+    "act": "idle",
+    "face": "down"
+   },
+   {
+    "from": 20,
+    "to": 22,
+    "scene": "world",
+    "spot": "fort_fire_l",
+    "act": "sit",
+    "face_to": "fort_fire"
+   },
+   {
+    "from": 22,
+    "to": 7,
+    "spot": "halbor_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "voice": "male_deep",
+  "gone_if": [
+   [
+    "flag",
+    "halbor_gone"
+   ]
+  ]
+ },
+ "bodo": {
+  "name": "Bodo",
+  "frames": "bodo",
+  "dialogue": "bodo",
+  "faction": "straznicy",
+  "home": "wieza",
+  "schedule": [
+   {
+    "from": 7,
+    "to": 20,
+    "spot": "bodo_post",
+    "act": "work",
+    "face": "right"
+   },
+   {
+    "from": 20,
+    "to": 22,
+    "scene": "world",
+    "spot": "fort_fire_r",
+    "act": "sit",
+    "face_to": "fort_fire"
+   },
+   {
+    "from": 22,
+    "to": 7,
+    "spot": "bodo_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "trade": {
+   "amber": 250,
+   "stock": {
+    "napar_z_mchu": 3,
+    "suszona_ryba": 6
+   }
+  },
+  "voice": "male_deep"
+ },
+ "kamien": {
+  "name": "Sierżant Kamień",
+  "frames": "kamien",
+  "dialogue": "kamien",
+  "faction": "straznicy",
+  "schedule": [
+   {
+    "from": 7,
+    "to": 14,
+    "spot": "kamien_bed",
+    "act": "sleep",
+    "face": "left"
+   },
+   {
+    "from": 14,
+    "to": 7,
+    "spot": "kamien_gate",
+    "act": "idle",
+    "face": "down"
+   }
+  ],
+  "voice": "male_deep"
+ },
+ "hela": {
+  "name": "Hela",
+  "frames": "hela",
+  "dialogue": "hela",
+  "faction": "przystan",
+  "home": "karczma",
+  "schedule": [
+   {
+    "from": 7,
+    "to": 1,
+    "spot": "hela_work",
+    "act": "work",
+    "face": "down"
+   },
+   {
+    "from": 1,
+    "to": 7,
+    "spot": "hela_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "trade": {
+   "amber": 150,
+   "stock": {
+    "grog": 12,
+    "gulasz_rybny": 6,
+    "suszona_ryba": 5
+   }
+  },
+  "voice": "female"
+ },
+ "tobiasz": {
+  "gone_if": [
+   [
+    "flag",
+    "fleet_here"
+   ]
+  ],
+  "name": "Ślepy Tobiasz",
+  "frames": "tobiasz",
+  "dialogue": "tobiasz",
+  "faction": "przystan",
+  "blind": true,
+  "home": "karczma",
+  "schedule": [
+   {
+    "from": 6,
+    "to": 23,
+    "spot": "tobiasz_seat",
+    "act": "sit",
+    "face": "right"
+   },
+   {
+    "from": 23,
+    "to": 6,
+    "spot": "tobiasz_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "voice": "male_old"
+ },
+ "lucek": {
+  "name": "Lucek",
+  "frames": "lucek",
+  "dialogue": "lucek",
+  "faction": "przystan",
+  "home": "karczma",
+  "schedule": [
+   {
+    "from": 5,
+    "to": 7,
+    "scene": "world",
+    "spot": "golebnik",
+    "act": "work",
+    "face": "up",
+    "if": [
+     [
+      "chapter",
+      3
+     ],
+     [
+      "!flag",
+      "golebie_seen"
+     ]
+    ]
+   },
+   {
+    "from": 10,
+    "to": 23,
+    "spot": "lucek_seat",
+    "act": "sit",
+    "face": "down"
+   },
+   {
+    "from": 23,
+    "to": 10,
+    "spot": "lucek_floor",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "voice": "male"
+ },
+ "stol_alchemiczny": {
+  "name": "Stół alchemiczny",
+  "dialogue": "alchemia"
+ },
+ "oskolm": {
+  "name": "Starszy Oskolm",
+  "frames": "oskolm",
+  "dialogue": "oskolm",
+  "faction": "mgla",
+  "schedule": [
+   {
+    "from": 6,
+    "to": 22,
+    "spot": "oskolm_post",
+    "act": "idle",
+    "face": "down"
+   },
+   {
+    "from": 22,
+    "to": 2,
+    "spot": "mgla_fire_l",
+    "act": "sit",
+    "face_to": "mgla_fire"
+   },
+   {
+    "from": 2,
+    "to": 6,
+    "spot": "oskolm_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "voice": "male_old",
+  "gone_if": [
+   [
+    "flag",
+    "oskolm_gone"
+   ]
+  ]
+ },
+ "tarn": {
+  "teach": [
+   "dex1",
+   "dex5",
+   "1h_1",
+   "1h_2_mgla"
+  ],
+  "name": "Tarn",
+  "frames": "tarn",
+  "dialogue": "tarn",
+  "faction": "mgla",
+  "schedule": [
+   {
+    "from": 5,
+    "to": 19,
+    "route": [
+     "tarn_a",
+     "tarn_b",
+     "tarn_c"
+    ],
+    "act": "patrol"
+   },
+   {
+    "from": 19,
+    "to": 23,
+    "spot": "mgla_fire_r",
+    "act": "sit",
+    "face_to": "mgla_fire"
+   },
+   {
+    "from": 23,
+    "to": 5,
+    "spot": "tarn_bed",
+    "act": "sleep",
+    "face": "left"
+   }
+  ],
+  "voice": "male"
+ },
+ "ivi": {
+  "name": "Ivi",
+  "frames": "ivi",
+  "dialogue": "ivi",
+  "faction": "mgla",
+  "schedule": [
+   {
+    "from": 7,
+    "to": 20,
+    "spot": "ivi_post",
+    "act": "sit",
+    "face": "left"
+   },
+   {
+    "from": 20,
+    "to": 24,
+    "spot": "mgla_fire_f",
+    "act": "sit",
+    "face_to": "mgla_fire"
+   },
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "ivi_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "voice": "female_young"
+ },
+ "kleszcz": {
+  "teach": [
+   "str1",
+   "str5",
+   "1h_1",
+   "1h_2_wrak"
+  ],
+  "name": "Kleszcz",
+  "frames": "kleszcz",
+  "dialogue": "kleszcz",
+  "faction": "wrakarze",
+  "schedule": [
+   {
+    "from": 7,
+    "to": 21,
+    "spot": "kleszcz_work",
+    "act": "work",
+    "face": "up"
+   },
+   {
+    "from": 21,
+    "to": 1,
+    "spot": "bay_fire_l",
+    "act": "sit",
+    "face_to": "bay_fire"
+   },
+   {
+    "from": 1,
+    "to": 7,
+    "spot": "kleszcz_bed",
+    "act": "sleep",
+    "face": "right"
+   }
+  ],
+  "voice": "male"
+ },
+ "piesn": {
+  "name": "Śpiewający kamień",
+  "dialogue": "piesn"
+ },
+ "schody": {
+  "name": "Kamienne schody",
+  "dialogue": "schody"
+ },
+ "znak_wieza": {
+  "name": "Znak Wieży",
+  "dialogue": "znak"
+ },
+ "znak_zatoka": {
+  "name": "Znak Zatoki",
+  "dialogue": "znak"
+ },
+ "znak_las": {
+  "name": "Znak Lasu",
+  "dialogue": "znak"
+ },
+ "znak_lachy": {
+  "name": "Znak Łach",
+  "dialogue": "znak"
+ },
+ "lodz": {
+  "name": "Wioślarz z lądu",
+  "dialogue": "lodz",
+  "voice": "male_deep"
+ },
+ "skrzynka": {
+  "name": "Skrzynka z pieczęcią",
+  "dialogue": "skrzynka"
+ },
+ "mapa_raf": {
+  "name": "Mapa raf",
+  "dialogue": "mapa_raf"
+ },
+ "glos": {
+  "name": "Głos z Głębi",
+  "dialogue": "glos",
+  "voice": "male_deep"
+ },
+ "budowniczy": {
+  "name": "Ostatni Budowniczy",
+  "frames": "builder",
+  "dialogue": "budowniczy",
+  "home": "glebia",
+  "ghost": true,
+  "voice": "male_old",
+  "schedule": [
+   {
+    "from": 0,
+    "to": 24,
+    "scene": "glebia",
+    "spot": "budowniczy_post",
+    "act": "idle",
+    "face": "down"
+   }
+  ]
+ },
+ "posag": {
+  "name": "Kamienny strażnik",
+  "dialogue": "posag",
+  "voice": "male_deep"
+ },
+ "serce": {
+  "name": "Serce Pływów",
+  "dialogue": "serce"
+ },
+ "lodka": {
+  "name": "Łódka",
+  "dialogue": "lodka"
+ },
+ "prochownia": {
+  "name": "Prochownia",
+  "dialogue": "prochownia"
+ },
+ "topielec_mowi": {
+  "name": "Topielec"
+ },
+ "cialo": {
+  "name": "Ciało na plaży"
+ },
+ "kufer": {
+  "name": "Kufer kapitana"
+ },
+ "tobiasz_h": {
+  "name": "Tobiasz Hern",
+  "voice": "male_old"
+ },
+ "ord": {
+  "name": "Ord",
+  "frames": "knight",
+  "dialogue": "ord",
+  "schedule": [
+   {
+    "from": 0,
+    "to": 24,
+    "spot": "ord_post",
+    "act": "idle",
+    "face": "down"
+   }
+  ],
+  "faction": "ord",
+  "home": "world",
+  "voice": "male",
+  "gone_if": [
+   [
+    "!flag",
+    "ord_here"
+   ]
+  ]
+ }
+}

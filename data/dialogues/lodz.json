@@ -1,0 +1,127 @@
+{
+ "nodes": {
+  "arrive": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "seweryn_thinks_dead"
+      ]
+     ],
+     "goto": "arrive_b"
+    }
+   ],
+   "say": [
+    [
+     "narr",
+     "Z mgły wysuwa się łódź bez światła. Dwóch wioślarzy w kapturach, wiosła owinięte szmatami."
+    ],
+    [
+     "narr",
+     "Jeden z nich stawia na kamieniach małą skrzynkę okutą żelazem."
+    ],
+    [
+     "npc",
+     "Dla komendanta. Do rąk własnych."
+    ],
+    [
+     "npc",
+     "I powiedz mu: pan pyta, czy kartograf wciąż chodzi po wyspie."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Łódź z lądu przybiła do głowy Grobli. Wioślarz dał mi skrzynkę z niebieskim lakiem – ryba w koronie, pieczęć Seweryna. „Pan pyta, czy kartograf wciąż chodzi po wyspie.” Nie wiedzą, że to ja."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Kartograf? Pierwsze słyszę.",
+     "goto": "lie"
+    },
+    {
+     "text": "Kim jest ten wasz pan?",
+     "goto": "who"
+    },
+    {
+     "text": "Przekażę.",
+     "goto": "leave"
+    }
+   ]
+  },
+  "arrive_b": {
+   "say": [
+    [
+     "narr",
+     "Z mgły wysuwa się łódź bez światła. Dwóch wioślarzy w kapturach, wiosła owinięte szmatami."
+    ],
+    [
+     "narr",
+     "Jeden z nich stawia na kamieniach małą skrzynkę okutą żelazem."
+    ],
+    [
+     "npc",
+     "Dla komendanta. Do rąk własnych."
+    ],
+    [
+     "npc",
+     "I powiedz mu: pan dziękuje za wieść, że kartograf utonął."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Łódź z lądu przybiła do głowy Grobli. Wioślarz dał mi skrzynkę z niebieskim lakiem – ryba w koronie, pieczęć Seweryna. „Pan dziękuje za wieść, że kartograf utonął.” Mój podrobiony list doszedł."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Kim jest ten wasz pan?",
+     "goto": "who"
+    },
+    {
+     "text": "Przekażę.",
+     "goto": "leave"
+    }
+   ]
+  },
+  "lie": {
+   "say": [
+    [
+     "npc",
+     "I dobrze. Mniej wiesz, dłużej żyjesz."
+    ]
+   ],
+   "goto": "leave"
+  },
+  "who": {
+   "say": [
+    [
+     "npc",
+     "Ten, który płaci za wiosła. Więcej ci nie trzeba."
+    ]
+   ],
+   "goto": "leave"
+  },
+  "leave": {
+   "say": [
+    [
+     "narr",
+     "Łódź odbija bez słowa i znika w mgle, zanim woda zdąży się uspokoić."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "skrzynka_z_pieczecia",
+     1
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

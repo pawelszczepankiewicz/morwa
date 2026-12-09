@@ -1,0 +1,367 @@
+{
+ "nodes": {
+  "start": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "tobiasz_known"
+      ]
+     ],
+     "goto": "known"
+    }
+   ],
+   "say": [
+    [
+     "narr",
+     "Przy Sercu ktoś już stoi. Plecami do ciebie. Bez laski."
+    ],
+    [
+     "npc",
+     "Nowe kroki. Lekkie, ostrożne."
+    ],
+    [
+     "narr",
+     "Odwraca się. I patrzy ci prosto w oczy."
+    ],
+    [
+     "hero",
+     "Tobiasz. Ty widzisz."
+    ],
+    [
+     "npc",
+     "Od dwudziestu jeden lat. Przy ślepym ludzie mówią wszystko, chłopcze. Nawet królowie."
+    ],
+    [
+     "npc",
+     "Hern. Tobiasz Hern. Pewnie zastanawiałeś się, kto na tej wyspie podpisuje się „H.”"
+    ]
+   ],
+   "goto": "talk"
+  },
+  "known": {
+   "say": [
+    [
+     "narr",
+     "Przy Sercu ktoś już stoi. Plecami do ciebie. Bez laski."
+    ],
+    [
+     "hero",
+     "Hern."
+    ],
+    [
+     "narr",
+     "Odwraca się. I patrzy ci prosto w oczy."
+    ],
+    [
+     "npc",
+     "Zajrzałeś do siennika. Twój mistrz nie zajrzał."
+    ]
+   ],
+   "goto": "talk"
+  },
+  "talk": {
+   "say": [
+    [
+     "npc",
+     "Usiadł przy tym samym stole co ty. Siedem lat temu. Policzył wszystko, uścisnął mi dłoń i popłynął ostrzec króla."
+    ],
+    [
+     "npc",
+     "Ja napisałem jeden list. Jeden. Resztę zrobili inni."
+    ],
+    [
+     "npc",
+     "A potem przyszedłeś ty i policzyłeś to jeszcze raz. Za darmo. Flota stoi tam, gdzie stoi, bo umiesz liczyć."
+    ],
+    [
+     "npc",
+     "Daj mi Klucz. Seweryn zapłaci, król zapomni, a ty wrócisz do domu."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Dlaczego?",
+     "goto": "why",
+     "if": [
+      [
+       "!flag",
+       "hern_why"
+      ]
+     ]
+    },
+    {
+     "text": "Ten cyrkiel przyszedł z morza, żeby mnie ostrzec.",
+     "goto": "mercy",
+     "if": [
+      [
+       "has",
+       "cyrkiel_mistrza",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zejdź mi z drogi.",
+     "goto": "fight"
+    },
+    {
+     "text": "Weź Klucz.",
+     "goto": "sell"
+    }
+   ]
+  },
+  "why": {
+   "say": [
+    [
+     "npc",
+     "Dwadzieścia jeden lat na tej skale. Seweryn obiecał mi dom z oknem."
+    ],
+    [
+     "npc",
+     "Wiesz, ile jest wart widok z okna dla kogoś, kto musi udawać, że nie patrzy?"
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "hern_why"
+    ]
+   ],
+   "goto": "talk_again"
+  },
+  "talk_again": {
+   "choices": [
+    {
+     "text": "Ten cyrkiel przyszedł z morza, żeby mnie ostrzec.",
+     "goto": "mercy",
+     "if": [
+      [
+       "has",
+       "cyrkiel_mistrza",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zejdź mi z drogi.",
+     "goto": "fight"
+    },
+    {
+     "text": "Weź Klucz.",
+     "goto": "sell"
+    }
+   ]
+  },
+  "mercy": {
+   "say": [
+    [
+     "narr",
+     "Wyjmujesz mosiężny cyrkiel. Tobiasz cofa się o krok."
+    ],
+    [
+     "hero",
+     "Nosił go topielec spod Przystani. Siedem lat szedł po dnie, żeby powiedzieć trzy słowa. „Nie licz z nim.”"
+    ],
+    [
+     "narr",
+     "Tobiasz wyciąga rękę i cofa ją, zanim dotknie mosiądzu."
+    ],
+    [
+     "npc",
+     "…Umarli też go lubili."
+    ],
+    [
+     "narr",
+     "Siada na stopniu. Nagle jest bardzo stary. Z cienia wychodzą ludzie w barwach korony, ale on podnosi dłoń."
+    ],
+    [
+     "npc",
+     "Zostawcie go. To rozkaz kanclerza."
+    ],
+    [
+     "narr",
+     "Żołnierze patrzą po sobie. Nikt nie chce być ostatnim, który nie posłuchał. Odchodzą."
+    ],
+    [
+     "npc",
+     "Idź, chłopcze. Zrób, co masz zrobić. Ja popatrzę."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tobiasz_done"
+    ],
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Mój mistrz był na Morwie siedem lat temu."
+    ],
+    [
+     "flag",
+     "tobiasz_mercy"
+    ],
+    [
+     "xp",
+     3000
+    ],
+    [
+     "quest_done",
+     "slad_mistrza",
+     "Ślepy Tobiasz, Hern, wydał mojego mistrza. Pokazałem mu cyrkiel. Odesłał żołnierzy i usiadł przy Sercu, żeby popatrzeć."
+    ]
+   ],
+   "goto": "end"
+  },
+  "fight": {
+   "say": [
+    [
+     "npc",
+     "Szkoda. Lubiłem słuchać, jak liczysz."
+    ],
+    [
+     "narr",
+     "Z cienia za Sercem wychodzą ludzie w barwach korony."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tobiasz_fight"
+    ]
+   ],
+   "goto": "end"
+  },
+  "after": {
+   "say": [
+    [
+     "narr",
+     "Tobiasz siedzi pod ścianą. Nie uciekał. Nie miał dokąd."
+    ],
+    [
+     "npc",
+     "Ładnie. Twój mistrz tak nie umiał."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Idź. Niech osądzi cię morze.",
+     "goto": "spare"
+    },
+    {
+     "text": "To za mistrza.",
+     "goto": "kill"
+    }
+   ]
+  },
+  "spare": {
+   "say": [
+    [
+     "narr",
+     "Wstaje, otrzepuje płaszcz i rusza schodami w górę. Po drodze omija kałużę."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tobiasz_done"
+    ],
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Mój mistrz był na Morwie siedem lat temu."
+    ],
+    [
+     "flag",
+     "tobiasz_spared"
+    ],
+    [
+     "xp",
+     2500
+    ],
+    [
+     "quest_done",
+     "slad_mistrza",
+     "Ślepy Tobiasz, Hern, wydał mojego mistrza. Pozwoliłem mu odejść. Ominął kałużę."
+    ]
+   ],
+   "goto": "end"
+  },
+  "kill": {
+   "say": [
+    [
+     "narr",
+     "Nie zamyka oczu. Chce widzieć do końca."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tobiasz_done"
+    ],
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Mój mistrz był na Morwie siedem lat temu."
+    ],
+    [
+     "flag",
+     "tobiasz_killed"
+    ],
+    [
+     "xp",
+     2500
+    ],
+    [
+     "quest_done",
+     "slad_mistrza",
+     "Ślepy Tobiasz, Hern, wydał mojego mistrza. Leży przy schodach do Serca."
+    ]
+   ],
+   "goto": "end"
+  },
+  "sell": {
+   "say": [
+    [
+     "narr",
+     "Klucz jest ciepły, kiedy wypuszczasz go z dłoni."
+    ],
+    [
+     "npc",
+     "Mądry chłopak. Mądrzejszy niż on."
+    ],
+    [
+     "narr",
+     "Tobiasz podchodzi do Serca. Nie szuka drogi po omacku. Nigdy nie musiał."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "klucz_plywow",
+     1
+    ],
+    [
+     "flag",
+     "tobiasz_done"
+    ],
+    [
+     "flag",
+     "tobiasz_bought"
+    ],
+    [
+     "quest_done",
+     "serce_w_rekach",
+     "Oddałem Klucz Tobiaszowi Hernowi. Morze odejdzie na zawsze – razem z wyspą."
+    ],
+    [
+     "ending",
+     "oddac"
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

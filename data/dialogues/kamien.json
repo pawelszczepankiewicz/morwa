@@ -1,0 +1,1404 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "faction",
+     "straznicy"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Strażniku. Spokojna noc, na razie."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Stój! Kto idzie?"
+    ],
+    [
+     "hero",
+     "Wit. Wygnaniec."
+    ],
+    [
+     "npc",
+     "Wszyscy tu są wygnańcami, chłopcze. Pytam, czy jesteś kłopotem."
+    ],
+    [
+     "npc",
+     "Sierżant Kamień. Pilnuję bramy. Za dnia śpię, nocą patrzę."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Czego tu pilnujesz?",
+     "goto": "duty",
+     "once": true
+    },
+    {
+     "text": "Masz dla mnie robotę?",
+     "goto": "job",
+     "if": [
+      [
+       "quest",
+       "racje",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam dziesięć ryb.",
+     "goto": "job_done",
+     "if": [
+      [
+       "quest",
+       "racje",
+       "running"
+      ],
+      [
+       "has",
+       "suszona_ryba",
+       10
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Halbora?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_straznikow",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_kamien"
+      ]
+     ]
+    },
+    {
+     "text": "Co myślisz o Wrakarzach?",
+     "goto": "op_wreckers",
+     "once": true
+    },
+    {
+     "text": "Coś się dzieje na Grobli?",
+     "goto": "patrol_offer",
+     "if": [
+      [
+       "chapter",
+       2
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "quest",
+       "patrol",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Jak mam iść na patrol?",
+     "goto": "patrol_how",
+     "if": [
+      [
+       "quest",
+       "patrol",
+       "running"
+      ],
+      [
+       "!flag",
+       "patrol_fought"
+      ]
+     ]
+    },
+    {
+     "text": "Patrol skończony.",
+     "goto": "patrol_done",
+     "if": [
+      [
+       "quest",
+       "patrol",
+       "running"
+      ],
+      [
+       "flag",
+       "patrol_fought"
+      ],
+      [
+       "!flag",
+       "patrol_reported"
+      ]
+     ]
+    },
+    {
+     "text": "Przeczytaj to, sierżancie.",
+     "goto": "order_show",
+     "if": [
+      [
+       "flag",
+       "rozkaz_proof"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ]
+     ]
+    },
+    {
+     "text": "Halbor sprzedał nas koronie.",
+     "goto": "mutiny",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "flag",
+       "kamien_knows"
+      ]
+     ]
+    },
+    {
+     "text": "Halbor sprzedał nas koronie.",
+     "goto": "mutiny_letter",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ],
+      [
+       "has",
+       "pieczec_seweryna",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Halbor sprzedał nas koronie.",
+     "goto": "mutiny_ord",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ],
+      [
+       "!has",
+       "pieczec_seweryna",
+       1
+      ],
+      [
+       "has",
+       "zeznanie_orda",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Halbor nie stanie z nikim.",
+     "goto": "mutiny_ord_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "halbor_gone"
+      ],
+      [
+       "flag",
+       "sojusz_halbor_no"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ],
+      [
+       "!has",
+       "pieczec_seweryna",
+       1
+      ],
+      [
+       "has",
+       "zeznanie_orda",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Szukam starego kamienia z Wieży.",
+     "goto": "klin",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "flag",
+       "kamien_commander"
+      ],
+      [
+       "!flag",
+       "klin_given"
+      ],
+      [
+       "!flag",
+       "opened_c_klin"
+      ]
+     ]
+    },
+    {
+     "text": "Staniesz z całą wyspą na Grobli?",
+     "goto": "ally",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "flag",
+       "kamien_commander"
+      ],
+      [
+       "!flag",
+       "sojusz_straznicy"
+      ]
+     ]
+    },
+    {
+     "text": "Halbor nie stanie z nikim.",
+     "goto": "mutiny_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "halbor_gone"
+      ],
+      [
+       "flag",
+       "sojusz_halbor_no"
+      ],
+      [
+       "flag",
+       "kamien_knows"
+      ]
+     ]
+    },
+    {
+     "text": "Halbor nie stanie z nikim.",
+     "goto": "mutiny_s_letter",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "halbor_gone"
+      ],
+      [
+       "flag",
+       "sojusz_halbor_no"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ],
+      [
+       "has",
+       "pieczec_seweryna",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Halbor nie stanie z nikim.",
+     "goto": "mutiny_no_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "halbor_gone"
+      ],
+      [
+       "flag",
+       "sojusz_halbor_no"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ],
+      [
+       "!has",
+       "pieczec_seweryna",
+       1
+      ],
+      [
+       "!has",
+       "zeznanie_orda",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Co zrobimy z flotą?",
+     "goto": "fire_offer",
+     "if": [
+      [
+       "chapter",
+       5
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Flagowiec płonie.",
+     "goto": "fire_done",
+     "if": [
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "running"
+      ],
+      [
+       "flag",
+       "flagship_burned"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ]
+     ]
+    },
+    {
+     "text": "Halbor sprzedał nas koronie.",
+     "goto": "mutiny_no",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "straznicy"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "!flag",
+       "kamien_knows"
+      ],
+      [
+       "!has",
+       "pieczec_seweryna",
+       1
+      ],
+      [
+       "!has",
+       "zeznanie_orda",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Co z tą bramą?",
+     "goto": "gate",
+     "once": true,
+     "if": [
+      [
+       "flag",
+       "defense_done"
+      ],
+      [
+       "quest",
+       "proba_straznikow",
+       "running"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "duty": {
+   "say": [
+    [
+     "npc",
+     "Bramy, Wieży i Grobli. W tej kolejności."
+    ],
+    [
+     "npc",
+     "Topielce wychodzą od morza, ludzie od lądu. Jedni i drudzy chcą tego samego: przejść."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job": {
+   "say": [
+    [
+     "npc",
+     "Wieża je to, co przyniosą rybacy. Ostatnio nie przynoszą nic."
+    ],
+    [
+     "npc",
+     "Przynieś dziesięć suszonych ryb."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Przyniosę.",
+     "goto": "job_accept"
+    },
+    {
+     "text": "Później.",
+     "goto": "start"
+    }
+   ]
+  },
+  "job_accept": {
+   "do": [
+    [
+     "quest_start",
+     "racje",
+     "Sierżant Kamień potrzebuje dziesięciu suszonych ryb dla załogi Wieży. Marta w Przystani łowi codziennie, a Kostek i Hela też coś mają."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Dziesięć. Nie dziewięć. Liczę."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_done": {
+   "do": [
+    [
+     "take",
+     "suszona_ryba",
+     10
+    ],
+    [
+     "quest_done",
+     "racje",
+     "Oddałem Kamieniowi dziesięć ryb. Poręczy za mnie u Halbora.",
+     "Oddałem Kamieniowi dziesięć ryb."
+    ],
+    [
+     "xp",
+     250
+    ],
+    [
+     "flag",
+     "support_kamien"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Dziesięć. Policzyłem dwa razy."
+    ],
+    [
+     "npc",
+     "Bodo się ucieszy, a ja poręczę za ciebie u komendanta.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Bodo się ucieszy. Barwy masz nie nasze, ale liczyć umiesz.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Najpierw ryby. Głodny strażnik to zły strażnik."
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_wreckers": {
+   "say": [
+    [
+     "npc",
+     "Ruda Jagna kiedyś mnie przekupiła. Raz."
+    ],
+    [
+     "npc",
+     "Drugi raz już nie spróbuje. Wisi mi trzy beczki rumu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "night_block": {
+   "say": [
+    [
+     "npc",
+     "Po zmroku do Wieży nie wchodzi nikt. Rozkaz komendanta."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Mam sześćdziesiąt bursztynów i chyba coś ci wpadło do oka.",
+     "goto": "bribe",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       60
+      ]
+     ]
+    },
+    {
+     "text": "Wrócę rano.",
+     "goto": "end"
+    }
+   ]
+  },
+  "bribe": {
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     60
+    ],
+    [
+     "mark_today",
+     "kamien_bribe"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Hmm. Rzeczywiście, coś mi wpadło do oka. Duże. Masz do świtu."
+    ]
+   ],
+   "goto": "end"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Nie kręć się przy bramie po zmroku."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Hę?! Nie śpię! Patrzę… przez powieki."
+    ],
+    [
+     "npc",
+     "Czego? Za dnia nawet topielce śpią."
+    ]
+   ],
+   "goto": "end"
+  },
+  "patrol_offer": {
+   "say": [
+    [
+     "npc",
+     "Wartownicy gadają, że coś świeci pod wodą przy Grobli. Że coś chodzi po dnie."
+    ],
+    [
+     "npc",
+     "Halbor kazał im nie gadać. Mnie kazał to sprawdzić. A ja mam ciebie."
+    ],
+    [
+     "npc",
+     "Po zmroku obejdziesz brzeg: wschodnia plaża, głowa Grobli, zachodnia plaża. W tej kolejności."
+    ],
+    [
+     "hero",
+     "A jak coś wyjdzie z wody?"
+    ],
+    [
+     "npc",
+     "To zrobisz to, za co ci płacimy."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "patrol",
+     "Kamień wysyła mnie na nocny patrol: najpierw wschodnia plaża pod Wieżą, potem głowa Grobli, na końcu zachodnia plaża. Po zmroku i w tej kolejności. Wartownicy mówią, że coś świeci pod wodą."
+    ]
+   ],
+   "goto": "start"
+  },
+  "patrol_how": {
+   "say": [
+    [
+     "npc",
+     "Po zmroku. Wschodnia plaża pod Wieżą, głowa Grobli, zachodnia plaża."
+    ],
+    [
+     "npc",
+     "Nie śpiesz się i patrz na wodę, nie na gwiazdy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "patrol_done": {
+   "say": [
+    [
+     "npc",
+     "Topielce w żelazie? Pod samą Wieżą?"
+    ],
+    [
+     "hero",
+     "Miały na piersiach herb. Czaplę z kotwicą."
+    ],
+    [
+     "npc",
+     "…To herb królewskiej piechoty morskiej. Służyłem z takimi, zanim mnie tu zesłali."
+    ],
+    [
+     "npc",
+     "Idź z tym do Halbora. Sam. I nic nie mów chłopakom na murach."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "patrol_reported"
+    ],
+    [
+     "quest_entry",
+     "patrol",
+     "Kamień rozpoznał herb na zbrojach: królewska piechota morska. Kazał mi zameldować się u Halbora – i nic nie mówić ludziom na murach."
+    ]
+   ],
+   "goto": "start"
+  },
+  "order_show": {
+   "say": [
+    [
+     "narr",
+     "Kamień czyta powoli, poruszając ustami. Potem czyta jeszcze raz."
+    ],
+    [
+     "npc",
+     "„Wygnańcy mają zostać na wyspie, kiedy woda wróci. Wszyscy.”"
+    ],
+    [
+     "npc",
+     "Ja też jestem wygnańcem, chłopcze. Halbor chyba o tym zapomniał."
+    ],
+    [
+     "npc",
+     "Schowaj to. I nikomu nie pokazuj, dopóki nie powiem."
+    ],
+    [
+     "npc",
+     "Jak przyjdzie czas, będę pamiętał, kto mi to przyniósł."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "kamien_knows"
+    ],
+    [
+     "xp",
+     500
+    ],
+    [
+     "quest_entry",
+     "rozkaz_z_ladu",
+     "Pokazałem rozkaz Kamieniowi. Służył królowi dwadzieścia lat, a teraz ma zostać na wyspie razem z resztą. Powiedział, że będzie pamiętał."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny": {
+   "say": [
+    [
+     "npc",
+     "Wiem. Pamiętam, kto mi przyniósł tamten rozkaz."
+    ],
+    [
+     "npc",
+     "Dziś wieczorem przy ognisku powiem chłopakom, co czytałem. Ty staniesz obok mnie."
+    ],
+    [
+     "narr",
+     "Wieczorem na dziedzińcu Wieży jest cicho jak nigdy. Kamień czyta na głos. Nikt się nie śmieje."
+    ],
+    [
+     "narr",
+     "Halbor nie wychodzi z kwatery. Rano jego łóżko jest puste, a łódź z lądu już nie przypływa."
+    ],
+    [
+     "npc",
+     "Od dziś Wieżą dowodzi sierżant. A sierżant pamięta, kto stał obok niego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_deposed"
+    ],
+    [
+     "flag",
+     "halbor_gone"
+    ],
+    [
+     "flag",
+     "kamien_commander"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Kamień przeczytał strażnikom, co Seweryn pisał do Halbora. Halbor zniknął w nocy. Wieżą dowodzi teraz Kamień – i pamięta, kto stał obok niego."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny_letter": {
+   "say": [
+    [
+     "narr",
+     "Kamień czyta list z niebieskim lakiem. „Do komendanta H. na Morwie.”"
+    ],
+    [
+     "npc",
+     "Kusze, proch i ludzie na dzień odpływu… A wygnańcy mają zniknąć z Grobli."
+    ],
+    [
+     "npc",
+     "Dziś wieczorem przy ognisku powiem chłopakom, co czytałem. Ty staniesz obok mnie."
+    ],
+    [
+     "narr",
+     "Wieczorem na dziedzińcu Wieży jest cicho jak nigdy. Kamień czyta na głos. Nikt się nie śmieje."
+    ],
+    [
+     "narr",
+     "Halbor nie wychodzi z kwatery. Rano jego łóżko jest puste, a łódź z lądu już nie przypływa."
+    ],
+    [
+     "npc",
+     "Od dziś Wieżą dowodzi sierżant. A sierżant pamięta, kto stał obok niego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_deposed"
+    ],
+    [
+     "flag",
+     "halbor_gone"
+    ],
+    [
+     "flag",
+     "kamien_commander"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Kamień przeczytał strażnikom, co Seweryn pisał do Halbora. Halbor zniknął w nocy. Wieżą dowodzi teraz Kamień – i pamięta, kto stał obok niego."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny_no": {
+   "say": [
+    [
+     "npc",
+     "Mocne słowa. Masz coś więcej niż słowa?"
+    ],
+    [
+     "npc",
+     "Wróć z czymś na piśmie. Halbora nie obali się gadaniem przy ognisku."
+    ]
+   ],
+   "goto": "start"
+  },
+  "klin": {
+   "say": [
+    [
+     "npc",
+     "Kamienia? Tu wszystko jest z kamienia, chłopcze."
+    ],
+    [
+     "hero",
+     "Klin. Gładki, ciemny, z wyrytą linią."
+    ],
+    [
+     "npc",
+     "A, ten. Halbor przyciskał nim papiery. Zostawił go na stole, kiedy uciekał."
+    ],
+    [
+     "npc",
+     "Bierz. Jak ma pomóc, to niech pomaga."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "klin_grobli",
+     1
+    ],
+    [
+     "flag",
+     "klin_given"
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Kamień oddał mi kamienny klin z biurka Halbora. Część drogi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ally": {
+   "say": [
+    [
+     "npc",
+     "Z Wrakarzami? Z Mgłą?"
+    ],
+    [
+     "hero",
+     "Pod Groblą bije serce. Jeśli stanie, topielce wyjdą na wszystkich. Na Wieżę też."
+    ],
+    [
+     "npc",
+     "Słyszałem, co mówiłeś. Wierzę ci, choć wolałbym nie."
+    ],
+    [
+     "npc",
+     "Wieża stanie. Ale niech Wrakarze nie liczą na darmowe piwo."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sojusz_straznicy"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Kamień: Wieża stanie na Grobli razem z innymi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny_s": {
+   "say": [
+    [
+     "npc",
+     "Wiem. Pamiętam, kto mi przyniósł tamten rozkaz."
+    ],
+    [
+     "npc",
+     "Dziś wieczorem przy ognisku powiem chłopakom, co czytałem. Ty staniesz obok mnie."
+    ],
+    [
+     "narr",
+     "Wieczorem na dziedzińcu Wieży jest cicho jak nigdy. Kamień czyta na głos. Nikt się nie śmieje."
+    ],
+    [
+     "narr",
+     "Halbor nie wychodzi z kwatery. Rano jego łóżko jest puste, a łódź z lądu już nie przypływa."
+    ],
+    [
+     "npc",
+     "Od dziś Wieżą dowodzi sierżant. A sierżant pamięta, kto stał obok niego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "halbor_gone"
+    ],
+    [
+     "flag",
+     "kamien_commander"
+    ],
+    [
+     "xp",
+     1000
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Kamień przeczytał strażnikom, co Seweryn pisał do Halbora. Halbor zniknął w nocy. Wieżą dowodzi teraz Kamień – z nim da się rozmawiać o Grobli."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny_s_letter": {
+   "say": [
+    [
+     "narr",
+     "Kamień czyta list z niebieskim lakiem. „Do komendanta H. na Morwie.”"
+    ],
+    [
+     "npc",
+     "Kusze, proch i ludzie na dzień odpływu… A wygnańcy mają zniknąć z Grobli."
+    ],
+    [
+     "npc",
+     "Dziś wieczorem przy ognisku powiem chłopakom, co czytałem. Ty staniesz obok mnie."
+    ],
+    [
+     "narr",
+     "Wieczorem na dziedzińcu Wieży jest cicho jak nigdy. Kamień czyta na głos. Nikt się nie śmieje."
+    ],
+    [
+     "narr",
+     "Halbor nie wychodzi z kwatery. Rano jego łóżko jest puste, a łódź z lądu już nie przypływa."
+    ],
+    [
+     "npc",
+     "Od dziś Wieżą dowodzi sierżant. A sierżant pamięta, kto stał obok niego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "halbor_gone"
+    ],
+    [
+     "flag",
+     "kamien_commander"
+    ],
+    [
+     "xp",
+     1000
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Kamień przeczytał strażnikom, co Seweryn pisał do Halbora. Halbor zniknął w nocy. Wieżą dowodzi teraz Kamień – z nim da się rozmawiać o Grobli."
+    ]
+   ],
+   "goto": "start"
+  },
+  "fire_offer": {
+   "say": [
+    [
+     "npc",
+     "Flota czeka na otwartą bramę. Jak spłonie flagowiec, będą czekać dłużej. Może nawet odpłyną."
+    ],
+    [
+     "npc",
+     "Na flagowcu jest prochownia. Proch dla kusz i dział, wszystko w jednym miejscu, na dziobie."
+    ],
+    [
+     "npc",
+     "Przy głowie Grobli zostawiłem łódkę z owiniętymi wiosłami. Nocą. Za dnia zobaczą cię z każdego pokładu."
+    ],
+    [
+     "hero",
+     "A jak wrócę?"
+    ],
+    [
+     "npc",
+     "Szybko. Lont nie czeka na nikogo."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "ogien_na_flagowcu",
+     "Za rafami stoi królewski flagowiec. W prochowni na dziobie ma beczki prochu dla kusz i dział. Nocą, łódką spod głowy Grobli, mam dopłynąć, podpalić lont i wrócić, zanim wybuchnie."
+    ],
+    [
+     "flag",
+     "ogien_boat"
+    ]
+   ],
+   "goto": "start"
+  },
+  "fire_done": {
+   "say": [
+    [
+     "npc",
+     "Widziałem z murów. Całe niebo nad rafami było czerwone."
+    ],
+    [
+     "npc",
+     "Chłopaki na Wieży pierwszy raz od lat krzyczeli z radości, a nie ze strachu."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     4000
+    ],
+    [
+     "quest_done",
+     "ogien_na_flagowcu",
+     "Flagowiec spłonął. Flota za rafami straciła okręt kanclerza i połowę prochu. Przy odpływie będą ostrożniejsi – i wolniejsi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny_no_s": {
+   "goto": "mutiny_no"
+  },
+  "mutiny_ord": {
+   "say": [
+    [
+     "narr",
+     "Kamień czyta kartkę Orda. Trzyma ją daleko od oczu, jak coś gorącego."
+    ],
+    [
+     "npc",
+     "Ord żyje? …Ten głupi, odważny Ord żyje."
+    ],
+    [
+     "npc",
+     "„Komendant podziękował im po imieniu.” Dwadzieścia lat i ani razu nie podziękował po imieniu mnie."
+    ],
+    [
+     "npc",
+     "Dziś wieczorem przy ognisku powiem chłopakom, co czytałem. Ty staniesz obok mnie."
+    ],
+    [
+     "narr",
+     "Wieczorem na dziedzińcu Wieży jest cicho jak nigdy. Kamień czyta na głos. Nikt się nie śmieje."
+    ],
+    [
+     "narr",
+     "Halbor nie wychodzi z kwatery. Rano jego łóżko jest puste, a łódź z lądu już nie przypływa."
+    ],
+    [
+     "npc",
+     "Od dziś Wieżą dowodzi sierżant. A sierżant pamięta, kto stał obok niego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_deposed"
+    ],
+    [
+     "flag",
+     "halbor_gone"
+    ],
+    [
+     "flag",
+     "kamien_commander"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Kamień przeczytał strażnikom, co Seweryn pisał do Halbora. Halbor zniknął w nocy. Wieżą dowodzi teraz Kamień – i pamięta, kto stał obok niego."
+    ]
+   ],
+   "goto": "start"
+  },
+  "mutiny_ord_s": {
+   "say": [
+    [
+     "narr",
+     "Kamień czyta kartkę Orda. Trzyma ją daleko od oczu, jak coś gorącego."
+    ],
+    [
+     "npc",
+     "Ord żyje? …Ten głupi, odważny Ord żyje."
+    ],
+    [
+     "npc",
+     "„Komendant podziękował im po imieniu.” Dwadzieścia lat i ani razu nie podziękował po imieniu mnie."
+    ],
+    [
+     "npc",
+     "Dziś wieczorem przy ognisku powiem chłopakom, co czytałem. Ty staniesz obok mnie."
+    ],
+    [
+     "narr",
+     "Wieczorem na dziedzińcu Wieży jest cicho jak nigdy. Kamień czyta na głos. Nikt się nie śmieje."
+    ],
+    [
+     "narr",
+     "Halbor nie wychodzi z kwatery. Rano jego łóżko jest puste, a łódź z lądu już nie przypływa."
+    ],
+    [
+     "npc",
+     "Od dziś Wieżą dowodzi sierżant. A sierżant pamięta, kto stał obok niego."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "halbor_gone"
+    ],
+    [
+     "flag",
+     "kamien_commander"
+    ],
+    [
+     "xp",
+     1000
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Kamień przeczytał strażnikom, co Seweryn pisał do Halbora. Halbor zniknął w nocy. Wieżą dowodzi teraz Kamień – z nim da się rozmawiać o Grobli."
+    ]
+   ],
+   "goto": "start"
+  },
+  "gate": {
+   "say": [
+    [
+     "npc",
+     "Rygiel odsunięty. Nie wyłamany. Ktoś go odsunął od środka, spokojnie, jak do obiadu."
+    ],
+    [
+     "npc",
+     "Wszyscy mówią: Bodo, bo to on ma klucze. Ale Bodo od tygodnia chodzi cały w smole, a na ryglu nie ma ani kropli."
+    ],
+    [
+     "hero",
+     "Kto jeszcze ma klucze?"
+    ],
+    [
+     "npc",
+     "Ja tego pytania nie słyszałem. A ty go nie zadałeś."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "gate_clue"
+    ],
+    [
+     "quest_entry",
+     "proba_straznikow",
+     "Bramę otworzono od środka. Wszyscy podejrzewają Bodo, ale na ryglu nie ma śladu smoły. Klucze ma jeszcze ktoś, o kim Kamień nie chce mówić."
+    ]
+   ],
+   "goto": "start"
+  },
+  "dark": {
+   "say": [
+    [
+     "narr",
+     "W kącie rozżarza się fajka."
+    ],
+    [
+     "npc",
+     "Siadaj, chłopcze. Cicho tu. Lubię, jak jest cicho."
+    ],
+    [
+     "hero",
+     "Kto ci powiedział?"
+    ],
+    [
+     "npc",
+     "Mila. Za dwa wytrychy i święty spokój. Nie miej jej za złe, jest tańsza od ciebie."
+    ],
+    [
+     "npc",
+     "Nie będę krzyczał. Chcę tylko, żebyś zaniósł Jagnie inną mapę. Taką, na której odpływ przychodzi dwa dni później."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zaniosę twoją mapę.",
+     "goto": "dark_yes"
+    },
+    {
+     "text": "Zaniosę prawdziwą.",
+     "goto": "dark_no"
+    }
+   ]
+  },
+  "dark_yes": {
+   "say": [
+    [
+     "narr",
+     "Mapa, którą dostajesz, wygląda jak bliźniaczka tamtej. Tylko kartograf zauważyłby różnicę."
+    ],
+    [
+     "npc",
+     "Mądrze. Kiedy przyjdzie dzień, Zatoka spóźni się na Groblę, a moi chłopcy pożyją dłużej."
+    ],
+    [
+     "npc",
+     "Będę pamiętał, kto mi w tym pomógł. Nawet jeśli przyjdzie w kurtce wrakarza."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "mapa_falszywa"
+    ],
+    [
+     "flag",
+     "kamien_dark"
+    ],
+    [
+     "xp",
+     400
+    ],
+    [
+     "give",
+     "bursztyn",
+     60
+    ],
+    [
+     "quest_entry",
+     "proba_wrakarzy",
+     "Kamień czekał na mnie w ciemnej Wieży – Mila mnie sprzedała. Zgodziłem się zanieść Jagnie mapę z fałszywą datą odpływu. Kamień będzie pamiętał."
+    ]
+   ],
+   "goto": "end"
+  },
+  "dark_no": {
+   "say": [
+    [
+     "npc",
+     "Uczciwy złodziej. No, no."
+    ],
+    [
+     "npc",
+     "Stary jestem, biegać nie lubię. Daję ci fory do dziesięciu. Dziewięć…"
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "kamien_dark"
+    ],
+    [
+     "flag",
+     "dark_run"
+    ],
+    [
+     "xp",
+     400
+    ],
+    [
+     "quest_entry",
+     "proba_wrakarzy",
+     "Kamień czekał na mnie w ciemnej Wieży – Mila mnie sprzedała. Dał mi fory do dziesięciu. Mapę mam prawdziwą."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

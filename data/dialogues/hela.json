@@ -1,0 +1,613 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "flag",
+     "intruz_hela"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Trzymaj się z daleka od mojego kąta, to będziemy przyjaciółmi."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Późno już. Ale grog jeszcze ciepły."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Pierwszy raz? Pierwszy kufel płacisz podwójnie. Taki zwyczaj."
+    ],
+    [
+     "hero",
+     "Od kiedy?"
+    ],
+    [
+     "npc",
+     "Od teraz. Jestem Hela. Karczma jest moja, długi gości też."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Co podajesz?",
+     "goto": "trade"
+    },
+    {
+     "text": "Masz wolne łóżko?",
+     "goto": "bed",
+     "if": [
+      [
+       "!flag",
+       "lozko_karczma"
+      ]
+     ]
+    },
+    {
+     "text": "Kto tu bywa?",
+     "goto": "guests",
+     "once": true
+    },
+    {
+     "text": "Masz jakiś kłopot?",
+     "goto": "debt",
+     "if": [
+      [
+       "quest",
+       "dlug",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Lucek oddał dług.",
+     "goto": "debt_done",
+     "if": [
+      [
+       "quest",
+       "dlug",
+       "running"
+      ],
+      [
+       "flag",
+       "lucek_paid"
+      ]
+     ]
+    },
+    {
+     "text": "Coś się dzieje w Przystani?",
+     "goto": "pigeons",
+     "if": [
+      [
+       "chapter",
+       3
+      ],
+      [
+       "quest",
+       "golebie",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Wiem, kto wysyła gołębie.",
+     "goto": "pigeons_letter",
+     "if": [
+      [
+       "quest",
+       "golebie",
+       "running"
+      ],
+      [
+       "has",
+       "list_do_s",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Ktoś na „H.” wynajął na mnie ludzi.",
+     "goto": "h_ask",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "podpis_h",
+       "running"
+      ]
+     ]
+    },
+    {
+     "text": "Gdzie jest Tobiasz?",
+     "goto": "tob_gone",
+     "once": true,
+     "if": [
+      [
+       "flag",
+       "fleet_here"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "trade": {
+   "say": [
+    [
+     "npc",
+     "Grog, gulasz, ryba. Wybrzydzać możesz na lądzie."
+    ]
+   ],
+   "do": [
+    [
+     "trade"
+    ]
+   ],
+   "goto": "end"
+  },
+  "guests": {
+   "say": [
+    [
+     "npc",
+     "Strażnicy, kiedy Halbor nie patrzy. Wrakarze, kiedy patrzy. I Tobiasz – zawsze."
+    ],
+    [
+     "npc",
+     "Tobiasz przeżył dwa odpływy. Posłuchaj go, jak będzie w humorze."
+    ]
+   ],
+   "goto": "start"
+  },
+  "debt": {
+   "say": [
+    [
+     "npc",
+     "Lucek. Siedzi przy stole i pije na kredyt od miesiąca. Trzydzieści bursztynów."
+    ],
+    [
+     "npc",
+     "Wyciągnij od niego dług, a dostaniesz połowę. Słowem czy pięścią – wszystko jedno, byle bez krwi na podłodze."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "dlug",
+     "Hela chce odzyskać od Lucka trzydzieści bursztynów długu. Połowa dla mnie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "debt_done": {
+   "do": [
+    [
+     "quest_done",
+     "dlug",
+     "Lucek oddał dług Heli. Dostałem swoją połowę."
+    ],
+    [
+     "xp",
+     200
+    ],
+    [
+     "give",
+     "bursztyn",
+     15
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Trzydzieści! Liczyłam, że prędzej morze odda Groblę."
+    ],
+    [
+     "npc",
+     "Twoja połowa. I pierwszy kufel od dziś płacisz pojedynczo."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Wracaj. Najlepiej z pełną sakiewką."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Zamknięte! Nawet dla ciebie. Zwłaszcza dla ciebie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "pigeons": {
+   "say": [
+    [
+     "npc",
+     "O świcie z Przystani wylatują gołębie. Prosto na ląd."
+    ],
+    [
+     "npc",
+     "Gołąb sam nie wie, dokąd lecieć. Ktoś go tego nauczył i ktoś go tu karmi."
+    ],
+    [
+     "npc",
+     "Dowiedz się, kto to. Nie lubię, jak ktoś za moimi plecami gada z lądem."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "golebie",
+     "Hela mówi, że o świcie z Przystani wylatują gołębie na ląd. Ktoś je tu karmi i wypuszcza. Trzeba się rozejrzeć o świcie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "pigeons_letter": {
+   "say": [
+    [
+     "npc",
+     "Lucek? Lucek nie umie pisać. Pokaż."
+    ],
+    [
+     "narr",
+     "Hela czyta, poruszając ustami. Przy podpisie marszczy brwi."
+    ],
+    [
+     "npc",
+     "„H.” Halbor. Albo ktoś, kto chce, żebyśmy myśleli, że Halbor."
+    ],
+    [
+     "npc",
+     "Tak czy siak, ktoś na lądzie czeka na wiadomość o tobie. Co z tym zrobisz?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Spalę ten list.",
+     "goto": "pigeons_burn"
+    },
+    {
+     "text": "Napiszę inny. Że kartograf utonął.",
+     "goto": "pigeons_forge",
+     "if": [
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zatrzymam go. Kiedyś się przyda.",
+     "goto": "pigeons_keep"
+    }
+   ]
+  },
+  "pigeons_burn": {
+   "say": [
+    [
+     "npc",
+     "Jeden gołąb mniej. Na lądzie poczekają i nic nie dostaną."
+    ],
+    [
+     "npc",
+     "Lucek dostanie u mnie tydzień kredytu, żeby nie szukał grogu gdzie indziej."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "list_do_s",
+     1
+    ],
+    [
+     "flag",
+     "golebie_burned"
+    ],
+    [
+     "give",
+     "bursztyn",
+     80
+    ],
+    [
+     "xp",
+     1200
+    ],
+    [
+     "quest_done",
+     "golebie",
+     "Spaliłem list do „S.”. Na lądzie nie dowiedzą się, co robię – przynajmniej nie tym razem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "pigeons_forge": {
+   "say": [
+    [
+     "hero",
+     "Kartograf zna niejedno pismo. Wystarczy chwila i dobre pióro."
+    ],
+    [
+     "narr",
+     "Wit przepisuje list ostrym, pochylonym pismem H.: „Kartograf utonął na Łachach. Ciała nie znaleziono.”"
+    ],
+    [
+     "npc",
+     "Kartograf, który podrabia charaktery pisma. Coraz bardziej cię lubię."
+    ],
+    [
+     "npc",
+     "Dam Luckowi flaszkę. Jutro o świcie gołąb poleci z twoją bajką."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "list_do_s",
+     1
+    ],
+    [
+     "flag",
+     "seweryn_thinks_dead"
+    ],
+    [
+     "give",
+     "bursztyn",
+     80
+    ],
+    [
+     "xp",
+     1500
+    ],
+    [
+     "quest_done",
+     "golebie",
+     "Napisałem nowy list ręką „H.”: kartograf utonął na Łachach. Niech na lądzie myślą, że nie żyję."
+    ],
+    [
+     "quest_entry",
+     "kto_mnie_wrobil",
+     "Seweryn – jeśli to on jest „S.” – dostanie wiadomość, że utonąłem. Martwy kartograf nikomu nie zagraża. Do czasu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "pigeons_keep": {
+   "say": [
+    [
+     "npc",
+     "Trzymaj. Kiedyś komuś go pokażesz."
+    ],
+    [
+     "npc",
+     "Wtedy zobaczymy, kto pierwszy sięgnie po nóż."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "golebie_kept"
+    ],
+    [
+     "give",
+     "bursztyn",
+     80
+    ],
+    [
+     "xp",
+     1200
+    ],
+    [
+     "quest_done",
+     "golebie",
+     "Zatrzymałem list do „S.” podpisany „H.”. To dowód. Tylko jeszcze nie wiem przeciwko komu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bed": {
+   "say": [
+    [
+     "npc",
+     "Jest jedno, przy kominku. Dziesięć bursztynów i jest twoje."
+    ],
+    [
+     "npc",
+     "Nie na noc. Na zawsze. Na Morwie „zawsze” wychodzi taniej."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Biorę. (10 bursztynów)",
+     "goto": "bed_buy",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       10
+      ]
+     ]
+    },
+    {
+     "text": "Nie mam tyle.",
+     "goto": "start",
+     "if": [
+      [
+       "!has",
+       "bursztyn",
+       10
+      ]
+     ]
+    },
+    {
+     "text": "Może później.",
+     "goto": "start",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       10
+      ]
+     ]
+    }
+   ]
+  },
+  "bed_buy": {
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     10
+    ],
+    [
+     "flag",
+     "lozko_karczma"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Koc jest czysty. Za siennik nie ręczę."
+    ],
+    [
+     "npc",
+     "Buty pod łóżko, sakiewka pod głowę. Reszty nie pilnuję."
+    ]
+   ],
+   "goto": "start"
+  },
+  "h_ask": {
+   "say": [
+    [
+     "npc",
+     "I przyszedłeś z tym do karczmarki, która ci gotuje?"
+    ],
+    [
+     "npc",
+     "Gdybym chciała twojej śmierci, zjadłbyś ją wczoraj. Z cebulą."
+    ],
+    [
+     "narr",
+     "Hela pociera kartkę palcami i wącha."
+    ],
+    [
+     "npc",
+     "Ale papier jest mój. Kupuję taki na rachunki. Ktoś go bierze z mojej lady."
+    ],
+    [
+     "hero",
+     "Kto przy niej siedzi?"
+    ],
+    [
+     "npc",
+     "Wszyscy. Lucek, który nie umie pisać. Strażnicy, którym się nie chce. I Tobiasz, który nie widzi."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     150
+    ],
+    [
+     "quest_entry",
+     "podpis_h",
+     "Kartka z ceną za moją głowę jest wydarta z rachunków Heli. Bierze je ktoś, kto siedzi przy jej ladzie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "tob_gone": {
+   "say": [
+    [
+     "npc",
+     "Wyszedł o świcie. Akurat, jak na rafach pokazały się żagle."
+    ],
+    [
+     "npc",
+     "Dwadzieścia lat prowadzę go za łokieć do stołu. A on wstał, wziął kapelusz i poszedł. Bez laski."
+    ],
+    [
+     "npc",
+     "Na środku stało wiadro, Wit. Ominął wiadro."
+    ],
+    [
+     "narr",
+     "Hela patrzy na ciebie tak, jakby czekała, aż powiesz, że to nic nie znaczy."
+    ],
+    [
+     "npc",
+     "Jego siennik jeszcze leży w kącie. Nie ruszałam."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tobiasz_ask"
+    ]
+   ],
+   "goto": "tob_where"
+  },
+  "tob_where": {
+   "branch": [
+    {
+     "if": [
+      [
+       "quest",
+       "podpis_h",
+       "none"
+      ]
+     ],
+     "goto": "tob_new"
+    }
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "podpis_h",
+     "Tobiasz wyszedł z karczmy w dniu, w którym przypłynęła flota. Bez laski. Ominął wiadro. Jego siennik jeszcze leży w kącie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "tob_new": {
+   "do": [
+    [
+     "quest_start",
+     "podpis_h",
+     "Ślepy Tobiasz wyszedł z karczmy w dniu, w którym przypłynęła flota. Bez laski. Ominął wiadro. Jego siennik jeszcze leży w kącie."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

@@ -1,0 +1,661 @@
+{
+ "bursztyn": {
+  "name": "Bursztyn",
+  "type": "currency",
+  "value": 1,
+  "desc": "Waluta Morwy. Morze wyrzuca go na łachy, ludzie wyrzucają go na wszystko inne."
+ },
+ "zardzewialy_kord": {
+  "name": "Zardzewiały kord",
+  "type": "weapon",
+  "damage": 6,
+  "value": 10,
+  "desc": "Krótki, tępy i rdzawy. Lepszy niż gołe pięści – ale nie o wiele.",
+  "light": true
+ },
+ "topor_wrakarza": {
+  "name": "Topór wrakarza",
+  "type": "weapon",
+  "damage": 11,
+  "req_str": 13,
+  "value": 70,
+  "desc": "Do rąbania lin, masztów i czaszek. W tej kolejności, jeśli dopisze szczęście."
+ },
+ "miecz_straznika": {
+  "name": "Miecz strażnika",
+  "type": "weapon",
+  "damage": 16,
+  "req_str": 17,
+  "value": 180,
+  "desc": "Porządna stal z lądu. Strażnicy Grobli nie lubią, kiedy ktoś obcy ją nosi."
+ },
+ "lachmany_wygnanca": {
+  "name": "Łachmany wygnańca",
+  "type": "armor",
+  "protection": 2,
+  "value": 5,
+  "look": "wit_rags",
+  "desc": "Wszystko, co zostało ze statku skazańców. Chroni głównie przed wstydem."
+ },
+ "kurtka_wrakarza": {
+  "name": "Kurtka wrakarza",
+  "type": "armor",
+  "protection": 7,
+  "value": 110,
+  "look": "wit_wrecker",
+  "desc": "Skóra, futro i rzemienie. Pachnie smołą i cudzym nieszczęściem."
+ },
+ "pancerz_straznika": {
+  "name": "Pancerz strażnika",
+  "type": "armor",
+  "protection": 14,
+  "value": 300,
+  "look": "wit_guard",
+  "desc": "Kolczuga i płyty z herbem Grobli. Ciężki, ale topielce łamią sobie na nim zęby."
+ },
+ "pierscien_mgly": {
+  "name": "Pierścień mgły",
+  "type": "ring",
+  "bonus": {
+   "dex": 5
+  },
+  "value": 120,
+  "desc": "Zimny w dotyku. Palce stają się po nim lekkie jak mgła o świcie. Zręczność +5."
+ },
+ "suszona_ryba": {
+  "name": "Suszona ryba",
+  "type": "food",
+  "heal": 10,
+  "value": 4,
+  "desc": "Twarda jak podeszwa. Przywraca 10 punktów życia."
+ },
+ "napar_z_mchu": {
+  "name": "Napar z mchu",
+  "type": "potion",
+  "heal": 25,
+  "value": 15,
+  "desc": "Gorzki zielony wywar Ludu Mgieł. Przywraca 25 punktów życia."
+ },
+ "esencja_plywow": {
+  "name": "Esencja pływów",
+  "type": "potion",
+  "heal": 60,
+  "value": 45,
+  "desc": "Błękitna ciecz, która faluje sama z siebie. Przywraca 60 punktów życia."
+ },
+ "kosc_topielca": {
+  "name": "Kość topielca",
+  "type": "misc",
+  "value": 5,
+  "desc": "Śliska, zielonkawa kość. Ktoś na pewno za nią zapłaci. Lepiej nie pytać po co."
+ },
+ "list_seweryna": {
+  "name": "Zmięty list",
+  "type": "document",
+  "value": 0,
+  "desc": "Mokry list z woskową pieczęcią. Da się go przeczytać.",
+  "read": {
+   "title": "List z pieczęcią „S”",
+   "text": "Do kapitana „Mewy”.\nŁadunek wygnańców wysadzić na łachach Morwy jak zwykle.\nKartograf nie może zejść na wyspę żywy. Wypadki na morzu się zdarzają.\nZapłata po powrocie.\n                                                    – S.",
+   "do": [
+    [
+     "quest_start",
+     "kto_mnie_wrobil",
+     "Przy topielcu znalazłem list podpisany literą S. Ktoś chciał, żebym nie zszedł na Morwę żywy. Kapitan „Mewy” nie zdążył wykonać rozkazu – morze zabrało go pierwsze."
+    ],
+    [
+     "xp",
+     200
+    ]
+   ]
+  }
+ },
+ "ziele_mgly": {
+  "name": "Ziele mgły",
+  "type": "food",
+  "heal": 12,
+  "value": 6,
+  "desc": "Blade ziele, które rośnie tam, gdzie rano zalega mgła. Gorzkie, ale stawia na nogi. Życie +12."
+ },
+ "klucz_poszukiwacza": {
+  "name": "Mały żelazny klucz",
+  "type": "misc",
+  "value": 0,
+  "desc": "Zardzewiały kluczyk na rzemieniu. Do jakiejś skrzyni – tylko której?"
+ },
+ "kartka_z_dziennika": {
+  "name": "Kartka z dziennika",
+  "type": "document",
+  "value": 0,
+  "desc": "Podarta, zawilgocona kartka. Pismo drobne i nerwowe.",
+  "read": {
+   "title": "Dziennik – dzień 31",
+   "text": "Znak przy stawie znowu pod wodą. Do odpływu jeszcze miesiąc, a morze już podchodzi pod Przystań. Tobiasz się śmiał, ale ja liczyłem dwa razy.\n\nJeśli mam rację, ten odpływ nie będzie taki jak inne.\n\nCo zebrałem, schowałem pod trzema sosnami za stawem. Klucz noszę przy sobie. Jak go znaleźliście – to znaczy, że już mi się nie przyda.",
+   "do": [
+    [
+     "flag",
+     "knows_stash"
+    ],
+    [
+     "xp",
+     100
+    ]
+   ]
+  }
+ },
+ "siec_marty": {
+  "name": "Sieć Marty",
+  "type": "misc",
+  "value": 0,
+  "desc": "Mokra, poszarpana sieć z czerwonymi pływakami. Ktoś na pewno za nią tęskni."
+ },
+ "kufer_kapitana": {
+  "name": "Kufer kapitana",
+  "type": "openable",
+  "value": 0,
+  "desc": "Okuty kuferek z „Szczupaka”. Zamknięty na kłódkę i ciężki jak grzech.",
+  "talk": [
+   "kufer",
+   "start"
+  ]
+ },
+ "paczka_mili": {
+  "name": "Paczka Mili",
+  "type": "openable",
+  "value": 0,
+  "desc": "Owinięta płótnem i sznurkiem, z woskową pieczęcią. Mila prosiła, żeby jej nie otwierać.",
+  "open": {
+   "text": "Łamiesz pieczęć. W środku trzy grudki czarnej soli. Mila się dowie.",
+   "give": {
+    "czarna_sol": 3
+   },
+   "do": [
+    [
+     "flag",
+     "paczka_opened"
+    ],
+    [
+     "quest_entry",
+     "paczka",
+     "Otworzyłem paczkę Mili. Czarna sól – kontrabanda z lądu. Paczki już nie oddam."
+    ]
+   ]
+  }
+ },
+ "czarna_sol": {
+  "name": "Czarna sól",
+  "type": "misc",
+  "value": 30,
+  "desc": "Czarna sól z lądu. Wrakarze sypią ją do grogu, Strażnicy wieszają za nią ludzi."
+ },
+ "mapa_plywow": {
+  "name": "Mapa pływów Halbora",
+  "type": "misc",
+  "value": 0,
+  "desc": "Gęsto zapisana mapa łach i prądów wokół Grobli. Daty odpływów z ostatnich czterdziestu lat. Ktoś liczył bardzo dokładnie."
+ },
+ "wytrych": {
+  "name": "Wytrych",
+  "type": "misc",
+  "value": 15,
+  "desc": "Zagięty kawałek drutu. W dobrych rękach – klucz do wszystkiego. W złych – kawałek drutu."
+ },
+ "medalion_orda": {
+  "name": "Medalion Orda",
+  "type": "misc",
+  "value": 0,
+  "desc": "Blaszka z herbem Grobli i wydrapanym imieniem: ORD."
+ },
+ "grog": {
+  "name": "Grog",
+  "type": "food",
+  "heal": 5,
+  "value": 3,
+  "desc": "Rum, woda morska i coś jeszcze. Nie pytaj Heli, co. Życie +5."
+ },
+ "gulasz_rybny": {
+  "name": "Gulasz rybny",
+  "type": "food",
+  "heal": 20,
+  "value": 10,
+  "desc": "Gęsty, gorący, z rybą i czymś, co mogło być rybą. Życie +20."
+ },
+ "mieso_kraba": {
+  "name": "Mięso kraba",
+  "type": "food",
+  "heal": 6,
+  "value": 4,
+  "desc": "Surowe, śliskie mięso kraba. Lepiej je upiec. Życie +6."
+ },
+ "skorupa_kraba": {
+  "name": "Skorupa kraba",
+  "type": "misc",
+  "value": 8,
+  "desc": "Twarda, czerwona skorupa. Płatnerze Wrakarzy podobno robią z takich pancerze."
+ },
+ "pieczony_krab": {
+  "name": "Pieczony krab",
+  "type": "food",
+  "heal": 25,
+  "value": 12,
+  "desc": "Pachnie dymem i morzem. Najlepsze, co można zrobić z krabem, który chciał cię zjeść. Życie +25."
+ },
+ "spiewajacy_kamien": {
+  "name": "Śpiewający kamień",
+  "type": "misc",
+  "value": 0,
+  "desc": "Gładki kamień z jasnymi rytami. Przyłożony do ucha cicho brzęczy, jak muszla, tylko smutniej."
+ },
+ "plaszcz_mgiel": {
+  "name": "Płaszcz mgieł",
+  "type": "armor",
+  "protection": 9,
+  "value": 150,
+  "look": "wit_mist",
+  "desc": "Szaroniebieski płaszcz Ludu Mgieł. O świcie trudno w nim odróżnić człowieka od mgły."
+ },
+ "przybory_kartografa": {
+  "name": "Przybory kartografa",
+  "type": "tool",
+  "value": 40,
+  "desc": "Plik papieru, kałamarz i stalówka owinięte w ceratę. Z tym Wit może zrobić to, co umie najlepiej: mapę. (Użyj – potem klawisz M)"
+ },
+ "pieczec_seweryna": {
+  "name": "List z królewską pieczęcią",
+  "type": "document",
+  "value": 0,
+  "desc": "Gruby papier, niebieski lak z herbem: ryba w koronie. Przemoczony tylko na rogach.",
+  "read": {
+   "title": "Pieczęć Kanclerza Pływów",
+   "text": "Do komendanta H. na Morwie.\n\n„Biała Czapla” dowiezie to, co obiecałem: kusze, proch i ludzi. W dniu odpływu Grobla ma być wolna od wygnańców – przejdą tylko nasi.\n\nKartografa nie było na liście żywych. Jeśli jednak żyje – wiesz, co robić.\n\nMorze odda nam to, co jest pod nim. Ty dostaniesz to, co ci obiecałem.\n                                              – S., Kanclerz Pływów",
+   "do": [
+    [
+     "quest_start",
+     "pieczec",
+     "List z królewskiego wraku: lord Seweryn, „Kanclerz Pływów”, pisze do „komendanta H.” na Morwie. Kusze, proch i ludzie na dzień odpływu. I znowu ja – kartograf, którego miało nie być wśród żywych."
+    ],
+    [
+     "xp",
+     300
+    ]
+   ]
+  }
+ },
+ "pancerz_krabi": {
+  "name": "Pancerz krabi",
+  "type": "armor",
+  "protection": 11,
+  "value": 250,
+  "look": "wit_crab",
+  "desc": "Skorupy krabów skalnych nanizane na rzemienie przez Kleszcza. Śmierdzi morzem, ale tnie się o nie każde ostrze."
+ },
+ "zebro_wieloryba": {
+  "name": "Żebro wieloryba",
+  "type": "misc",
+  "value": 15,
+  "desc": "Długie i wygięte jak łuk. Lżejsze, niż wygląda, i twardsze niż dąb."
+ },
+ "smola": {
+  "name": "Beczułka smoły",
+  "type": "misc",
+  "value": 40,
+  "desc": "Gęsta, czarna, pachnie lasem i portem. Bez smoły żadna łódź nie utrzyma się na wodzie."
+ },
+ "zagiel_czapli": {
+  "name": "Żagiel „Białej Czapli”",
+  "type": "misc",
+  "value": 30,
+  "desc": "Gruby królewski len. Sól wyżarła herb, ale szwy trzymają."
+ },
+ "napiersnik_z_herbem": {
+  "name": "Napierśnik z herbem",
+  "type": "misc",
+  "value": 25,
+  "desc": "Zżarty przez sól, oblepiony muszlami. Na piersi wybita czapla z kotwicą."
+ },
+ "miecz_grobli": {
+  "name": "Miecz Grobli",
+  "type": "weapon",
+  "damage": 22,
+  "req_str": 22,
+  "value": 320,
+  "desc": "Szeroka klinga z kuźni Wieży. Dostaje go strażnik, nie rekrut."
+ },
+ "kordelas": {
+  "name": "Kordelas abordażowy",
+  "type": "weapon",
+  "damage": 18,
+  "req_str": 14,
+  "value": 260,
+  "desc": "Krótki i zakrzywiony, wygodny w ciasnej ładowni. Wrakarz z prawem łupu nosi go na widoku. Lekka broń: zamiast Siły może liczyć się Zręczność.",
+  "light": true
+ },
+ "kiel_mgly": {
+  "name": "Kieł mgły",
+  "type": "weapon",
+  "value": 260,
+  "damage": 19,
+  "req_dex": 15,
+  "light": true,
+  "desc": "Nóż z kła morskiej bestii, długi jak przedramię. Tarn mówi, że nie dzwoni, kiedy trafia. Lekka broń: zamiast Siły może liczyć się Zręczność."
+ },
+ "zab_oddechu": {
+  "name": "Ząb Oddechu",
+  "type": "amulet",
+  "bonus": {
+   "str": 3,
+   "dex": 3
+  },
+  "value": 200,
+  "desc": "Ząb wieloryba na rzemieniu, z wyrytą falą. Słuchający nosi go blisko serca. Siła +3, Zręczność +3."
+ },
+ "list_do_s": {
+  "name": "List do „S.”",
+  "type": "document",
+  "value": 0,
+  "desc": "Wąski pasek papieru zwinięty w rulon, do przypięcia gołębiowi. Pismo ostre, pochylone.",
+  "read": {
+   "title": "Pasek papieru",
+   "text": "Do S.\n\nKartograf żyje. Kręci się przy starych Znakach i mierzy wodę.\nWie więcej, niż powinien.\n\nCzekam na rozkazy.\n                                              – H.",
+   "do": [
+    [
+     "flag",
+     "golebie_read"
+    ]
+   ]
+  }
+ },
+ "skrzynka_z_pieczecia": {
+  "name": "Skrzynka z pieczęcią",
+  "type": "openable",
+  "value": 0,
+  "desc": "Mała skrzynka okuta żelazem, przywieziona nocą z lądu. Na zamku niebieski lak z rybą w koronie. Halbor kazał jej nie otwierać.",
+  "talk": [
+   "skrzynka",
+   "start"
+  ]
+ },
+ "skrzynka_zlamana": {
+  "name": "Skrzynka ze złamaną pieczęcią",
+  "type": "misc",
+  "value": 0,
+  "desc": "Ta sama skrzynka z lądu. Lak pękł na pół, ryba straciła koronę. Każdy to zobaczy."
+ },
+ "rozkaz_seweryna": {
+  "name": "Rozkaz z lądu",
+  "type": "document",
+  "value": 0,
+  "desc": "Gruby papier, niebieski lak z rybą w koronie. Pismo kancelaryjne, równe jak od linijki.",
+  "read": {
+   "title": "Do komendanta H.",
+   "text": "Komendancie H.\n\nFlota stanie u raf trzy dni przed odpływem. Alchemicy zejdą na wyspę pierwsi – zaprowadzisz ich do schodów pod wodą, o których pisałeś. Bramę Grobli otworzysz tylko przed nimi.\n\nWygnańcy mają zostać na wyspie, kiedy woda wróci. Wszyscy.\n\nPiszesz, że kartograf żyje i mierzy wodę. Niech mierzy. Zabierzemy go razem z jego rachunkami – potem zrobisz z nim, co zechcesz.\n                                              – S., Kanclerz Pływów"
+  }
+ },
+ "rozkaz_seweryna_b": {
+  "name": "Rozkaz z lądu",
+  "type": "document",
+  "value": 0,
+  "desc": "Gruby papier, niebieski lak z rybą w koronie. Pismo kancelaryjne, równe jak od linijki.",
+  "read": {
+   "title": "Do komendanta H.",
+   "text": "Komendancie H.\n\nFlota stanie u raf trzy dni przed odpływem. Alchemicy zejdą na wyspę pierwsi – zaprowadzisz ich do schodów pod wodą, o których pisałeś. Bramę Grobli otworzysz tylko przed nimi.\n\nWygnańcy mają zostać na wyspie, kiedy woda wróci. Wszyscy.\n\nDobra wieść o kartografie. Morze lubi porządek – ja też.\n                                              – S., Kanclerz Pływów"
+  }
+ },
+ "odpis_rozkazu": {
+  "name": "Odpis rozkazu",
+  "type": "document",
+  "value": 0,
+  "desc": "Twoja kopia rozkazu z lądu, litera w literę. Na dole odrysowana pieczęć: ryba w koronie.",
+  "read": {
+   "title": "Odpis – do komendanta H.",
+   "text": "Komendancie H.\n\nFlota stanie u raf trzy dni przed odpływem. Alchemicy zejdą na wyspę pierwsi – zaprowadzisz ich do schodów pod wodą, o których pisałeś. Bramę Grobli otworzysz tylko przed nimi.\n\nWygnańcy mają zostać na wyspie, kiedy woda wróci. Wszyscy.\n\nPiszesz, że kartograf żyje i mierzy wodę. Niech mierzy. Zabierzemy go razem z jego rachunkami – potem zrobisz z nim, co zechcesz.\n                                              – S., Kanclerz Pływów\n\n(odpisał Wit, kartograf)"
+  }
+ },
+ "odpis_rozkazu_b": {
+  "name": "Odpis rozkazu",
+  "type": "document",
+  "value": 0,
+  "desc": "Twoja kopia rozkazu z lądu, litera w literę. Na dole odrysowana pieczęć: ryba w koronie.",
+  "read": {
+   "title": "Odpis – do komendanta H.",
+   "text": "Komendancie H.\n\nFlota stanie u raf trzy dni przed odpływem. Alchemicy zejdą na wyspę pierwsi – zaprowadzisz ich do schodów pod wodą, o których pisałeś. Bramę Grobli otworzysz tylko przed nimi.\n\nWygnańcy mają zostać na wyspie, kiedy woda wróci. Wszyscy.\n\nDobra wieść o kartografie. Morze lubi porządek – ja też.\n                                              – S., Kanclerz Pływów\n\n(odpisał Wit, kartograf)"
+  }
+ },
+ "mapa_raf_skora": {
+  "name": "Mapa raf na skórze",
+  "type": "misc",
+  "value": 0,
+  "desc": "Skóra foki z wypalonymi liniami brzegu i raf. Przejścia nakłute szpilą. Starsza niż Grobla – i pachnie dymem z ziemianki Oskolma."
+ },
+ "kopia_mapy_raf": {
+  "name": "Kopia mapy raf",
+  "type": "misc",
+  "value": 0,
+  "desc": "Twoja kopia mapy raf z ziemianki Oskolma. Dokładniejsza niż oryginał: dorysowałeś głębokości przesmyków."
+ },
+ "sygnet_dziesietnika": {
+  "name": "Sygnet dziesiętnika",
+  "type": "ring",
+  "bonus": {
+   "str": 4
+  },
+  "value": 180,
+  "desc": "Ciężki sygnet z krwawnikiem, na nim wyryta wieża i fala. Dziesiętnik pieczętuje nim rozkazy dla swoich ludzi. Siła +4."
+ },
+ "pierscien_sternika": {
+  "name": "Pierścień sternika",
+  "type": "ring",
+  "bonus": {
+   "dex": 4
+  },
+  "value": 180,
+  "desc": "Mosiężny pierścień z wyrytą różą wiatrów. Jagna daje go temu, komu powierza ster. Zręczność +4."
+ },
+ "luska_glebi": {
+  "name": "Łuska Głębi",
+  "type": "ring",
+  "bonus": {
+   "str": 2,
+   "dex": 3
+  },
+  "value": 200,
+  "desc": "Pierścień z zielonkawej łuski, której nie zna żaden rybak. Zimny jak woda na dnie schodów. Siła +2, Zręczność +3."
+ },
+ "tablica_budowniczych": {
+  "name": "Tablica Budowniczych",
+  "type": "document",
+  "value": 0,
+  "desc": "Kamienna płyta z wyrytymi kręgami i znakami Ludu Mgieł. Kartograf rozpozna w niej mapę – tylko że nie wyspy, a morza pod nią.",
+  "read": {
+   "title": "Tablica Budowniczych",
+   "text": "Kręgi czyta się jak mapę pływów.\n\nSiedem kręgów – siedem lat. W środku Serce, z trzech stron trzy znaki: droga, rafa i pieśń.\n\nNiżej, drobniejszym pismem:\n„Kto zamknie Serce, zamknie morze.\nKto odda Serce, odda wyspę.\nKto odwróci Serce, odwróci wodę.”\n\nNa krawędzi ktoś wydrapał później nierówną kreskę pomiaru. Obok niej znak, który znasz z rękawa mistrza: cyrkiel w kole.",
+   "do": [
+    [
+     "xp",
+     300
+    ],
+    [
+     "flag",
+     "tablica_read"
+    ]
+   ]
+  }
+ },
+ "oko_straznika": {
+  "name": "Oko Strażnika",
+  "type": "amulet",
+  "bonus": {
+   "str": 4,
+   "dex": 2
+  },
+  "value": 250,
+  "desc": "Kamień wielkości pięści, a w nim niebieskie światło, które nie gaśnie. Ciężki, ale ręka trzyma po nim miecz pewniej. Siła +4, Zręczność +2."
+ },
+ "list_zelazny": {
+  "name": "List żelazny",
+  "type": "document",
+  "value": 0,
+  "desc": "Kartka z pieczęcią Wieży Odpływu: wieża i fala. Pismo Halbora, ostre i pochylone.",
+  "read": {
+   "title": "List żelazny",
+   "text": "Okaziciel tego listu jest moim człowiekiem.\nPrzepuścić na Grobli, nie zatrzymywać, nie pytać.\n\n                                              – Halbor, komendant Wieży Odpływu"
+  }
+ },
+ "klin_grobli": {
+  "name": "Kamienny klin",
+  "type": "misc",
+  "value": 0,
+  "desc": "Klin z ciemnego kamienia, gładki jak wypolerowany. Halbor przyciskał nim papiery. Na spodzie wyryta linia między dwoma brzegami – droga."
+ },
+ "roza_raf": {
+  "name": "Kościana róża",
+  "type": "misc",
+  "value": 0,
+  "desc": "Róża wiatrów wyrzeźbiona w kości wieloryba. Jagna nosiła ją na szyi. Jeden z ośmiu promieni jest dłuższy i wskazuje w dół – pod wyspę."
+ },
+ "kamien_piesni": {
+  "name": "Kamień pieśni",
+  "type": "misc",
+  "value": 0,
+  "desc": "Najstarszy ze śpiewających kamieni. Nie śpiewa – oddycha. Ivi mówi, że to on nauczył śpiewać wszystkie inne."
+ },
+ "klucz_plywow": {
+  "name": "Klucz Pływów",
+  "type": "misc",
+  "value": 0,
+  "desc": "Kamień, kość i kamień, zrośnięte bez śladu łączenia. Ciepły, jakby coś w nim biło. Serce można nim zamknąć, oddać albo odwrócić."
+ },
+ "rozkaz_mistrz": {
+  "name": "Odpis rozkazu z kancelarii",
+  "type": "document",
+  "value": 0,
+  "desc": "Odpis z kancelaryjnej księgi, przechowywany w skrzyni kanclerza. Na marginesie ktoś dopisał jedno słowo.",
+  "read": {
+   "title": "Odpis – do kapitana straży pałacowej",
+   "text": "Królewski kartograf wraca z Morwy z rachunkami pływów, które zniweczą nasze plany. Nie może stanąć przed królem.\n\nNiech jego uczeń znajdzie go pierwszy – i niech straż znajdzie ich obu. Sąd zrobi resztę.\n\nSpalić po przeczytaniu.\n                                              – S., Kanclerz Pływów\n\nNa marginesie, innym pismem: „Wykonano. Uczeń zesłany na Morwę.”",
+   "do": [
+    [
+     "xp",
+     1500
+    ],
+    [
+     "flag",
+     "proof_master"
+    ],
+    [
+     "quest_done",
+     "kto_mnie_wrobil",
+     "W skrzyni kanclerza na flagowcu: odpis rozkazu Seweryna. Mistrz miał nie stanąć przed królem, a mnie miano znaleźć przy jego ciele. „Wykonano. Uczeń zesłany na Morwę.” Mam dowód. Teraz trzeba jeszcze przeżyć odpływ."
+    ]
+   ]
+  }
+ },
+ "cyrkiel_mistrza": {
+  "name": "Cyrkiel mistrza",
+  "type": "misc",
+  "value": 0,
+  "desc": "Mosiężny cyrkiel z wytartymi nóżkami. Wit ostrzył je przez dwanaście lat. Nie powinno go tu być."
+ },
+ "lista_skazancow": {
+  "name": "Rejestr skazańców",
+  "type": "document",
+  "value": 0,
+  "desc": "Rejestr ze „Szczupaka”, zawinięty w natłuszczone płótno. Sól prawie go nie ruszyła.",
+  "read": {
+   "title": "Do wysadzenia na Morwie",
+   "text": "Ładunek jesienny, statek „Szczupak”.\n\n14. Hanek, kłusownik\n15. Dorota, trucicielka\n16. Wit, królewski kartograf – zabójstwo\n17. Jurga, fałszerz\n\nPrzy numerze 16 dopisek innym pismem: „Przesunąć na wiosnę. Jeszcze nie skończył liczyć.”\n\nData: zeszła jesień. Mistrz żył jeszcze pół roku.",
+   "do": [
+    [
+     "xp",
+     200
+    ]
+   ]
+  }
+ },
+ "zeznanie_orda": {
+  "name": "Zeznanie Orda",
+  "type": "document",
+  "value": 0,
+  "desc": "Kartka zapisana pismem człowieka, który częściej trzyma kuszę niż pióro.",
+  "read": {
+   "title": "Zeznanie kusznika Orda",
+   "text": "Ja, Ord, kusznik z Wieży, piszę to trzeźwy.\n\nW noc wysokiej wody stałem na głowie Grobli. Przypłynęła łódź bez światła. Dwóch ludzi dało komendantowi Halborowi skrzynkę z niebieskim lakiem. Komendant podziękował im po imieniu.\n\nJak mnie znajdą w morzu, to nie morze.",
+   "do": [
+    [
+     "xp",
+     100
+    ]
+   ]
+  }
+ },
+ "kartka_najemnika": {
+  "name": "Kartka najemnika",
+  "type": "document",
+  "value": 0,
+  "desc": "Złożona na czworo, poplamiona grogiem. Ktoś wypisał na niej cenę.",
+  "read": {
+   "title": "Kartka",
+   "text": "Kartograf. Śpi twardo, nosi szary papier pod koszulą.\n\nDwieście za głowę. Trzysta, jeśli papiery będą suche.\n\nNie ruszać, dopóki liczy. Ruszyć, jak tylko zacznie gadać.\n                                              – H.",
+   "do": [
+    [
+     "quest_start",
+     "podpis_h",
+     "Dwóch najemników przyszło mnie zabić we śnie. Jeden miał kartkę: dwieście bursztynów za głowę kartografa, trzysta, jeśli moje papiery będą suche. Podpis: „H.” Na tej wyspie na H. zaczyna się Halbor. I Hela."
+    ],
+    [
+     "xp",
+     200
+    ]
+   ]
+  }
+ },
+ "brudnopis_h": {
+  "name": "Brudnopis z siennika",
+  "type": "document",
+  "value": 0,
+  "desc": "Plik kartek zaszytych w sienniku Tobiasza. Atrament jest świeży. Pismo ostre, pochylone i bardzo równe.",
+  "read": {
+   "title": "Brudnopis",
+   "text": "Do S.\n\nKartograf policzył. Odpływ przyjdzie cztery dni wcześniej – ustawcie flotę według tego. Liczby dał mi sam, przy stole, tak jak jego mistrz siedem lat temu. Nawet kubek przesunął tak samo.\n\nListy podpisuję dalej pierwszą literą. Niech myślą, że komendant.\n\nProszę zabrać mnie pierwszą łodzią. Mam dość udawania, że nie widzę, jak Hela dolewa wody do grogu.\n                                              – Tobiasz Hern",
+   "do": [
+    [
+     "flag",
+     "tobiasz_known"
+    ],
+    [
+     "quest_done",
+     "podpis_h",
+     "„H.” to Hern. Tobiasz Hern. Ślepy Tobiasz widzi lepiej niż my wszyscy. Siedem lat temu wydał mojego mistrza, a teraz sprzedał koronie moje własne liczby. To ja mu je podyktowałem."
+    ],
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Mój mistrz był na Morwie siedem lat temu. Usiadł przy stole ze ślepcem, który nie był ślepy."
+    ],
+    [
+     "quest_entry",
+     "slad_mistrza",
+     "Tobiasz Hern wydał mistrza Sewerynowi. Odszedł z karczmy w dniu, w którym przypłynęła flota."
+    ],
+    [
+     "xp",
+     1500
+    ]
+   ]
+  }
+ },
+ "obraczka_josta": {
+  "name": "Starta obrączka",
+  "type": "misc",
+  "value": 40,
+  "desc": "Cienka i starta od lin. W środku wydrapane: „M. i J., póki woda”."
+ },
+ "harpun_josta": {
+  "name": "Harpun Josta",
+  "type": "weapon",
+  "value": 120,
+  "damage": 14,
+  "light": true,
+  "desc": "Krótki harpun rybaka, wyważony do ręki. Marta zdjęła go znad drzwi. Lekka broń: zamiast Siły może liczyć się Zręczność."
+ }
+}

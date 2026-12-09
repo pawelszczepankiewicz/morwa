@@ -1,0 +1,304 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Hę? Nowy. Widać po butach – jeszcze mają podeszwy."
+    ],
+    [
+     "npc",
+     "Brog. Zbrojmistrz Strażników Grobli. Komendant chce wiedzieć, co się dzieje w Przystani, a ja chcę mieć spokój od musztry. Obaj jesteśmy zadowoleni."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Kim są Strażnicy Grobli?",
+     "goto": "guards",
+     "once": true
+    },
+    {
+     "text": "Ile kosztuje przejście przez Groblę?",
+     "goto": "pass",
+     "once": true,
+     "if": [
+      [
+       "said",
+       "brog:guards"
+      ]
+     ]
+    },
+    {
+     "text": "Jak się walczy z topielcami?",
+     "goto": "tips",
+     "once": true
+    },
+    {
+     "text": "Co myślisz o tej Ilmie?",
+     "goto": "op_ilma",
+     "once": true
+    },
+    {
+     "text": "Mogę jakoś pomóc Strażnikom?",
+     "goto": "oklady",
+     "if": [
+      [
+       "quest",
+       "oklady",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam pięć zielonych ziół mgły.",
+     "goto": "oklady_done",
+     "if": [
+      [
+       "quest",
+       "oklady",
+       "running"
+      ],
+      [
+       "has",
+       "ziele_mgly",
+       5
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Halbora?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_straznikow",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_brog"
+      ]
+     ]
+    },
+    {
+     "text": "Naucz mnie walczyć.",
+     "goto": "teach"
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "guards": {
+   "say": [
+    [
+     "npc",
+     "Ci, co pilnują porządku. A dokładniej – Grobli. Kiedy przyjdzie odpływ, to my powiemy, kto przejdzie."
+    ],
+    [
+     "npc",
+     "Ktoś musi. Inaczej zadepczecie się na śmierć na pierwszych stu krokach."
+    ]
+   ],
+   "goto": "start"
+  },
+  "pass": {
+   "say": [
+    [
+     "npc",
+     "Przepustka od Komendanta. Tysiąc bursztynów albo długa, wierna służba."
+    ],
+    [
+     "hero",
+     "Tysiąc? Za kawałek kamienia w morzu?"
+    ],
+    [
+     "npc",
+     "Za życie na lądzie, chłopcze. Taniej niż trumna. Trumien tu zresztą nie robimy – drewno jest drogie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "tips": {
+   "say": [
+    [
+     "npc",
+     "Nie machaj jak cepem. Uderzaj w rytm: cios, chwila, cios. Kto wali bez przerwy, ten się zaplącze we własne nogi."
+    ],
+    [
+     "npc",
+     "Jak cię przyciśnie – zasłoń się albo odskocz. Martwi bohaterowie nie odbierają nagród."
+    ],
+    [
+     "npc",
+     "A jak chcesz się popisać: podnieś zasłonę w ostatniej chwili, tuż przed jego ciosem. Straci równowagę, a ty bij, póki się kiwa."
+    ]
+   ],
+   "goto": "start"
+  },
+  "teach": {
+   "say": [
+    [
+     "npc",
+     "Siłę ci wbiję. A jak przestaniesz trzymać miecz jak łyżkę, pokażę ci, jak łączyć ciosy."
+    ],
+    [
+     "npc",
+     "Ale za darmo to tylko w mordę."
+    ]
+   ],
+   "do": [
+    [
+     "teach"
+    ]
+   ],
+   "goto": "end"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Pilnuj sakiewki. Kostek siedzi niedaleko."
+    ]
+   ],
+   "goto": "end"
+  },
+  "op_ilma": {
+   "say": [
+    [
+     "npc",
+     "Mgłowcy. Gadają z kamieniami i patrzą na człowieka, jakby był przypływem."
+    ],
+    [
+     "npc",
+     "Ale jak Ilma mówi, że morze się burzy, to ja zamykam okiennice. Za dużo razy miała rację."
+    ]
+   ],
+   "goto": "start"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Hrr… co? Topielce? Nie? To czemu mnie budzisz?!"
+    ],
+    [
+     "npc",
+     "Spadaj, zanim się porządnie obudzę."
+    ]
+   ],
+   "goto": "end"
+  },
+  "oklady": {
+   "say": [
+    [
+     "npc",
+     "Ranni po nocnych wartach. Ilma robi okłady z ziela mgły, ale ziela brakuje."
+    ],
+    [
+     "npc",
+     "Przynieś pięć. Rośnie tam, gdzie rano zalega mgła – w lesie, nie na plaży."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "oklady",
+     "Brog potrzebuje pięciu ziół mgły na okłady dla rannych strażników. Ziele rośnie w lesie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "oklady_done": {
+   "do": [
+    [
+     "take",
+     "ziele_mgly",
+     5
+    ],
+    [
+     "quest_done",
+     "oklady",
+     "Oddałem Brogowi pięć ziół mgły. Poręczy za mnie u Halbora.",
+     "Oddałem Brogowi pięć ziół mgły."
+    ],
+    [
+     "xp",
+     200
+    ],
+    [
+     "flag",
+     "support_brog"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Ilma się ucieszy, a ranni jeszcze bardziej."
+    ],
+    [
+     "npc",
+     "Poręczę za ciebie u Halbora. Nie zawiedź mnie na murach.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "U Halbora już ci to nie pomoże. Ale ja zapamiętam.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Najpierw zioła. Słowo żołnierza tanio kosztuje, ale nie aż tak."
+    ]
+   ],
+   "goto": "start"
+  }
+ },
+ "greet": [
+  {
+   "if": [
+    [
+     "faction",
+     "wrakarze"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Wrakarz. Ucz się gdzie indziej, u swoich."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Po zmroku zbrojmistrz pije, a nie uczy. Siadaj albo idź."
+    ]
+   ]
+  }
+ ]
+}

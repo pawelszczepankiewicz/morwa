@@ -1,0 +1,120 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Śpiewasz cicho, prawie bez głosu. Kamień w twojej dłoni drży, potem milknie."
+    ],
+    [
+     "narr",
+     "Woda u stóp schodów robi się gładka jak szkło. Coś pod nią nabiera powietrza."
+    ],
+    [
+     "npc",
+     "Kto śpiewa pieśń drzwi?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Wit. Kartograf.",
+     "goto": "who_wit"
+    },
+    {
+     "text": "Lud Mgieł.",
+     "goto": "who_mist"
+    },
+    {
+     "text": "Nikt.",
+     "goto": "who_none"
+    }
+   ]
+  },
+  "who_wit": {
+   "say": [
+    [
+     "npc",
+     "Kartograf…"
+    ],
+    [
+     "npc",
+     "Ostatni, który zszedł tu z mapami, też liczył wodę. Nosił twój znak na rękawie."
+    ],
+    [
+     "hero",
+     "Mój mistrz? Był tutaj?"
+    ],
+    [
+     "npc",
+     "Siedem lat temu. Zmierzył, policzył i odszedł. Wiedział za dużo, żeby długo żyć."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "glos_master"
+    ],
+    [
+     "quest_entry",
+     "kto_mnie_wrobil",
+     "Głos spod schodów: siedem lat temu był na Morwie kartograf z moim znakiem na rękawie. Mierzył wodę. „Wiedział za dużo, żeby długo żyć.” Mój mistrz."
+    ]
+   ],
+   "goto": "main"
+  },
+  "who_mist": {
+   "say": [
+    [
+     "npc",
+     "Lud Mgieł nie śpiewa tej pieśni od trzech pokoleń. Kłamiesz albo zapomnieli."
+    ]
+   ],
+   "goto": "main"
+  },
+  "who_none": {
+   "say": [
+    [
+     "npc",
+     "Nikt nie śpiewa tak fałszywie jak nikt."
+    ]
+   ],
+   "goto": "main"
+  },
+  "main": {
+   "say": [
+    [
+     "npc",
+     "Słuchaj, bo powiem raz."
+    ],
+    [
+     "npc",
+     "Serce bije za szybko. Ktoś kłuje je z lądu, przez kamienną drogę."
+    ],
+    [
+     "npc",
+     "Kiedy morze odejdzie, drzwi staną otworem. Niech nikt nie wchodzi z żelazem."
+    ],
+    [
+     "npc",
+     "I powiedz starszym: drzwi nie są dla nich."
+    ],
+    [
+     "narr",
+     "Woda marszczy się i znowu jest tylko wodą. Kamień w twojej dłoni jest zimny."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     500
+    ],
+    [
+     "quest_entry",
+     "glos_glebi",
+     "Głębia odpowiedziała. Serce bije za szybko, ktoś kłuje je z lądu przez kamienną drogę. Kiedy morze odejdzie, drzwi staną otworem – nikt nie może wejść z żelazem. I ostatnie: „drzwi nie są dla starszych”. Oskolm chciał każdego słowa."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

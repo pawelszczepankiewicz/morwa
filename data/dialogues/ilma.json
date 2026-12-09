@@ -1,0 +1,1207 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Jeszcze mokry od morza. Kolejny, którego Wilgaria wypluła na nasze łachy."
+    ],
+    [
+     "npc",
+     "Jestem Ilma. Mów cicho i nie dotykaj kamieni z rytami. Nie są twoje."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Kim jesteś?",
+     "goto": "who",
+     "once": true
+    },
+    {
+     "text": "Gdzie ja właściwie jestem?",
+     "goto": "where",
+     "once": true
+    },
+    {
+     "text": "Co to jest ten Wielki Odpływ?",
+     "goto": "ebb",
+     "once": true,
+     "if": [
+      [
+       "said",
+       "ilma:where"
+      ]
+     ]
+    },
+    {
+     "text": "Potrzebujesz pomocy?",
+     "goto": "quest_offer",
+     "if": [
+      [
+       "quest",
+       "topielce",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Ile tych topielców jeszcze zostało?",
+     "goto": "quest_progress",
+     "if": [
+      [
+       "quest",
+       "topielce",
+       "running"
+      ],
+      [
+       "!flag",
+       "topielce_cleared"
+      ]
+     ]
+    },
+    {
+     "text": "Topielce spod Przystani nie żyją. Znowu.",
+     "goto": "quest_done",
+     "if": [
+      [
+       "quest",
+       "topielce",
+       "running"
+      ],
+      [
+       "flag",
+       "topielce_cleared"
+      ]
+     ]
+    },
+    {
+     "text": "Co sądzisz o Strażnikach Grobli?",
+     "goto": "op_guards",
+     "once": true
+    },
+    {
+     "text": "Naucz mnie czegoś.",
+     "goto": "teach"
+    },
+    {
+     "text": "Poprzesz mnie u Oskolma?",
+     "goto": "support_yes",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "proba_mgly",
+       "running"
+      ],
+      [
+       "quest",
+       "topielce",
+       "done"
+      ],
+      [
+       "!flag",
+       "support_ilma"
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Oskolma?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_mgly",
+       "running"
+      ],
+      [
+       "!quest",
+       "topielce",
+       "done"
+      ]
+     ]
+    },
+    {
+     "text": "Coś cię martwi?",
+     "goto": "deep_offer",
+     "if": [
+      [
+       "chapter",
+       2
+      ],
+      [
+       "quest",
+       "glebsza_woda",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "O tych topielcach w żelazie…",
+     "goto": "deep_where",
+     "if": [
+      [
+       "quest",
+       "glebsza_woda",
+       "running"
+      ],
+      [
+       "!flag",
+       "deep_ilma_saw"
+      ],
+      [
+       "!has",
+       "napiersnik_z_herbem",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Mam napierśnik topielca.",
+     "goto": "deep_plate",
+     "if": [
+      [
+       "quest",
+       "glebsza_woda",
+       "running"
+      ],
+      [
+       "!flag",
+       "deep_ilma_saw"
+      ],
+      [
+       "has",
+       "napiersnik_z_herbem",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Znalazłem schody pod wodę.",
+     "goto": "deep_done",
+     "if": [
+      [
+       "quest",
+       "glebsza_woda",
+       "running"
+      ],
+      [
+       "flag",
+       "deep_found"
+      ]
+     ]
+    },
+    {
+     "text": "Odpływ przyjdzie cztery dni wcześniej.",
+     "goto": "ebb_tell",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "done"
+      ],
+      [
+       "!flag",
+       "ebb_told_ilma"
+      ]
+     ]
+    },
+    {
+     "text": "Głębia mówiła o drzwiach.",
+     "goto": "glos",
+     "if": [
+      [
+       "flag",
+       "glos_heard"
+      ],
+      [
+       "!flag",
+       "ilma_glos"
+      ]
+     ]
+    },
+    {
+     "text": "Co teraz, Ilmo?",
+     "goto": "deep_go",
+     "if": [
+      [
+       "chapter",
+       4
+      ],
+      [
+       "quest",
+       "zejscie",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Byłem w Głębi.",
+     "goto": "deep_back",
+     "if": [
+      [
+       "flag",
+       "glebia_visited"
+      ],
+      [
+       "!flag",
+       "ilma_glebia_told"
+      ]
+     ]
+    },
+    {
+     "text": "Oskolm układa się z lądem.",
+     "goto": "circle",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "flag",
+       "tarn_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Krąg stanie z całą wyspą na Grobli?",
+     "goto": "ally",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "flag",
+       "ilma_leader"
+      ],
+      [
+       "!flag",
+       "sojusz_mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Oskolm układa się z lądem.",
+     "goto": "circle_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "oskolm_gone"
+      ],
+      [
+       "flag",
+       "sojusz_oskolm_no"
+      ],
+      [
+       "flag",
+       "tarn_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Oskolm układa się z lądem.",
+     "goto": "circle_no_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "oskolm_gone"
+      ],
+      [
+       "flag",
+       "sojusz_oskolm_no"
+      ],
+      [
+       "!flag",
+       "tarn_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Co zrobimy z flotą?",
+     "goto": "fire_offer",
+     "if": [
+      [
+       "chapter",
+       5
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Flagowiec płonie.",
+     "goto": "fire_done",
+     "if": [
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "running"
+      ],
+      [
+       "flag",
+       "flagship_burned"
+      ],
+      [
+       "faction",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Oskolm układa się z lądem.",
+     "goto": "circle_no",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "flag",
+       "barwy_talked"
+      ],
+      [
+       "!flag",
+       "sided_leader"
+      ],
+      [
+       "!flag",
+       "tarn_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Topielec do mnie mówił.",
+     "goto": "spoke",
+     "once": true,
+     "if": [
+      [
+       "!quest",
+       "slad_mistrza",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "who": {
+   "say": [
+    [
+     "npc",
+     "Wiedząca Ludu Mgieł. Ta wyspa była nasza, zanim wasi królowie zaczęli zrzucać tu swoje śmieci."
+    ],
+    [
+     "npc",
+     "Przyszłam do Przystani, bo morze znów jest niespokojne. Ktoś musi mieć na nie oko."
+    ]
+   ],
+   "goto": "start"
+  },
+  "where": {
+   "say": [
+    [
+     "npc",
+     "Na Morwie. Dookoła rafy, prądy i mgła. Statki tu nie przybijają – tylko się rozbijają."
+    ],
+    [
+     "npc",
+     "Ta osada to Przystań. Nikt tu nie rządzi, więc wszyscy się kłócą."
+    ],
+    [
+     "npc",
+     "Strażnicy Grobli siedzą w Wieży Odpływu, Wrakarze w swojej zatoce, a mój lud w lesie. Wybierz mądrze, z kim pijesz."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ebb": {
+   "say": [
+    [
+     "npc",
+     "Raz na siedem lat morze bierze głęboki oddech i cofa się na trzy dni. Spod wody wychodzi wtedy Grobla – droga na ląd."
+    ],
+    [
+     "npc",
+     "Do następnego odpływu zostało czterdzieści dni. Tu każdy liczy dni. Ty też zaczniesz."
+    ],
+    [
+     "hero",
+     "A kto przejdzie Groblą?"
+    ],
+    [
+     "npc",
+     "Ten, kto przeżyje. I ten, komu Strażnicy pozwolą. Zwykle to nie są ci sami ludzie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "quest_offer": {
+   "say": [
+    [
+     "npc",
+     "Topielce. Wychodzą z morza po zmroku i snują się po polach. Kiedyś raz na rok, teraz co tydzień."
+    ],
+    [
+     "npc",
+     "Wokół Przystani kręci się ich sześć. Odeślij je z powrotem do wody, a dostaniesz bursztyn."
+    ],
+    [
+     "npc",
+     "I może trochę mojego szacunku. To rzadsza waluta."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zajmę się tym.",
+     "goto": "quest_accept"
+    },
+    {
+     "text": "Za mało płacisz za umieranie.",
+     "goto": "quest_haggle",
+     "once": true
+    },
+    {
+     "text": "Może później.",
+     "goto": "start"
+    }
+   ]
+  },
+  "quest_haggle": {
+   "say": [
+    [
+     "npc",
+     "Martwi nie płacą wcale. Sześćdziesiąt bursztynów, wygnańcze."
+    ],
+    [
+     "npc",
+     "Bierz albo patrz, jak zjadają ci sąsiadów."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Dobra, zajmę się tym.",
+     "goto": "quest_accept"
+    },
+    {
+     "text": "Pomyślę.",
+     "goto": "start"
+    }
+   ]
+  },
+  "quest_accept": {
+   "do": [
+    [
+     "quest_start",
+     "topielce",
+     "Wiedząca Ilma prosi, żebym pozbył się sześciu topielców krążących wokół Przystani – na polach i przy stawie."
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Tnij w kości, nie w łachmany. I nie daj się otoczyć."
+    ]
+   ],
+   "goto": "start"
+  },
+  "quest_progress": {
+   "say": [
+    [
+     "npc",
+     "Słyszę je jeszcze. Morze ich nie przyjęło z powrotem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "quest_done": {
+   "do": [
+    [
+     "quest_done",
+     "topielce",
+     "Pozbyłem się topielców spod Przystani. Ilma była… prawie zadowolona."
+    ],
+    [
+     "xp",
+     500
+    ],
+    [
+     "give",
+     "bursztyn",
+     60
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Czuję to. Morze trochę się uspokoiło. Trochę."
+    ],
+    [
+     "npc",
+     "Pięciu odesłałeś. Szósty odszedł sam. Widziałam ślady, prowadzą do wody i nie wracają.",
+     [
+      [
+       "flag",
+       "topielec_spared"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Mało kto ma tyle siły, żeby nie uderzyć.",
+     [
+      [
+       "flag",
+       "topielec_spared"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Masz, sześćdziesiąt bursztynów. Nie wydaj wszystkiego u Kostka za jednym razem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "teach": {
+   "say": [
+    [
+     "npc",
+     "Uczę tylko tych, którzy potrafią się ruszać. Zręczności mogę cię nauczyć."
+    ],
+    [
+     "npc",
+     "A jeśli masz cierpliwość – także tego, jak z ziela, skorupy i naparu wydobyć esencję pływów. Mój stół stoi obok."
+    ]
+   ],
+   "do": [
+    [
+     "teach"
+    ]
+   ],
+   "goto": "end"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Niech mgła cię skryje."
+    ]
+   ],
+   "goto": "end"
+  },
+  "op_guards": {
+   "say": [
+    [
+     "npc",
+     "Ludzie, którzy pilnują drzwi, przez które sami boją się przejść."
+    ],
+    [
+     "npc",
+     "Brog jest z nich najmniej głupi. Siedzi pod chatą na skraju placu – jeśli chcesz nauczyć się trzymać miecz, idź do niego."
+    ]
+   ],
+   "goto": "start"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "…Mgła mówi przez sen. Ty mógłbyś się nauczyć milczeć."
+    ],
+    [
+     "npc",
+     "Wróć rano."
+    ]
+   ],
+   "goto": "end"
+  },
+  "support_yes": {
+   "do": [
+    [
+     "flag",
+     "support_ilma"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Pokazałeś, że chronisz Przystań, nie tylko siebie."
+    ],
+    [
+     "npc",
+     "Powiem twoje imię przy ogniu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Najpierw pokaż, że chronisz tę wyspę, a nie tylko własną skórę."
+    ],
+    [
+     "npc",
+     "Topielce wciąż chodzą pod Przystanią."
+    ]
+   ],
+   "goto": "start"
+  },
+  "deep_offer": {
+   "say": [
+    [
+     "npc",
+     "Rybacy z Zatoki widzieli w nocy topielców w żelazie. Wychodzili z morza równym krokiem, jak żołnierze."
+    ],
+    [
+     "npc",
+     "Topielce nie noszą żelaza, Wit. Topielce to biedacy, których zabrał przypływ."
+    ],
+    [
+     "npc",
+     "Przynieś mi coś z takiego. Chcę to zobaczyć na własne oczy."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "glebsza_woda",
+     "Ilma mówi, że nocą z morza wychodzą topielce w zbrojach. Chce zobaczyć coś, co z takiego zdejmę. Podobno widać je nocą na Łachach i na plaży pod Przystanią."
+    ]
+   ],
+   "goto": "start"
+  },
+  "deep_where": {
+   "say": [
+    [
+     "npc",
+     "Wychodzą nocą. Na Łachach i na plaży pod Przystanią."
+    ],
+    [
+     "npc",
+     "Uważaj. Żelazo na nich wciąż tnie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "deep_plate": {
+   "say": [
+    [
+     "narr",
+     "Ilma obraca napierśnik w dłoniach. Paznokciem zdrapuje muszle z herbu."
+    ],
+    [
+     "npc",
+     "Czapla z kotwicą. Herb Wilgarii, tylko stary krój."
+    ],
+    [
+     "npc",
+     "Pokaż to Tobiaszowi w karczmie. Pamięta poprzedni odpływ. Oczy stracił, pamięci nie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "deep_ilma_saw"
+    ],
+    [
+     "quest_entry",
+     "glebsza_woda",
+     "Ilma rozpoznała herb Wilgarii na napierśniku. Mam go pokazać ślepemu Tobiaszowi w karczmie – on pamięta poprzedni odpływ."
+    ]
+   ],
+   "goto": "start"
+  },
+  "deep_done": {
+   "say": [
+    [
+     "npc",
+     "Schody…"
+    ],
+    [
+     "narr",
+     "Ilma długo nic nie mówi."
+    ],
+    [
+     "npc",
+     "Babka opowiadała, że Lud Mgieł nie zawsze mieszkał w lesie. Myślałam, że to bajka na długie noce."
+    ],
+    [
+     "npc",
+     "Nie mów o tym nikomu, Wit. Ani Halborowi, ani Jagnie, ani starszyźnie. Jeszcze nie."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     1000
+    ],
+    [
+     "quest_done",
+     "glebsza_woda",
+     "Ilma wie o schodach. Prosi, żebym milczał – nawet przed starszyzną. Lud Mgieł nie zawsze mieszkał w lesie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ebb_tell": {
+   "say": [
+    [
+     "narr",
+     "Ilma długo milczy. Patrzy na morze, nie na ciebie."
+    ],
+    [
+     "npc",
+     "Oddech Morza przychodzi wcześniej… To znaczy, że coś je budzi."
+    ],
+    [
+     "npc",
+     "Najstarsze pieśni mówią, że pod wyspą bije serce. Ktoś kłuje je szpilą, a ono bije szybciej."
+    ],
+    [
+     "npc",
+     "Nie mów tego nikomu z Grobli. Proszę."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ebb_told_ilma"
+    ],
+    [
+     "quest_entry",
+     "wiesc",
+     "Powiedziałem Ilmie. Mówi, że pod wyspą bije serce i że ktoś je budzi. Prosiła, żebym nic nie mówił Grobli."
+    ]
+   ],
+   "goto": "wiesc_close"
+  },
+  "wiesc_close": {
+   "branch": [
+    {
+     "if": [
+      [
+       "quest",
+       "wiesc",
+       "running"
+      ]
+     ],
+     "goto": "wiesc_done"
+    }
+   ],
+   "goto": "start"
+  },
+  "wiesc_done": {
+   "do": [
+    [
+     "quest_done",
+     "wiesc",
+     "Powiedziałem. Teraz to już nie tylko moja tajemnica – i nie tylko mój kłopot."
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  },
+  "glos": {
+   "say": [
+    [
+     "npc",
+     "Byłeś na schodach. Słyszałeś Głos."
+    ],
+    [
+     "hero",
+     "Powiedział, że drzwi nie są dla starszych."
+    ],
+    [
+     "narr",
+     "Przez chwilę Ilma wygląda na bardzo młodą i bardzo przestraszoną."
+    ],
+    [
+     "npc",
+     "Oskolm chce zejść do Głębi, kiedy morze odejdzie. Chce wrócić tam, skąd nas wygnano."
+    ],
+    [
+     "npc",
+     "Ja chcę, żeby wyspa przeżyła. To nie zawsze jest to samo."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ilma_glos"
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  },
+  "deep_go": {
+   "say": [
+    [
+     "npc",
+     "Topielce wychodzą coraz dalej. Wczoraj jeden stał pod samą studnią i patrzył w nasze okna."
+    ],
+    [
+     "npc",
+     "Na wschodnim krańcu Łach, pod ostatnim stopniem schodów, są drzwi. Babka mówiła, że otwiera je tylko najniższa woda."
+    ],
+    [
+     "npc",
+     "Zejdź tam, Wit. Ktoś musi zobaczyć, co jest pod nami, zanim zrobią to ludzie z lądu."
+    ],
+    [
+     "hero",
+     "A jeśli tam zostanę?"
+    ],
+    [
+     "npc",
+     "To przynajmniej będziesz pierwszym od trzech pokoleń, który wie, na czym stoimy."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "zejscie",
+     "Ilma: na wschodnim krańcu Łach, pod ostatnim stopniem kamiennych schodów, są drzwi do Głębi. Otwiera je tylko najniższa woda. Mam zejść i zobaczyć, co jest pod wyspą – zanim zrobią to ludzie z lądu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "deep_back": {
+   "say": [
+    [
+     "npc",
+     "Mów. Wszystko."
+    ],
+    [
+     "hero",
+     "Pod wyspą jest miasto. W nim bije Serce, a pilnuje go duch tych, którzy postawili Groblę."
+    ],
+    [
+     "hero",
+     "Grobla to zapora. Jeśli Serce stanie, Głębia wypuści wszystkich topielców naraz."
+    ],
+    [
+     "narr",
+     "Ilma długo milczy. Potem kiwa głową, jakby coś w niej wreszcie się zgodziło."
+    ],
+    [
+     "npc",
+     "Więc pieśni nie kłamały. Tylko my przestaliśmy ich słuchać."
+    ],
+    [
+     "npc",
+     "To już nie jest sprawa Strażników, Wrakarzy ani Mgły. To sprawa wszystkich, którzy tu mieszkają."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ilma_glebia_told"
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  },
+  "circle": {
+   "say": [
+    [
+     "npc",
+     "Wiem, czego chce. Nie wiedziałam, z kim o tym rozmawia."
+    ],
+    [
+     "npc",
+     "Zwołam krąg. Tarn powie, co widział. Ty powiesz, co mówiła Głębia."
+    ],
+    [
+     "narr",
+     "Krąg zbiera się o północy. Oskolm słucha do końca, potem wstaje i bez słowa odchodzi w mgłę."
+    ],
+    [
+     "narr",
+     "Rano jego miejsca przy ogniu nikt nie zajmuje. Mówią, że poszedł do Starego Kamienia i nie wrócił."
+    ],
+    [
+     "npc",
+     "Od dziś krąg słucha Wiedzącej. A Wiedząca słucha Głębi – tej prawdziwej."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_deposed"
+    ],
+    [
+     "flag",
+     "oskolm_gone"
+    ],
+    [
+     "flag",
+     "ilma_leader"
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Krąg wysłuchał Tarna i mnie. Oskolm odszedł w mgłę. Lud Mgieł słucha teraz Ilmy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "circle_no": {
+   "say": [
+    [
+     "npc",
+     "Wierzę ci. Ale krąg nie uwierzy obcemu, nawet w płaszczu mgieł."
+    ],
+    [
+     "npc",
+     "Potrzebuję kogoś z naszych, kto widział to na własne oczy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ally": {
+   "say": [
+    [
+     "npc",
+     "Krąg stanie. Pierwszy raz od trzech pokoleń obok ludzi z Wieży."
+    ],
+    [
+     "npc",
+     "Nie dlatego, że ich lubię. Dlatego, że Głębia nie będzie pytać, kto z jakiego obozu."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sojusz_mgla"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Ilma: Krąg stanie na Grobli razem z innymi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "circle_s": {
+   "say": [
+    [
+     "npc",
+     "Wiem, czego chce. Nie wiedziałam, z kim o tym rozmawia."
+    ],
+    [
+     "npc",
+     "Zwołam krąg. Tarn powie, co widział. Ty powiesz, co mówiła Głębia."
+    ],
+    [
+     "narr",
+     "Krąg zbiera się o północy. Oskolm słucha do końca, potem wstaje i bez słowa odchodzi w mgłę."
+    ],
+    [
+     "npc",
+     "Od dziś krąg słucha Wiedzącej."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "oskolm_gone"
+    ],
+    [
+     "flag",
+     "ilma_leader"
+    ],
+    [
+     "xp",
+     1000
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Krąg wysłuchał Tarna i mnie. Oskolm odszedł w mgłę. Lud Mgieł słucha teraz Ilmy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "fire_offer": {
+   "say": [
+    [
+     "npc",
+     "Ludzie z lądu przypłynęli zatrzymać Serce. Okręt kanclerza ma w brzuchu proch."
+    ],
+    [
+     "npc",
+     "Krąg nie lubi ognia na morzu. Ale bardziej nie lubi tych, którzy chcą zabić wyspę."
+    ],
+    [
+     "npc",
+     "Tarn zostawił łódkę przy głowie Grobli. Płyń nocą, kiedy mgła leży nisko na wodzie."
+    ],
+    [
+     "hero",
+     "A jak wrócę?"
+    ],
+    [
+     "npc",
+     "Mgła cię schowa. Tylko się nie oglądaj."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "ogien_na_flagowcu",
+     "Za rafami stoi królewski flagowiec. W prochowni na dziobie ma beczki prochu dla kusz i dział. Nocą, łódką spod głowy Grobli, mam dopłynąć, podpalić lont i wrócić, zanim wybuchnie."
+    ],
+    [
+     "flag",
+     "ogien_boat"
+    ]
+   ],
+   "goto": "start"
+  },
+  "fire_done": {
+   "say": [
+    [
+     "npc",
+     "Widzieliśmy ogień z Kręgu. Ivi mówi, że kamienie na chwilę zamilkły."
+    ],
+    [
+     "npc",
+     "Nie wiem, czy to dobry znak. Ale ludzie z lądu na pewno go zapamiętają."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     4000
+    ],
+    [
+     "quest_done",
+     "ogien_na_flagowcu",
+     "Flagowiec spłonął. Flota za rafami straciła okręt kanclerza i połowę prochu. Przy odpływie będą ostrożniejsi – i wolniejsi."
+    ]
+   ],
+   "goto": "start"
+  },
+  "circle_no_s": {
+   "goto": "circle_no"
+  },
+  "spoke": {
+   "say": [
+    [
+     "npc",
+     "Topielce nie mówią. Chyba że ktoś za życia bardzo chciał coś powiedzieć i nie zdążył."
+    ],
+    [
+     "npc",
+     "Siedem lat temu, przed odpływem, był tu człowiek z lądu. Mierzył wodę. Przychodził pod kamienie i pytał, dlaczego śpiewają."
+    ],
+    [
+     "hero",
+     "Jak wyglądał?"
+    ],
+    [
+     "npc",
+     "Jak ktoś, komu po raz pierwszy w życiu nie zgadza się rachunek."
+    ],
+    [
+     "npc",
+     "Wieczorami siedział w karczmie. Liczył tam z kimś do świtu. Nie pamiętam z kim. To nie był nasz człowiek."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "slad_mistrza",
+     "Ilma pamięta mistrza: siedem lat temu mierzył wodę i wieczorami liczył z kimś w karczmie. Nie wie z kim."
+    ]
+   ],
+   "goto": "start"
+  }
+ },
+ "greet": [
+  {
+   "if": [
+    [
+     "faction",
+     "mgla"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Bracie mgły. Dziwnie to brzmi w ustach obcego… i w moich też."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Noc to nie pora dla obcych. Morze słucha uważniej po zmroku."
+    ]
+   ]
+  }
+ ]
+}

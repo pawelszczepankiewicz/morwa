@@ -1,0 +1,56 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Pod kratą prochownia. Beczki z czarnym prochem stoją jedna przy drugiej, aż do burty."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Podpal lont.",
+     "goto": "light",
+     "if": [
+      [
+       "!flag",
+       "fuse_lit"
+      ]
+     ]
+    },
+    {
+     "text": "Zostaw.",
+     "goto": "end"
+    }
+   ]
+  },
+  "light": {
+   "say": [
+    [
+     "narr",
+     "Hubka, krzesiwo, iskra. Lont syczy i pełznie w dół, do beczek."
+    ],
+    [
+     "hero",
+     "Kilka oddechów. Może kilkanaście. Do łódki!"
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "fuse_lit"
+    ],
+    [
+     "fuse",
+     40
+    ],
+    [
+     "quest_entry",
+     "ogien_na_flagowcu",
+     "Podpaliłem lont w prochowni flagowca. Teraz do łódki przy burcie – zanim beczki wylecą w powietrze."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

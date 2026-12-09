@@ -1,0 +1,212 @@
+{
+ "topielce": {
+  "title": "Topielce przy Przystani",
+  "giver": "Ilma",
+  "chapter": 1
+ },
+ "kosci": {
+  "title": "Kości na proszek",
+  "giver": "Kostek",
+  "chapter": 1
+ },
+ "kto_mnie_wrobil": {
+  "title": "Kto mnie wrobił?",
+  "giver": "list przy topielcu",
+  "chapter": 1
+ },
+ "siec": {
+  "title": "Sieci Marty",
+  "giver": "Marta",
+  "chapter": 1
+ },
+ "lad": {
+  "title": "Ląd pod nogami",
+  "giver": "prolog",
+  "chapter": 1
+ },
+ "proba_wrakarzy": {
+  "title": "Próba Wrakarzy",
+  "giver": "Ruda Jagna",
+  "chapter": 1
+ },
+ "kufer": {
+  "title": "Kufer ze „Szczupaka”",
+  "giver": "Gruby Teo",
+  "chapter": 1
+ },
+ "paczka": {
+  "title": "Paczka Mili",
+  "giver": "Mila Haczyk",
+  "chapter": 1
+ },
+ "proba_straznikow": {
+  "title": "Próba Strażników",
+  "giver": "Komendant Halbor",
+  "chapter": 1
+ },
+ "kusznik": {
+  "title": "Zaginiony kusznik",
+  "giver": "Wacław",
+  "chapter": 1
+ },
+ "racje": {
+  "title": "Racje dla Wieży",
+  "giver": "Sierżant Kamień",
+  "chapter": 1
+ },
+ "dlug": {
+  "title": "Dług Heli",
+  "giver": "Hela",
+  "chapter": 1
+ },
+ "notatki": {
+  "title": "Notatki Tobiasza",
+  "giver": "Ślepy Tobiasz",
+  "chapter": 1
+ },
+ "oklady": {
+  "title": "Okłady dla rannych",
+  "giver": "Brog",
+  "chapter": 1
+ },
+ "proba_mgly": {
+  "title": "Próba Mgły",
+  "giver": "Starszy Oskolm",
+  "chapter": 1
+ },
+ "skorupy": {
+  "title": "Skorupy dla Tarna",
+  "giver": "Tarn",
+  "chapter": 1
+ },
+ "kamienie": {
+  "title": "Śpiewające kamienie",
+  "giver": "Ivi",
+  "chapter": 1
+ },
+ "pierwsza_mapa": {
+  "title": "Pierwsza mapa",
+  "giver": "Wit",
+  "chapter": 1
+ },
+ "krolewski_wrak": {
+  "title": "Królewski wrak",
+  "giver": "wieści z Łach",
+  "chapter": 2
+ },
+ "pieczec": {
+  "title": "Pieczęć Seweryna",
+  "giver": "list z wraku",
+  "chapter": 2
+ },
+ "pancerz_krabi": {
+  "title": "Pancerz z krabich skorup",
+  "giver": "Kleszcz",
+  "chapter": 2
+ },
+ "patrol": {
+  "title": "Patrol na grobli",
+  "giver": "sierż. Kamień",
+  "chapter": 2
+ },
+ "statek_z_kosci": {
+  "title": "Statek z kości",
+  "giver": "Ruda Jagna",
+  "chapter": 2
+ },
+ "piesn_przyplywu": {
+  "title": "Pieśń przypływu",
+  "giver": "Ivi",
+  "chapter": 2
+ },
+ "glebsza_woda": {
+  "title": "Głębsza woda",
+  "giver": "Wiedząca Ilma",
+  "chapter": 2
+ },
+ "cztery_znaki": {
+  "title": "Cztery Znaki",
+  "giver": "Wit (wątek osobisty)",
+  "chapter": 3
+ },
+ "golebie": {
+  "title": "Gołębie w Przystani",
+  "giver": "Hela",
+  "chapter": 3
+ },
+ "wiesc": {
+  "title": "Komu powiedzieć?",
+  "giver": "Wit (wątek osobisty)",
+  "chapter": 3
+ },
+ "rozkaz_z_ladu": {
+  "title": "Rozkaz z lądu",
+  "giver": "Komendant Halbor",
+  "chapter": 3
+ },
+ "kradziez_map": {
+  "title": "Kradzież map",
+  "giver": "Ruda Jagna",
+  "chapter": 3
+ },
+ "glos_glebi": {
+  "title": "Głos Głębi",
+  "giver": "Starszy Oskolm",
+  "chapter": 3
+ },
+ "zejscie": {
+  "title": "Zejście",
+  "giver": "Ilma",
+  "chapter": 4
+ },
+ "ostatni_budowniczy": {
+  "title": "Ostatni Budowniczy",
+  "giver": "duch w Głębi",
+  "chapter": 4
+ },
+ "straznik_serca": {
+  "title": "Strażnik Serca",
+  "giver": "–",
+  "chapter": 4
+ },
+ "prawdziwe_barwy": {
+  "title": "Prawdziwe barwy",
+  "giver": "Wit (przywódca frakcji)",
+  "chapter": 4
+ },
+ "klucz_plywow": {
+  "title": "Klucz Pływów",
+  "giver": "Ostatni Budowniczy",
+  "chapter": 5
+ },
+ "sojusz": {
+  "title": "Sojusz albo samotność",
+  "giver": "Wit",
+  "chapter": 5
+ },
+ "ogien_na_flagowcu": {
+  "title": "Ogień na flagowcu",
+  "giver": "frakcja",
+  "chapter": 5
+ },
+ "trzy_dni": {
+  "title": "Trzy dni",
+  "giver": "–",
+  "chapter": 6
+ },
+ "serce_w_rekach": {
+  "title": "Serce w twoich rękach",
+  "giver": "–",
+  "chapter": 6
+ },
+ "slad_mistrza": {
+  "title": "Ślad mistrza",
+  "giver": "Wit (wątek osobisty)",
+  "chapter": 1
+ },
+ "podpis_h": {
+  "title": "Kto podpisuje się „H.”?",
+  "giver": "kartka najemnika",
+  "chapter": 2
+ }
+}

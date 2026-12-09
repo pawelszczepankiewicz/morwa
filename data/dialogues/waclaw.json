@@ -1,0 +1,542 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Czego się szwendasz po nocy? Wracaj do ognia albo do łóżka."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Stój. Ręce na widoku."
+    ],
+    [
+     "npc",
+     "Nowy, co? Jeszcze ci się wydaje, że to ty wybierasz, dokąd idziesz."
+    ],
+    [
+     "npc",
+     "Wacław, Strażnik Grobli. W Przystani pilnuję porządku. Tak mi kazał Komendant."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Czego pilnujesz w tej dziurze?",
+     "goto": "duty",
+     "once": true
+    },
+    {
+     "text": "Co myślisz o Wrakarzach?",
+     "goto": "op_wreckers",
+     "once": true
+    },
+    {
+     "text": "Kostek mówi, że Strażnicy biorą myto od powietrza.",
+     "goto": "op_kostek",
+     "once": true,
+     "if": [
+      [
+       "said",
+       "kostek:op_guards"
+      ]
+     ]
+    },
+    {
+     "text": "Jak się dostać do Strażników?",
+     "goto": "join",
+     "once": true
+    },
+    {
+     "text": "Mogę jakoś pomóc?",
+     "goto": "ord",
+     "if": [
+      [
+       "quest",
+       "kusznik",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Znalazłem Orda. Nie żyje.",
+     "goto": "ord_done",
+     "if": [
+      [
+       "quest",
+       "kusznik",
+       "running"
+      ],
+      [
+       "has",
+       "medalion_orda",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Ord żyje. Ukrywa się.",
+     "goto": "ord_truth",
+     "if": [
+      [
+       "quest",
+       "kusznik",
+       "running"
+      ],
+      [
+       "flag",
+       "ord_talked"
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Halbora?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_straznikow",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_waclaw"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "duty": {
+   "say": [
+    [
+     "npc",
+     "Żeby wygnańcy nie pozabijali się przed odpływem. Po odpływie mogą."
+    ],
+    [
+     "npc",
+     "Topielce też pilnuję. One przynajmniej nie kradną."
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_wreckers": {
+   "say": [
+    [
+     "npc",
+     "Szczury z wraków. Zapalają fałszywe światła i czekają, aż statek pęknie na rafie."
+    ],
+    [
+     "npc",
+     "A potem sprzedają ci buty topielca i mówią, że z lądu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_kostek": {
+   "say": [
+    [
+     "npc",
+     "Kostek mówi dużo rzeczy. Głównie wtedy, kiedy ktoś coś od niego kupuje."
+    ],
+    [
+     "npc",
+     "Ale proszek na zęby ma dobry. Nic nie czuję od tygodnia. W ogóle nic."
+    ]
+   ],
+   "goto": "start"
+  },
+  "join": {
+   "say": [
+    [
+     "npc",
+     "Komendant Halbor przyjmuje tylko tych, za których ktoś ręczy."
+    ],
+    [
+     "npc",
+     "Zrób coś pożytecznego w Przystani. Pogadaj z Brogiem. Potem zobaczymy."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "I trzymaj miecz w pochwie, kiedy mówisz do straży."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Co?! Kto… A, to ty."
+    ],
+    [
+     "npc",
+     "Budzenie straży w nocy to trzy dni pod pręgierzem. Masz szczęście, że jestem leniwy."
+    ]
+   ],
+   "goto": "end"
+  },
+  "ord": {
+   "say": [
+    [
+     "npc",
+     "Ord nie wrócił z patrolu na Łachach. Trzy dni temu poszedł na wschód, za wrak."
+    ],
+    [
+     "npc",
+     "Jeśli go znajdziesz… przynieś mi jego medalion. Tylko idź przy odpływie, bo pójdziesz za nim."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "kusznik",
+     "Kusznik Ord nie wrócił z patrolu na Łachach – poszedł na wschód, za wrak „Szczupaka”. Wacław chce jego medalionu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ord_done": {
+   "do": [
+    [
+     "take",
+     "medalion_orda",
+     1
+    ],
+    [
+     "quest_done",
+     "kusznik",
+     "Oddałem Wacławowi medalion Orda. Wacław poręczy za mnie u Halbora.",
+     "Oddałem Wacławowi medalion Orda."
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "flag",
+     "support_waclaw"
+    ],
+    [
+     "flag",
+     "ord_dead_told"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "…Ord. Głupi, odważny Ord."
+    ],
+    [
+     "npc",
+     "Dzięki, że go nie zostawiłeś morzu. Poręczę za ciebie.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Dzięki, że go nie zostawiłeś morzu.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Najpierw znajdź Orda. Potem pogadamy o poręczeniu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "paczka_check": {
+   "say": [
+    [
+     "npc",
+     "Stój. Co tam niesiesz?"
+    ],
+    [
+     "hero",
+     "Nic."
+    ],
+    [
+     "npc",
+     "To „nic” ma sznurek i pieczęć. Wczoraj w takim „nic” była czarna sól."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Proszę, zajrzyj.",
+     "goto": "paczka_show"
+    },
+    {
+     "text": "Maść dla Broga. Na kolana.",
+     "goto": "paczka_lie"
+    },
+    {
+     "text": "Dwadzieścia bursztynów i nic nie niosę.",
+     "goto": "paczka_bribe",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       20
+      ]
+     ]
+    }
+   ]
+  },
+  "paczka_lie": {
+   "say": [
+    [
+     "npc",
+     "Brog i maść na kolana."
+    ],
+    [
+     "narr",
+     "Wacław próbuje to sobie wyobrazić. Widać, że żałuje."
+    ],
+    [
+     "npc",
+     "Idź. I nie mów mi nic więcej."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     100
+    ],
+    [
+     "quest_entry",
+     "paczka",
+     "Wacław zatrzymał mnie z paczką. Powiedziałem, że to maść dla Broga. Przeszło."
+    ]
+   ],
+   "goto": "end"
+  },
+  "paczka_bribe": {
+   "say": [
+    [
+     "npc",
+     "Rzeczywiście. Nic. Wzrok już nie ten."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     20
+    ],
+    [
+     "quest_entry",
+     "paczka",
+     "Wacław zatrzymał mnie z paczką. Dwadzieścia bursztynów i nic nie widział."
+    ]
+   ],
+   "goto": "end"
+  },
+  "paczka_show": {
+   "say": [
+    [
+     "narr",
+     "Wacław tnie sznurek. W środku trzy grudki czarnej soli."
+    ],
+    [
+     "npc",
+     "No proszę. Za to się wisi. Od kogo?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Od Mili Haczyk.",
+     "goto": "paczka_betray"
+    },
+    {
+     "text": "Znalazłem na plaży.",
+     "goto": "paczka_beach"
+    }
+   ]
+  },
+  "paczka_betray": {
+   "say": [
+    [
+     "npc",
+     "Mila. Wiedziałem. Trzydzieści bursztynów dla uczciwego człowieka."
+    ],
+    [
+     "npc",
+     "A w Zatoce lepiej się nie pokazuj. Tam uczciwych topią."
+    ]
+   ],
+   "do": [
+    [
+     "lose",
+     "paczka_mili",
+     1
+    ],
+    [
+     "give",
+     "bursztyn",
+     30
+    ],
+    [
+     "flag",
+     "mila_betrayed"
+    ],
+    [
+     "flag",
+     "paczka_opened"
+    ],
+    [
+     "xp",
+     100
+    ],
+    [
+     "quest_entry",
+     "paczka",
+     "Wacław znalazł w paczce czarną sól. Wydałem mu Milę. Ona się o tym dowie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "paczka_beach": {
+   "say": [
+    [
+     "npc",
+     "Na plaży. Z pieczęcią."
+    ],
+    [
+     "narr",
+     "Wacław chowa sól za pas i przez chwilę ci się przygląda."
+    ],
+    [
+     "npc",
+     "Umiesz trzymać język. To rzadkie. Paczka zostaje u mnie, a ty idź, skąd przyszedłeś."
+    ]
+   ],
+   "do": [
+    [
+     "lose",
+     "paczka_mili",
+     1
+    ],
+    [
+     "flag",
+     "paczka_lost"
+    ],
+    [
+     "xp",
+     100
+    ],
+    [
+     "quest_entry",
+     "paczka",
+     "Wacław zabrał mi paczkę. Nie powiedziałem, od kogo. Mila musi się o tym dowiedzieć ode mnie."
+    ]
+   ],
+   "goto": "end"
+  },
+  "ord_truth": {
+   "say": [
+    [
+     "npc",
+     "Żyje?"
+    ],
+    [
+     "narr",
+     "Wacław zaciska dłoń na rękojeści. Potem ją rozluźnia. Potem znowu zaciska."
+    ],
+    [
+     "npc",
+     "Trzy odpływy staliśmy na jednym murze. Trzy. A on mi podkłada trupa."
+    ],
+    [
+     "npc",
+     "Dezerterów przesłuchuje komendant. Osobiście."
+    ],
+    [
+     "npc",
+     "Masz sześćdziesiąt. I poręczę za ciebie. Tylko nie mów mi już nigdy prawdy z samego rana.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Masz sześćdziesiąt. I nie mów mi już nigdy prawdy z samego rana.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "do": [
+    [
+     "lose",
+     "medalion_orda",
+     1
+    ],
+    [
+     "quest_done",
+     "kusznik",
+     "Powiedziałem Wacławowi, że Ord żyje. Następnego dnia w lesie nie było już nikogo, tylko złamana kusza."
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "give",
+     "bursztyn",
+     60
+    ],
+    [
+     "flag",
+     "support_waclaw"
+    ],
+    [
+     "flag",
+     "ord_betrayed"
+    ],
+    [
+     "unflag",
+     "ord_here"
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

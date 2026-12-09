@@ -1,0 +1,229 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "flag",
+     "bodo_blamed"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Płać i idź. Z tobą nie rozmawiam o niczym, co ma rygiel."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "flag",
+     "intruz_bodo"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Mój magazyn to nie targ. Zapamiętałem twoją gębę."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "flag",
+     "mapa_stolen"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Komendant przewraca Wieżę do góry nogami. Mówi, że coś zginęło. Ja nic nie wiem i ty też nie."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Nie dotykaj półek. Wszystko policzone."
+    ],
+    [
+     "npc",
+     "Bodo, kwatermistrz. Jeśli czegoś brakuje w Wieży, to wiem, kto to wziął. Zwykle."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Co masz na wymianę?",
+     "goto": "trade"
+    },
+    {
+     "text": "Gdzie Halbor trzyma swoje papiery?",
+     "goto": "papers",
+     "once": true
+    },
+    {
+     "text": "Kiedy wy tu w ogóle jecie?",
+     "goto": "supper",
+     "once": true
+    },
+    {
+     "text": "Potrzebuję beczki smoły.",
+     "goto": "tar",
+     "if": [
+      [
+       "quest",
+       "statek_z_kosci",
+       "running"
+      ],
+      [
+       "!has",
+       "smola",
+       1
+      ],
+      [
+       "!flag",
+       "boat_parts_given"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "trade": {
+   "say": [
+    [
+     "npc",
+     "Płacisz z góry. Kredyt dostaje tylko komendant, i to nie zawsze."
+    ]
+   ],
+   "do": [
+    [
+     "trade"
+    ]
+   ],
+   "goto": "end"
+  },
+  "papers": {
+   "say": [
+    [
+     "npc",
+     "W skrzyni pod oknem. Klucz nosi przy sobie, a zamek jest z lądu."
+    ],
+    [
+     "npc",
+     "Nawet ja jej nie otworzę. A próbowałem. Znaczy – nie próbowałem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "supper": {
+   "say": [
+    [
+     "npc",
+     "Wieczorem, od ósmej do dziesiątej, wszyscy jemy na dziedzińcu przy ogniu."
+    ],
+    [
+     "npc",
+     "Komendant mówi, że to buduje ducha. Ja mówię, że w Wieży dymi kominek."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Zamknij za sobą drzwi. Wieje."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Złodzie… a, nie. Ty."
+    ],
+    [
+     "npc",
+     "Spać. Precz. Rano."
+    ]
+   ],
+   "goto": "end"
+  },
+  "tar": {
+   "say": [
+    [
+     "npc",
+     "Smoły? A na co strażnikowi smoła?"
+    ],
+    [
+     "npc",
+     "Aaa. Ty nie jesteś strażnik. Czuć od ciebie Zatokę."
+    ],
+    [
+     "npc",
+     "Wrakarzom nie sprzedaję. Chyba że po cenie dla wrakarzy. Sto dwadzieścia bursztynów."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Płacę.",
+     "goto": "tar_buy",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       120
+      ]
+     ]
+    },
+    {
+     "text": "Za drogo.",
+     "goto": "tar_no"
+    }
+   ]
+  },
+  "tar_buy": {
+   "say": [
+    [
+     "npc",
+     "Interes to interes. Halborowi ani słowa."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     120
+    ],
+    [
+     "give",
+     "smola",
+     1
+    ]
+   ],
+   "goto": "start"
+  },
+  "tar_no": {
+   "say": [
+    [
+     "npc",
+     "To szukaj taniej. W Zatoce smoły nie brakuje… a nie, brakuje."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

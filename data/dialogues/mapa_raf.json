@@ -1,0 +1,188 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Na ramie z gałęzi rozpięta skóra foki. Wypalone linie: brzeg, rafy, wąskie przesmyki."
+    ],
+    [
+     "narr",
+     "Tam, gdzie da się przejść, ktoś nakłuł dziurki szpilą. Setki dziurek."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zdejmij skórę z ramy.",
+     "goto": "seen",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "watched",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Zdejmij skórę z ramy.",
+     "goto": "take",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "!watched",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Przerysuj ją.",
+     "goto": "seen",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "!flag",
+       "mapa_raf_copied"
+      ],
+      [
+       "watched",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Przerysuj ją.",
+     "goto": "copy",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "!flag",
+       "mapa_raf_copied"
+      ],
+      [
+       "!watched",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Odejdź.",
+     "goto": "end"
+    }
+   ]
+  },
+  "seen": {
+   "say": [
+    [
+     "narr",
+     "Za plecami trzaska gałąź. Ktoś nie śpi i patrzy w twoją stronę."
+    ],
+    [
+     "hero",
+     "Nie teraz. Nie przy świadkach."
+    ]
+   ],
+   "goto": "end"
+  },
+  "take": {
+   "say": [
+    [
+     "narr",
+     "Rzemienie puszczają z cichym trzaskiem. Zwijasz skórę i wsuwasz ją pod kurtkę."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "mapa_raf_skora",
+     1
+    ],
+    [
+     "flag",
+     "mapa_raf_gone"
+    ],
+    [
+     "flag",
+     "mapa_raf_taken"
+    ],
+    [
+     "quest_entry",
+     "kradziez_map",
+     "Zdjąłem skórę z mapą raf z ramy przy ziemiance Oskolma. Rano Kręgi będą wiedziały, że ktoś tu był."
+    ]
+   ],
+   "goto": "end"
+  },
+  "copy": {
+   "say": [
+    [
+     "narr",
+     "Rozkładasz papier na kolanie. Linia za linią, przesmyk za przesmykiem."
+    ]
+   ],
+   "do": [
+    [
+     "work",
+     8,
+     "mapa_raf",
+     "copied"
+    ]
+   ],
+   "goto": "end"
+  },
+  "copied": {
+   "say": [
+    [
+     "narr",
+     "Ostatnia kreska. Twoja mapa jest dokładniejsza niż skóra: dorysowałeś głębokości przesmyków."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "kopia_mapy_raf",
+     1
+    ],
+    [
+     "flag",
+     "mapa_raf_copied"
+    ],
+    [
+     "xp",
+     200
+    ],
+    [
+     "quest_entry",
+     "kradziez_map",
+     "Przerysowałem mapę raf przy ziemiance Oskolma. Skóra wisi, jak wisiała – nikt się nie dowie."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

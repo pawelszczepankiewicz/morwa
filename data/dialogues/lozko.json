@@ -1,0 +1,115 @@
+{
+ "nodes": {
+  "start": {
+   "branch": [
+    {
+     "if": [
+      [
+       "!flag",
+       "lozko_karczma"
+      ]
+     ],
+     "goto": "not_yours"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Śpij do odpływu.",
+     "goto": "sleep_ebb",
+     "if": [
+      [
+       "!low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Śpij do świtu.",
+     "goto": "sleep_dawn"
+    },
+    {
+     "text": "Śpij do rana.",
+     "goto": "sleep_morning"
+    },
+    {
+     "text": "Śpij do południa.",
+     "goto": "sleep_noon"
+    },
+    {
+     "text": "Śpij do wieczora.",
+     "goto": "sleep_evening"
+    },
+    {
+     "text": "Śpij do północy.",
+     "goto": "sleep_midnight"
+    },
+    {
+     "text": "Wstań.",
+     "goto": "end"
+    }
+   ]
+  },
+  "not_yours": {
+   "say": [
+    [
+     "narr",
+     "Siennik, koc, kołek na płaszcz. Blisko ognia. Łóżko należy do Heli – trzeba ją o nie zapytać."
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_morning": {
+   "do": [
+    [
+     "sleep",
+     7
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_noon": {
+   "do": [
+    [
+     "sleep",
+     12
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_evening": {
+   "do": [
+    [
+     "sleep",
+     19
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_midnight": {
+   "do": [
+    [
+     "sleep",
+     0
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_ebb": {
+   "do": [
+    [
+     "sleep",
+     "ebb"
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_dawn": {
+   "do": [
+    [
+     "sleep",
+     5
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

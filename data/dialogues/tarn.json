@@ -1,0 +1,324 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Cicho. Płoszysz zwierzynę, a ja nie jadłem od wczoraj."
+    ],
+    [
+     "npc",
+     "Tarn. Poluję dla Ludu."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Na co tu polujesz?",
+     "goto": "hunt",
+     "once": true
+    },
+    {
+     "text": "Masz dla mnie zadanie?",
+     "goto": "job",
+     "if": [
+      [
+       "quest",
+       "skorupy",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam trzy skorupy.",
+     "goto": "job_done",
+     "if": [
+      [
+       "quest",
+       "skorupy",
+       "running"
+      ],
+      [
+       "has",
+       "skorupa_kraba",
+       3
+      ]
+     ]
+    },
+    {
+     "text": "Poprzesz mnie u Oskolma?",
+     "goto": "support_no",
+     "if": [
+      [
+       "quest",
+       "proba_mgly",
+       "running"
+      ],
+      [
+       "!flag",
+       "support_tarn"
+      ]
+     ]
+    },
+    {
+     "text": "Co myślisz o obcych na wyspie?",
+     "goto": "op",
+     "once": true
+    },
+    {
+     "text": "Widziałeś obcych w lesie?",
+     "goto": "strangers",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "mgla"
+      ],
+      [
+       "!flag",
+       "tarn_saw"
+      ]
+     ]
+    },
+    {
+     "text": "Widziałeś obcych w lesie?",
+     "goto": "strangers_s",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "tarn_saw"
+      ],
+      [
+       "flag",
+       "sojusz_oskolm_no"
+      ]
+     ]
+    },
+    {
+     "text": "Naucz mnie walczyć.",
+     "goto": "teach",
+     "if": [
+      [
+       "faction",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Naucz mnie walczyć.",
+     "goto": "teach_no",
+     "if": [
+      [
+       "!faction",
+       "mgla"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "hunt": {
+   "say": [
+    [
+     "npc",
+     "Na wszystko, co nie poluje na mnie. Ostatnio głównie kraby."
+    ],
+    [
+     "npc",
+     "Przy odpływie wyłażą na Łachy całymi stadami. Zanim zaatakują, podnoszą szczypce. Głupcy patrzą, mądrzy się cofają."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job": {
+   "say": [
+    [
+     "npc",
+     "Kraby rozpleniły się na Łachach. Przynieś mi trzy skorupy – robimy z nich miski i groty."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "skorupy",
+     "Łowca Tarn chce trzech skorup kraba skalnego. Kraby wychodzą na Łachy przy odpływie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "job_done": {
+   "do": [
+    [
+     "take",
+     "skorupa_kraba",
+     3
+    ],
+    [
+     "quest_done",
+     "skorupy",
+     "Oddałem Tarnowi trzy skorupy. Powie moje imię przy ogniu.",
+     "Oddałem Tarnowi trzy skorupy."
+    ],
+    [
+     "xp",
+     250
+    ],
+    [
+     "flag",
+     "support_tarn"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Dobre, grube. Powiem twoje imię przy ogniu.",
+     [
+      [
+       "no_faction"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Dobre, grube. Ogień będzie pamiętał.",
+     [
+      [
+       "!no_faction"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "support_no": {
+   "say": [
+    [
+     "npc",
+     "Słowa nic nie ważą. Skorupy – trochę."
+    ]
+   ],
+   "goto": "start"
+  },
+  "op": {
+   "say": [
+    [
+     "npc",
+     "Strażnicy strzelają do jeleni dla zabawy. Wrakarze strzelają do ludzi dla zysku."
+    ],
+    [
+     "npc",
+     "Wolę jelenie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Idź tak, żeby cię nie było słychać."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Śpię z kuszą. Odejdź powoli."
+    ]
+   ],
+   "goto": "end"
+  },
+  "strangers": {
+   "say": [
+    [
+     "npc",
+     "Przy Starym Kamieniu. Trzech, w płaszczach, które nie znają błota."
+    ],
+    [
+     "npc",
+     "Oskolm stał z nimi do świtu. Myślał, że las śpi."
+    ],
+    [
+     "npc",
+     "Las nigdy nie śpi. Powiem to przed kręgiem, jeśli Ilma zapyta."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tarn_saw"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Tarn widział Oskolma przy Starym Kamieniu z trzema ludźmi z lądu. Powie to przed kręgiem, jeśli Ilma go zapyta."
+    ]
+   ],
+   "goto": "start"
+  },
+  "strangers_s": {
+   "say": [
+    [
+     "npc",
+     "Przy Starym Kamieniu. Trzech, w płaszczach, które nie znają błota."
+    ],
+    [
+     "npc",
+     "Oskolm stał z nimi do świtu. Las nigdy nie śpi. Powiem to przed kręgiem, jeśli Ilma zapyta."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "tarn_saw"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Tarn widział Oskolma z ludźmi z lądu przy Starym Kamieniu. Powie to przed kręgiem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "teach": {
+   "say": [
+    [
+     "npc",
+     "Siła jest dla tych, którzy chcą być słyszani. Nóż lubi ciszę i szybkie nogi."
+    ]
+   ],
+   "do": [
+    [
+     "teach"
+    ]
+   ],
+   "goto": "end"
+  },
+  "teach_no": {
+   "say": [
+    [
+     "npc",
+     "Uczę swoich. Obcych tylko tropię."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

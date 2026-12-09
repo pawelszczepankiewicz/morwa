@@ -1,0 +1,83 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Mała łódka, wiosła owinięte szmatami. Na dnie krzesiwo i hubka."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Płyń do flagowca.",
+     "goto": "go",
+     "if": [
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "running"
+      ],
+      [
+       "night"
+      ],
+      [
+       "!flag",
+       "flagship_burned"
+      ]
+     ]
+    },
+    {
+     "text": "Płyń do flagowca.",
+     "goto": "day",
+     "if": [
+      [
+       "quest",
+       "ogien_na_flagowcu",
+       "running"
+      ],
+      [
+       "!night"
+      ],
+      [
+       "!flag",
+       "flagship_burned"
+      ]
+     ]
+    },
+    {
+     "text": "Zostaw.",
+     "goto": "end"
+    }
+   ]
+  },
+  "go": {
+   "say": [
+    [
+     "narr",
+     "Wiosłujesz nad rafami. Woda jest czarna, a latarnie floty coraz bliżej."
+    ],
+    [
+     "narr",
+     "Burta flagowca wyrasta nad tobą jak ściana. Ktoś na górze śpiewa, ktoś inny każe mu być cicho."
+    ]
+   ],
+   "do": [
+    [
+     "travel",
+     "flagowiec",
+     "entrance"
+    ]
+   ],
+   "goto": "end"
+  },
+  "day": {
+   "say": [
+    [
+     "hero",
+     "Za dnia zobaczą mnie z każdego pokładu. Trzeba zaczekać na noc."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "nodes": {
+  "found": {
+   "say": [
+    [
+     "narr",
+     "Spod piasku wystają kamienne stopnie. Równe, wykute ludzką ręką."
+    ],
+    [
+     "narr",
+     "Schodzą w dół, pod wodę. Na kolumnie obok ten sam znak co na menhirach w Kamiennych Kręgach."
+    ],
+    [
+     "narr",
+     "Na najniższym stopniu ślady, jakby coś ciężkiego wychodziło stąd na piasek. Wiele razy."
+    ],
+    [
+     "hero",
+     "Ktoś zbudował schody na dno morza. Albo z dna."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "glebsza_woda",
+     "Na wschodnim krańcu Łach są kamienne schody, które schodzą pod wodę. Mają znaki Ludu Mgieł. To stąd wychodzą topielce w zbrojach. Wracam do Ilmy."
+    ],
+    [
+     "xp",
+     200
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

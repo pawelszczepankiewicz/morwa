@@ -1,0 +1,108 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Ogień trzaska. Ciepło wchodzi w kości. Można by tu przysnąć."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Odpocznij do odpływu.",
+     "goto": "sleep_ebb",
+     "if": [
+      [
+       "!low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Odpocznij do świtu.",
+     "goto": "sleep_dawn"
+    },
+    {
+     "text": "Odpocznij do rana.",
+     "goto": "sleep_morning"
+    },
+    {
+     "text": "Odpocznij do południa.",
+     "goto": "sleep_noon"
+    },
+    {
+     "text": "Odpocznij do wieczora.",
+     "goto": "sleep_evening"
+    },
+    {
+     "text": "Odpocznij do północy.",
+     "goto": "sleep_midnight"
+    },
+    {
+     "text": "Wstań.",
+     "goto": "end"
+    }
+   ]
+  },
+  "sleep_morning": {
+   "do": [
+    [
+     "sleep",
+     7,
+     "half"
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_noon": {
+   "do": [
+    [
+     "sleep",
+     12,
+     "half"
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_evening": {
+   "do": [
+    [
+     "sleep",
+     19,
+     "half"
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_midnight": {
+   "do": [
+    [
+     "sleep",
+     0,
+     "half"
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_ebb": {
+   "do": [
+    [
+     "sleep",
+     "ebb",
+     "half"
+    ]
+   ],
+   "goto": "end"
+  },
+  "sleep_dawn": {
+   "do": [
+    [
+     "sleep",
+     5,
+     "half"
+    ]
+   ],
+   "goto": "end"
+  }
+ },
+ "station": "ogien"
+}

@@ -1,0 +1,25 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Medalion Orda. Ale coś się tu nie zgadza."
+    ],
+    [
+     "narr",
+     "Zmarły ma dłonie spalone od lin i kotwicę wytatuowaną na szyi. Kusznicy nie mają takich rąk."
+    ],
+    [
+     "narr",
+     "Od ciała odchodzą ślady butów. Równe, wojskowe. Idą na północ, w las nad plażą."
+    ],
+    [
+     "hero",
+     "To nie jest Ord."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

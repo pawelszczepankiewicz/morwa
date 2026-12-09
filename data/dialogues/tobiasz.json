@@ -1,0 +1,441 @@
+{
+ "intro": "intro",
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Nowe kroki. Lekkie, ostrożne. Wygnaniec, co?"
+    ],
+    [
+     "npc",
+     "Tobiasz. Ślepy, ale nie głupi. Przeżyłem dwa odpływy. Trzeciego pewnie nie zobaczę – jak żadnego."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Jak wygląda Wielki Odpływ?",
+     "goto": "ebb",
+     "once": true
+    },
+    {
+     "text": "Mogę ci jakoś pomóc?",
+     "goto": "notes_offer",
+     "if": [
+      [
+       "quest",
+       "notatki",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Co wiesz o Halborze?",
+     "goto": "op_halbor",
+     "once": true
+    },
+    {
+     "text": "Dotknij tego napierśnika.",
+     "goto": "deep",
+     "if": [
+      [
+       "flag",
+       "deep_ilma_saw"
+      ],
+      [
+       "has",
+       "napiersnik_z_herbem",
+       1
+      ],
+      [
+       "!flag",
+       "deep_tobiasz"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierzyłem wodę przy czterech Znakach.",
+     "goto": "count",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "flag",
+       "znak_wieza"
+      ],
+      [
+       "flag",
+       "znak_zatoka"
+      ],
+      [
+       "flag",
+       "znak_las"
+      ],
+      [
+       "flag",
+       "znak_lachy"
+      ],
+      [
+       "quest",
+       "notatki",
+       "done"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierzyłem wodę przy czterech Znakach.",
+     "goto": "count_notes",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "flag",
+       "znak_wieza"
+      ],
+      [
+       "flag",
+       "znak_zatoka"
+      ],
+      [
+       "flag",
+       "znak_las"
+      ],
+      [
+       "flag",
+       "znak_lachy"
+      ],
+      [
+       "!quest",
+       "notatki",
+       "done"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "ebb": {
+   "say": [
+    [
+     "npc",
+     "Morze cofa się z hukiem, jakby ktoś wyciągnął korek z dna świata."
+    ],
+    [
+     "npc",
+     "Na Grobli tłum, krzyk, Strażnicy z kuszami. Kto upadnie, ten zostaje. A kto zostaje, ten słyszy potem, jak morze wraca."
+    ]
+   ],
+   "goto": "start"
+  },
+  "notes_offer": {
+   "say": [
+    [
+     "npc",
+     "Mam zapiski z dwóch odpływów. Pisałem, kiedy jeszcze widziałem."
+    ],
+    [
+     "npc",
+     "Przeczytasz mi je? Głos Heli mnie usypia."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Przeczytam.",
+     "goto": "notes"
+    },
+    {
+     "text": "Innym razem.",
+     "goto": "start"
+    }
+   ]
+  },
+  "notes": {
+   "do": [
+    [
+     "quest_start",
+     "notatki",
+     "Ślepy Tobiasz poprosił, żebym przeczytał mu jego zapiski z dwóch ostatnich odpływów."
+    ]
+   ],
+   "say": [
+    [
+     "narr",
+     "„Pierwszy odpływ, rok czternasty wygnania. Woda zeszła drugiego dnia o świcie. Grobla sucha do trzeciego wieczora.”"
+    ],
+    [
+     "narr",
+     "„Drugi odpływ, rok dwudziesty pierwszy. Woda zeszła o zmierzchu – dzień wcześniej, niż liczyłem. Na Grobli znaki, których siedem lat wcześniej nie było.”"
+    ],
+    [
+     "narr",
+     "„Ilma mówi, że Grobla oddycha. Ja mówię, że oddycha coraz płycej.”"
+    ],
+    [
+     "npc",
+     "Dzień wcześniej… Słyszysz? Dzień wcześniej, a wszyscy dalej liczą po staremu."
+    ],
+    [
+     "npc",
+     "Jeśli liczysz pływy, chłopcze – a wyglądasz mi na kogoś, kto liczy – policz lepiej niż ja."
+    ]
+   ],
+   "goto": "notes_done"
+  },
+  "notes_done": {
+   "do": [
+    [
+     "quest_done",
+     "notatki",
+     "Zapiski Tobiasza: drugi odpływ przyszedł dzień wcześniej niż pierwszy. Na Grobli pojawiły się nowe znaki. Coś się zmienia – i nikt tego nie liczy."
+    ],
+    [
+     "xp",
+     150
+    ],
+    [
+     "flag",
+     "tobiasz_notes"
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_halbor": {
+   "say": [
+    [
+     "npc",
+     "Halbor to dobry żołnierz. Dobrzy żołnierze wykonują rozkazy."
+    ],
+    [
+     "npc",
+     "Ciekawe tylko, czyje."
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "Uważaj na stopień przy drzwiach. Ja zawsze uważam."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "…Kto tam? Ach, kroki wygnańca. Śpij, chłopcze. Noc jest od tego."
+    ]
+   ],
+   "goto": "end"
+  },
+  "deep": {
+   "say": [
+    [
+     "narr",
+     "Tobiasz wodzi palcami po blasze. Zatrzymuje je na herbie."
+    ],
+    [
+     "npc",
+     "Czapla z kotwicą. Piechota morska."
+    ],
+    [
+     "npc",
+     "Siedem lat temu przyszli po Grobli w ostatnim dniu odpływu. Pół setki chłopa w takim żelazie."
+    ],
+    [
+     "npc",
+     "Woda wróciła wcześniej, niż mówiły ich mapy. Słyszałem, jak krzyczą. Potem już tylko morze."
+    ],
+    [
+     "hero",
+     "Morze ich oddaje. Dlaczego teraz?"
+    ],
+    [
+     "npc",
+     "Nie wiem. Ale jeśli wychodzą, to skądś wychodzą."
+    ],
+    [
+     "npc",
+     "Szukaj tam, gdzie woda odchodzi najdalej. Na wschodnim krańcu Łach."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "deep_tobiasz"
+    ],
+    [
+     "quest_entry",
+     "glebsza_woda",
+     "Tobiasz: siedem lat temu królewska piechota morska weszła na Groblę w ostatnim dniu odpływu, a woda wróciła wcześniej, niż mówiły ich mapy. Mam szukać na wschodnim krańcu Łach, tam, gdzie woda odchodzi najdalej – przy odpływie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "count_notes": {
+   "say": [
+    [
+     "npc",
+     "Liczby bez moich zapisków to tylko liczby."
+    ],
+    [
+     "npc",
+     "Przeczytaj mi je najpierw. Wtedy policzymy razem."
+    ]
+   ],
+   "goto": "start"
+  },
+  "count": {
+   "say": [
+    [
+     "npc",
+     "Mów. Powoli."
+    ],
+    [
+     "hero",
+     "Dwa węzły przy Wieży, trzy w Zatoce, dwa i pół pod lasem, cztery na Łachach."
+    ],
+    [
+     "narr",
+     "Tobiasz liczy na palcach i bezgłośnie porusza ustami. Długo."
+    ],
+    [
+     "narr",
+     "Przez chwilę masz wrażenie, że patrzy na twoją kartkę. Ale on tylko nasłuchuje."
+    ],
+    [
+     "npc",
+     "Siedem lat temu było o węzeł mniej. Czternaście lat temu o dwa."
+    ],
+    [
+     "npc",
+     "Morze oddycha coraz głębiej, chłopcze. Odpływ przyjdzie wcześniej. Cztery dni wcześniej. I potrwa dłużej."
+    ],
+    [
+     "hero",
+     "Halbor liczy dni z kalendarza. Wszyscy liczą z kalendarza."
+    ],
+    [
+     "npc",
+     "Dlatego siedem lat temu tamci w żelazie zostali na Grobli. Ich mapy też liczyły z kalendarza."
+    ],
+    [
+     "npc",
+     "Kto wie, kiedy naprawdę przyjdzie odpływ, ten będzie na Grobli pierwszy. Uważaj, komu to powiesz."
+    ]
+   ],
+   "do": [
+    [
+     "ebb_shift",
+     4
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "cztery_znaki",
+     "Tobiasz policzył moje pomiary razem ze swoimi zapiskami. Wielki Odpływ przyjdzie cztery dni wcześniej, niż wszyscy myślą, i potrwa dłużej. Tylko my dwaj to wiemy."
+    ],
+    [
+     "quest_start",
+     "wiesc",
+     "Tobiasz ostrzegł: kto wie, kiedy naprawdę przyjdzie odpływ, ten będzie na Grobli pierwszy. Ta wiedza jest warta więcej niż bursztyn. Mogę ją komuś powiedzieć – albo zachować dla siebie."
+    ]
+   ],
+   "goto": "start"
+  }
+ },
+ "greet": [
+  {
+   "if": [
+    [
+     "flag",
+     "ebb_public"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "W karczmie gadają o czterech dniach. Nie ode mnie to wyszło, chłopcze."
+    ],
+    [
+     "npc",
+     "Uważaj teraz na siebie. I na mnie, jeśli możesz."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "mgla"
+    ],
+    [
+     "quest",
+     "cztery_znaki",
+     "none"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Szary ci pasuje, chłopcze. …Tak mówi Hela."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "wrakarze"
+    ],
+    [
+     "quest",
+     "cztery_znaki",
+     "none"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Nowa kurtka. I guzik krzywo przyszyty. …Słychać, jak się kołysze."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "straznicy"
+    ],
+    [
+     "quest",
+     "cztery_znaki",
+     "none"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Dzwonisz jak krowa na łące. I herb masz wypolerowany. …Tak pachnie pasta."
+    ]
+   ]
+  }
+ ]
+}

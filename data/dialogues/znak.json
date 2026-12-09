@@ -1,0 +1,470 @@
+{
+ "nodes": {
+  "znak_wieza": {
+   "say": [
+    [
+     "narr",
+     "Kamienny słup przy Grobli, wyższy od człowieka. Ktoś dawno temu wyrył na nim kreski, jedną nad drugą."
+    ],
+    [
+     "narr",
+     "Jak na framudze drzwi, na której matka znaczy, ile urosły dzieci."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zmierz wodę.",
+     "goto": "znak_wieza_measure",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_wieza"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "too_high",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_wieza"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "!low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "no_tools",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_wieza"
+      ],
+      [
+       "!has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Odejdź.",
+     "goto": "end"
+    }
+   ]
+  },
+  "znak_wieza_measure": {
+   "say": [
+    [
+     "narr",
+     "Przykładasz sznurek z węzłami do najniższej kreski i liczysz, gdzie stoi woda."
+    ],
+    [
+     "hero",
+     "Dwa węzły poniżej najniższej kreski. Dwa węzły to dużo."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "znak_wieza"
+    ],
+    [
+     "quest_entry",
+     "cztery_znaki",
+     "Znak Wieży: przy najniższej wodzie morze stoi dwa węzły poniżej najniższej starej kreski."
+    ],
+    [
+     "xp",
+     1500
+    ]
+   ],
+   "goto": "end"
+  },
+  "znak_zatoka": {
+   "say": [
+    [
+     "narr",
+     "Słup wbity w brzeg przy pomoście, oblepiony małżami. Wrakarze cumują do niego łodzie."
+    ],
+    [
+     "narr",
+     "Nikt tu nie patrzy na kreski. Nikt nie patrzy na nic, czego nie da się sprzedać."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zmierz wodę.",
+     "goto": "znak_zatoka_measure",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_zatoka"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "too_high",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_zatoka"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "!low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "no_tools",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_zatoka"
+      ],
+      [
+       "!has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Odejdź.",
+     "goto": "end"
+    }
+   ]
+  },
+  "znak_zatoka_measure": {
+   "say": [
+    [
+     "narr",
+     "Zdrapujesz małże nożem. Pod nimi kreski są równe i głębokie."
+    ],
+    [
+     "hero",
+     "Trzy węzły. W Zatoce jeszcze więcej niż przy Wieży."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "znak_zatoka"
+    ],
+    [
+     "quest_entry",
+     "cztery_znaki",
+     "Znak Zatoki: trzy węzły poniżej najniższej kreski."
+    ],
+    [
+     "xp",
+     1500
+    ]
+   ],
+   "goto": "end"
+  },
+  "znak_las": {
+   "say": [
+    [
+     "narr",
+     "Kamień na skraju lasu, nad samym morzem, zarośnięty mchem."
+    ],
+    [
+     "narr",
+     "Kreski widać dopiero wtedy, gdy zedrzesz mech."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zmierz wodę.",
+     "goto": "znak_las_measure",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_las"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "too_high",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_las"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "!low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "no_tools",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_las"
+      ],
+      [
+       "!has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Odejdź.",
+     "goto": "end"
+    }
+   ]
+  },
+  "znak_las_measure": {
+   "say": [
+    [
+     "narr",
+     "Mech schodzi płatami. Pod nim są kreski i znak fali, taki sam jak na menhirach w Kamiennych Kręgach."
+    ],
+    [
+     "hero",
+     "Dwa i pół węzła. I ten znak… Lud Mgieł mierzył wodę na długo przed Koroną."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "znak_las"
+    ],
+    [
+     "quest_entry",
+     "cztery_znaki",
+     "Znak Lasu: dwa i pół węzła poniżej najniższej kreski. Te Znaki wyrył Lud Mgieł."
+    ],
+    [
+     "xp",
+     1500
+    ]
+   ],
+   "goto": "end"
+  },
+  "znak_lachy": {
+   "say": [
+    [
+     "narr",
+     "Pośrodku Łach, tam, gdzie zwykle jest morze, stoi przechylony kamień z kreskami."
+    ],
+    [
+     "narr",
+     "Przy przypływie wystaje z wody tylko jego czubek."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Zmierz wodę.",
+     "goto": "znak_lachy_measure",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_lachy"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "too_high",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_lachy"
+      ],
+      [
+       "has",
+       "przybory_kartografa",
+       1
+      ],
+      [
+       "!low_tide"
+      ]
+     ]
+    },
+    {
+     "text": "Zmierz wodę.",
+     "goto": "no_tools",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "running"
+      ],
+      [
+       "!flag",
+       "znak_lachy"
+      ],
+      [
+       "!has",
+       "przybory_kartografa",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Odejdź.",
+     "goto": "end"
+    }
+   ]
+  },
+  "znak_lachy_measure": {
+   "say": [
+    [
+     "narr",
+     "Najniższa kreska jest wysoko nad mułem. Woda odeszła poniżej samej podstawy kamienia."
+    ],
+    [
+     "hero",
+     "Cztery węzły. Morze cofa się coraz dalej. Mistrz o tym wiedział."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "znak_lachy"
+    ],
+    [
+     "quest_entry",
+     "cztery_znaki",
+     "Znak Łach: cztery węzły poniżej najniższej kreski. Morze cofa się dalej niż kiedykolwiek."
+    ],
+    [
+     "xp",
+     1500
+    ]
+   ],
+   "goto": "end"
+  },
+  "too_high": {
+   "say": [
+    [
+     "narr",
+     "Woda stoi za wysoko. Pomiar ma sens tylko przy najniższej wodzie, kiedy morze odejdzie najdalej."
+    ]
+   ],
+   "goto": "end"
+  },
+  "no_tools": {
+   "say": [
+    [
+     "hero",
+     "Bez przyborów kartografa nic tu nie zapiszę. Kostek w Przystani je ma."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

@@ -1,0 +1,1331 @@
+{
+ "intro": "intro",
+ "greet": [
+  {
+   "if": [
+    [
+     "faction",
+     "straznicy"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Blaszak w mojej zatoce. Mów i wynoś się."
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "faction",
+     "wrakarze"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Nasz kartograf. Co morze dziś przyniosło?"
+    ]
+   ]
+  },
+  {
+   "if": [
+    [
+     "night"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Nocą tu się pracuje, a nie gada. Chyba że masz coś do sprzedania."
+    ]
+   ]
+  }
+ ],
+ "nodes": {
+  "intro": {
+   "say": [
+    [
+     "npc",
+     "Kolejny szczur z łachów. Kto cię wpuścił do mojej zatoki?"
+    ],
+    [
+     "hero",
+     "Sam wszedłem."
+    ],
+    [
+     "npc",
+     "Odważny. Albo głupi. Na Morwie to jedno i to samo."
+    ],
+    [
+     "npc",
+     "Ruda Jagna. Zatoka jest moja, a resztę pożycza mi morze."
+    ]
+   ],
+   "goto": "start"
+  },
+  "start": {
+   "choices": [
+    {
+     "text": "Czym się tu zajmujecie?",
+     "goto": "work",
+     "once": true
+    },
+    {
+     "text": "Co sądzisz o Strażnikach Grobli?",
+     "goto": "op_guards",
+     "once": true
+    },
+    {
+     "text": "Chcę do was dołączyć.",
+     "goto": "join",
+     "if": [
+      [
+       "quest",
+       "proba_wrakarzy",
+       "none"
+      ],
+      [
+       "no_faction"
+      ]
+     ]
+    },
+    {
+     "text": "Kto już za mną stoi?",
+     "goto": "progress",
+     "if": [
+      [
+       "quest",
+       "proba_wrakarzy",
+       "running"
+      ],
+      [
+       "!flag",
+       "wrakarze_final_task"
+      ]
+     ]
+    },
+    {
+     "text": "Mam poparcie całej trójki.",
+     "goto": "all_support",
+     "once": true,
+     "if": [
+      [
+       "quest",
+       "proba_wrakarzy",
+       "running"
+      ],
+      [
+       "flag",
+       "support_kostek"
+      ],
+      [
+       "flag",
+       "support_teo"
+      ],
+      [
+       "flag",
+       "support_mila"
+      ]
+     ]
+    },
+    {
+     "text": "Mam mapę pływów Halbora.",
+     "goto": "joined",
+     "if": [
+      [
+       "flag",
+       "wrakarze_final_task"
+      ],
+      [
+       "has",
+       "mapa_plywow",
+       1
+      ],
+      [
+       "no_faction"
+      ]
+     ]
+    },
+    {
+     "text": "Byłem na królewskim wraku.",
+     "goto": "wrak",
+     "if": [
+      [
+       "quest",
+       "krolewski_wrak",
+       "running"
+      ],
+      [
+       "flag",
+       "opened_c_krolewski_wrak"
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ]
+     ]
+    },
+    {
+     "text": "Co planujesz na odpływ?",
+     "goto": "boat_offer",
+     "if": [
+      [
+       "chapter",
+       2
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "quest",
+       "statek_z_kosci",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Czego jeszcze trzeba do łodzi?",
+     "goto": "boat_list",
+     "if": [
+      [
+       "quest",
+       "statek_z_kosci",
+       "running"
+      ],
+      [
+       "!flag",
+       "boat_parts_given"
+      ]
+     ]
+    },
+    {
+     "text": "Mam żebra, smołę i żagiel.",
+     "goto": "boat_parts",
+     "if": [
+      [
+       "quest",
+       "statek_z_kosci",
+       "running"
+      ],
+      [
+       "!flag",
+       "boat_parts_given"
+      ],
+      [
+       "has",
+       "zebro_wieloryba",
+       3
+      ],
+      [
+       "has",
+       "smola",
+       1
+      ],
+      [
+       "has",
+       "zagiel_czapli",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Łódź już gotowa?",
+     "goto": "boat_wait",
+     "if": [
+      [
+       "quest",
+       "statek_z_kosci",
+       "running"
+      ],
+      [
+       "flag",
+       "boat_parts_given"
+      ],
+      [
+       "!flag",
+       "boat_built"
+      ]
+     ]
+    },
+    {
+     "text": "Widziałem łódź na brzegu.",
+     "goto": "boat_done",
+     "if": [
+      [
+       "quest",
+       "statek_z_kosci",
+       "running"
+      ],
+      [
+       "flag",
+       "boat_built"
+      ]
+     ]
+    },
+    {
+     "text": "Odpływ przyjdzie cztery dni wcześniej.",
+     "goto": "ebb_tell",
+     "if": [
+      [
+       "quest",
+       "cztery_znaki",
+       "done"
+      ],
+      [
+       "!flag",
+       "ebb_told_jagna"
+      ]
+     ]
+    },
+    {
+     "text": "Co teraz z łodzią?",
+     "goto": "maps_offer",
+     "if": [
+      [
+       "chapter",
+       3
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "quest",
+       "statek_z_kosci",
+       "done"
+      ],
+      [
+       "quest",
+       "kradziez_map",
+       "none"
+      ]
+     ]
+    },
+    {
+     "text": "Mam mapę raf. Oryginał.",
+     "goto": "maps_orig",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "has",
+       "mapa_raf_skora",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Mam mapę raf. Przerysowaną.",
+     "goto": "maps_copy",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "has",
+       "kopia_mapy_raf",
+       1
+      ],
+      [
+       "!has",
+       "mapa_raf_skora",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Mapy już nie ma na ramie.",
+     "goto": "maps_gone",
+     "if": [
+      [
+       "quest",
+       "kradziez_map",
+       "running"
+      ],
+      [
+       "flag",
+       "mapa_raf_hidden"
+      ],
+      [
+       "!has",
+       "mapa_raf_skora",
+       1
+      ],
+      [
+       "!has",
+       "kopia_mapy_raf",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Komu pokazałaś mapę raf?",
+     "goto": "colors",
+     "if": [
+      [
+       "quest",
+       "prawdziwe_barwy",
+       "running"
+      ],
+      [
+       "faction",
+       "wrakarze"
+      ],
+      [
+       "!flag",
+       "barwy_talked"
+      ]
+     ]
+    },
+    {
+     "text": "Twoja kościana róża…",
+     "goto": "rose",
+     "if": [
+      [
+       "quest",
+       "klucz_plywow",
+       "running"
+      ],
+      [
+       "!has",
+       "roza_raf",
+       1
+      ]
+     ]
+    },
+    {
+     "text": "Zatoka stanie z całą wyspą na Grobli?",
+     "goto": "ally",
+     "if": [
+      [
+       "quest",
+       "sojusz",
+       "running"
+      ],
+      [
+       "!flag",
+       "sojusz_jagna_no"
+      ]
+     ]
+    },
+    {
+     "text": "Bywaj.",
+     "goto": "bye"
+    }
+   ]
+  },
+  "work": {
+   "say": [
+    [
+     "npc",
+     "Morze rozbija statki, my zbieramy, co z nich zostało. Uczciwa praca."
+    ],
+    [
+     "hero",
+     "A fałszywe światła na cyplu?"
+    ],
+    [
+     "npc",
+     "Morze czasem potrzebuje pomocy. Też uczciwa praca."
+    ]
+   ],
+   "goto": "start"
+  },
+  "op_guards": {
+   "say": [
+    [
+     "npc",
+     "Halbor siedzi na swojej grobli jak kwoka na jajach. Raz na siedem lat jajko się wykluwa, a on każe sobie płacić za każdy krok."
+    ],
+    [
+     "npc",
+     "Kiedyś ktoś mu tę groblę zabierze. Może nawet ja."
+    ]
+   ],
+   "goto": "start"
+  },
+  "join": {
+   "say": [
+    [
+     "npc",
+     "Każdy chce, jak zobaczy łódź. Łodzi mało, chętnych dużo."
+    ],
+    [
+     "npc",
+     "Zdobądź poparcie trzech moich ludzi. Kostek siedzi w Przystani, Gruby Teo przy pomoście, a Mila… tam, gdzie jej nie widać."
+    ],
+    [
+     "npc",
+     "Jak będą za tobą, pogadamy o prawdziwej robocie."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "proba_wrakarzy",
+     "Ruda Jagna przyjmie mnie do Wrakarzy, jeśli poprze mnie trzech jej ludzi: Kostek z Przystani, Gruby Teo przy pomoście i Mila Haczyk."
+    ]
+   ],
+   "goto": "start"
+  },
+  "progress": {
+   "say": [
+    [
+     "npc",
+     "Kostek mówi, że jesteś w porządku. Rzadko tak mówi.",
+     [
+      [
+       "flag",
+       "support_kostek"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Teo cię lubi. Ale Teo lubi każdego, kto mu coś przyniesie.",
+     [
+      [
+       "flag",
+       "support_teo"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Mila mówi, że dotrzymujesz słowa. To dużo.",
+     [
+      [
+       "flag",
+       "support_mila"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Mila mówi, że wsadzasz nos w cudze paczki. To też dużo.",
+     [
+      [
+       "flag",
+       "paczka_opened"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Na razie słyszę tylko ciszę.",
+     [
+      [
+       "!flag",
+       "support_kostek"
+      ],
+      [
+       "!flag",
+       "support_teo"
+      ],
+      [
+       "!flag",
+       "support_mila"
+      ]
+     ]
+    ]
+   ],
+   "goto": "start"
+  },
+  "all_support": {
+   "say": [
+    [
+     "npc",
+     "Trzy głosy. Proszę, proszę."
+    ],
+    [
+     "npc",
+     "Ostatnia rzecz i jesteś nasz: Halbor trzyma w Wieży Odpływu mapę pływów. Przynieś mi ją."
+    ],
+    [
+     "hero",
+     "Mam się włamać do twierdzy Strażników?"
+    ],
+    [
+     "npc",
+     "Nikt nie mówił, że wpisowe jest tanie."
+    ]
+   ],
+   "do": [
+    [
+     "quest_entry",
+     "proba_wrakarzy",
+     "Mam poparcie Kostka, Teo i Mili. Ostatni warunek Jagny: mapa pływów z kwatery Halbora w Wieży Odpływu."
+    ],
+    [
+     "flag",
+     "wrakarze_final_task"
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  },
+  "bye": {
+   "say": [
+    [
+     "npc",
+     "I nie właź mi na pomost w butach."
+    ]
+   ],
+   "goto": "end"
+  },
+  "woken": {
+   "say": [
+    [
+     "npc",
+     "Kto mnie budzi, ten pływa. Z kamieniem u nogi."
+    ],
+    [
+     "npc",
+     "…Wyjdź."
+    ]
+   ],
+   "goto": "end"
+  },
+  "joined": {
+   "say": [
+    [
+     "npc",
+     "Halbor będzie jej szukał do samego odpływu. Niech szuka."
+    ],
+    [
+     "hero",
+     "Mila sprzedała mnie Kamieniowi.",
+     [
+      [
+       "flag",
+       "kamien_dark"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Wiem. Sama jej kazałam. Kto wróci po czymś takim, ten wróci zawsze.",
+     [
+      [
+       "flag",
+       "kamien_dark"
+      ]
+     ]
+    ],
+    [
+     "npc",
+     "Witaj wśród Wrakarzy, Wit. Od dziś morze pracuje także dla ciebie."
+    ],
+    [
+     "npc",
+     "Prześpij się, póki cicho. Wiatr się odwraca, a taki wiatr lubi rozbijać statki."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "mapa_plywow",
+     1
+    ],
+    [
+     "join",
+     "wrakarze"
+    ],
+    [
+     "give",
+     "kurtka_wrakarza",
+     1
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ],
+    [
+     "quest_done",
+     "proba_wrakarzy",
+     "Oddałem Jagnie mapę pływów Halbora. Jestem Wrakarzem."
+    ],
+    [
+     "xp",
+     1000
+    ]
+   ],
+   "goto": "start"
+  },
+  "wrak": {
+   "say": [
+    [
+     "npc",
+     "Królewski statek? I mnie przy tym nie było?! Mów, co było w ładowni."
+    ],
+    [
+     "hero",
+     "Bursztyn, mikstury. I list od jakiegoś lorda do „komendanta H.”."
+    ],
+    [
+     "npc",
+     "Halbor ma przyjaciół na lądzie. Ciekawe, ile mu płacą."
+    ],
+    [
+     "npc",
+     "Zatrzymaj ten list. Kiedyś będzie wart więcej niż cały wrak."
+    ]
+   ],
+   "do": [
+    [
+     "quest_done",
+     "krolewski_wrak",
+     "Zdałem relację z królewskiego wraku. Wyspa huczy od plotek."
+    ],
+    [
+     "xp",
+     800
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ]
+   ],
+   "goto": "start"
+  },
+  "boat_offer": {
+   "say": [
+    [
+     "npc",
+     "Odpływ to trzy dni krwi na Grobli. Halbor z kuszami, tłum z nożami."
+    ],
+    [
+     "npc",
+     "My nie pójdziemy po Grobli. My popłyniemy."
+    ],
+    [
+     "hero",
+     "Przez rafy? Każdy statek, który tu próbował, leży teraz na Łachach."
+    ],
+    [
+     "npc",
+     "Każdy ciężki statek. Przy odpływie nad rafami zostaje łokieć wody. Łódź lekka jak ptak przejdzie."
+    ],
+    [
+     "npc",
+     "Teo zbuduje ją na żebrach wieloryba. Potrzebuje trzech żeber, beczki smoły i porządnego żagla."
+    ],
+    [
+     "npc",
+     "Szkielet wieloryba leży na zachodnich Łachach. Smołę ma Bodo w Wieży. A żagiel… sam wiesz, który statek miał najlepszy."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "statek_z_kosci",
+     "Jagna chce łodzi, która przy odpływie przejdzie nad rafami. Teo zbuduje ją z żeber wieloryba. Potrzebne: trzy żebra (szkielet na zachodnich Łachach), beczka smoły (Bodo w Wieży Odpływu) i żagiel z „Białej Czapli”."
+    ]
+   ],
+   "goto": "start"
+  },
+  "boat_list": {
+   "say": [
+    [
+     "npc",
+     "Trzy żebra z Łach, smoła od Bodo, żagiel z „Białej Czapli”. Przynieś wszystko naraz."
+    ],
+    [
+     "npc",
+     "Bodo nie sprzeda smoły wrakarzowi. Chyba że po swojej cenie. Albo wcale nie zapłacisz – jego skrzynia ma marny zamek."
+    ]
+   ],
+   "goto": "start"
+  },
+  "boat_parts": {
+   "say": [
+    [
+     "npc",
+     "Teo! Odstaw tę flaszkę i chodź tu!"
+    ],
+    [
+     "npc",
+     "Do jutra łódź będzie stała na brzegu. Przyjdź zobaczyć."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "zebro_wieloryba",
+     3
+    ],
+    [
+     "take",
+     "smola",
+     1
+    ],
+    [
+     "take",
+     "zagiel_czapli",
+     1
+    ],
+    [
+     "flag",
+     "boat_parts_given"
+    ],
+    [
+     "flag_at",
+     "boat_built",
+     720
+    ],
+    [
+     "quest_entry",
+     "statek_z_kosci",
+     "Oddałem Jagnie żebra, smołę i żagiel. Teo buduje łódź. Mam wrócić jutro."
+    ]
+   ],
+   "goto": "start"
+  },
+  "boat_wait": {
+   "say": [
+    [
+     "npc",
+     "Teo jeszcze klnie nad smołą. Wróć później."
+    ]
+   ],
+   "goto": "start"
+  },
+  "boat_done": {
+   "say": [
+    [
+     "npc",
+     "Piękna, co? Lekka jak ptak i sucha jak pieprz."
+    ],
+    [
+     "npc",
+     "Przy odpływie przejdzie nad rafami, kiedy ciężkie statki będą stać i czekać."
+    ],
+    [
+     "hero",
+     "Ile osób się w niej zmieści?"
+    ],
+    [
+     "npc",
+     "Mniej, niż by chciało. Dlatego nikomu ani słowa."
+    ],
+    [
+     "npc",
+     "Zasłużyłeś. Od dziś masz prawo łupu jak każdy z nas. I nosisz to na widoku."
+    ]
+   ],
+   "do": [
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "kordelas",
+     1
+    ],
+    [
+     "xp",
+     1200
+    ],
+    [
+     "quest_done",
+     "statek_z_kosci",
+     "Łódź z kości stoi w Zatoce. Jagna dała mi prawo łupu i kordelas. Miejsc jest mniej niż chętnych, więc nikt nie może się dowiedzieć."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ebb_tell": {
+   "say": [
+    [
+     "npc",
+     "Cztery dni wcześniej?"
+    ],
+    [
+     "narr",
+     "Jagna śmieje się na cały głos, aż Gruby Teo podnosi głowę znad kadłuba."
+    ],
+    [
+     "npc",
+     "Blaszaki będą jeszcze polerować hełmy, a my już będziemy za rafami!"
+    ],
+    [
+     "npc",
+     "Masz, kartografie. I trzymaj gębę na kłódkę przed resztą."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "ebb_told_jagna"
+    ],
+    [
+     "give",
+     "bursztyn",
+     150
+    ],
+    [
+     "quest_entry",
+     "wiesc",
+     "Powiedziałem Jagnie. Chce być za rafami, zanim Strażnicy się obudzą."
+    ]
+   ],
+   "goto": "wiesc_close"
+  },
+  "wiesc_close": {
+   "branch": [
+    {
+     "if": [
+      [
+       "quest",
+       "wiesc",
+       "running"
+      ]
+     ],
+     "goto": "wiesc_done"
+    }
+   ],
+   "goto": "start"
+  },
+  "wiesc_done": {
+   "do": [
+    [
+     "quest_done",
+     "wiesc",
+     "Powiedziałem. Teraz to już nie tylko moja tajemnica – i nie tylko mój kłopot."
+    ],
+    [
+     "xp",
+     300
+    ]
+   ],
+   "goto": "start"
+  },
+  "maps_offer": {
+   "say": [
+    [
+     "npc",
+     "Łódź jest. Rafy też są. Nikt nie wie, którędy między nimi przejść."
+    ],
+    [
+     "npc",
+     "Lud Mgieł wie. Ich starszy trzyma mapę raf wypaloną na skórze foki. Starszą niż Grobla."
+    ],
+    [
+     "npc",
+     "Wisi na ramie przy jego ziemiance, w Kamiennych Kręgach. Mila mówi, że podejść łatwo."
+    ],
+    [
+     "hero",
+     "A jak mnie złapią?"
+    ],
+    [
+     "npc",
+     "To ja cię nie znam. Mgła ma długą pamięć, a ja nie chcę wojny. Jeszcze nie."
+    ]
+   ],
+   "do": [
+    [
+     "quest_start",
+     "kradziez_map",
+     "Jagna chce mapy raf, którą starszy Oskolm trzyma na ramie przy swojej ziemiance w Kamiennych Kręgach. Skóra foki, starsza niż Grobla. Jeśli mnie złapią – Jagna mnie nie zna. Mila coś wie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "maps_orig": {
+   "say": [
+    [
+     "npc",
+     "Skóra Oskolma! Stary będzie wył do księżyca."
+    ],
+    [
+     "narr",
+     "Jagna rozkłada skórę na stole i wodzi palcem po nakłuciach."
+    ],
+    [
+     "npc",
+     "Tu… i tu. Przesmyk, o którym nie wiedział nawet Krzywonos."
+    ],
+    [
+     "npc",
+     "Od dziś jesteś moim sternikiem. Kto zna drogę przez rafy, ten trzyma ster."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "mapa_raf_skora",
+     1
+    ],
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "pierscien_sternika",
+     1
+    ],
+    [
+     "xp",
+     1500
+    ],
+    [
+     "quest_done",
+     "kradziez_map",
+     "Oddałem Jagnie skórę z mapą raf. Zostałem sternikiem Jagny. Oskolm na pewno wie już, że ktoś był nocą w Kręgach."
+    ]
+   ],
+   "goto": "maps_after"
+  },
+  "maps_copy": {
+   "say": [
+    [
+     "npc",
+     "Kopia? Skąd mam wiedzieć, że nie zmyśliłeś połowy?"
+    ],
+    [
+     "hero",
+     "Bo jestem królewskim kartografem. Moja mapa jest lepsza niż ich skóra."
+    ],
+    [
+     "narr",
+     "Jagna patrzy na papier. Potem na ciebie. Potem znowu na papier."
+    ],
+    [
+     "npc",
+     "Głębokości przesmyków… Tego nie miał nawet stary Oskolm."
+    ],
+    [
+     "npc",
+     "A Mgła nawet nie wie, że ktoś u nich był. Czysta robota, sterniku."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "kopia_mapy_raf",
+     1
+    ],
+    [
+     "promote"
+    ],
+    [
+     "give",
+     "pierscien_sternika",
+     1
+    ],
+    [
+     "give",
+     "bursztyn",
+     100
+    ],
+    [
+     "xp",
+     1500
+    ],
+    [
+     "quest_done",
+     "kradziez_map",
+     "Oddałem Jagnie przerysowaną mapę raf. Skóra wisi u Oskolma, jak wisiała. Zostałem sternikiem Jagny."
+    ]
+   ],
+   "goto": "maps_after"
+  },
+  "maps_after": {
+   "say": [
+    [
+     "npc",
+     "Teraz trzeba tylko pokazać ją właściwym ludziom."
+    ],
+    [
+     "hero",
+     "Jakim ludziom?"
+    ],
+    [
+     "npc",
+     "Takim, którzy płacą za mapy więcej niż ja. Nie twoja głowa, sterniku."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "jagna_sells_map"
+    ]
+   ],
+   "goto": "start"
+  },
+  "maps_gone": {
+   "say": [
+    [
+     "npc",
+     "Nie ma? Ktoś ich ostrzegł."
+    ],
+    [
+     "narr",
+     "Jagna patrzy na ciebie bardzo długo."
+    ],
+    [
+     "npc",
+     "Jeśli się dowiem, że to ty, ze sterem pożegnasz się razem z palcami."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "jagna_suspects"
+    ],
+    [
+     "xp",
+     300
+    ],
+    [
+     "quest_fail",
+     "kradziez_map",
+     "Mapa raf zniknęła z ramy, zanim Jagna ją dostała. Jagna coś podejrzewa."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors": {
+   "say": [
+    [
+     "npc",
+     "Kapitanowi floty, która stoi za rafami. Nocą, przy ich łodzi bez światła."
+    ],
+    [
+     "npc",
+     "W zamian list kaperski i ułaskawienie. Dla mnie i dla mojej załogi."
+    ],
+    [
+     "hero",
+     "Dla załogi, czyli dla kogo?"
+    ],
+    [
+     "npc",
+     "Dla tych, którzy zmieszczą się na łodzi z kości. Dwunastu ludzi."
+    ],
+    [
+     "hero",
+     "Wrakarzy jest trzydziestu."
+    ],
+    [
+     "npc",
+     "Zawsze ktoś zostaje na brzegu, sterniku. Tym razem nie będziemy to my."
+    ],
+    [
+     "hero",
+     "Jeśli serce pod wyspą stanie, Głębia wypuści wszystkich topielców."
+    ],
+    [
+     "npc",
+     "Tym bardziej trzeba zdążyć na łódź. Jest na niej miejsce dla sternika. Jedno."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "barwy_talked"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Jagna pokazała mapę raf kapitanowi floty. W zamian list kaperski i ułaskawienie – dla dwunastu, którzy zmieszczą się na łodzi z kości. Wrakarzy jest trzydziestu."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Płynę z tobą.",
+     "goto": "colors_side"
+    },
+    {
+     "text": "Reszta ma prawo wiedzieć.",
+     "goto": "colors_refuse"
+    }
+   ]
+  },
+  "colors_side": {
+   "say": [
+    [
+     "npc",
+     "Wiedziałam, że masz łeb na karku. Trzymaj, na lądzie bursztyn też się przyda."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sided_jagna"
+    ],
+    [
+     "flag",
+     "sided_leader"
+    ],
+    [
+     "flag",
+     "boat_seat"
+    ],
+    [
+     "give",
+     "bursztyn",
+     300
+    ],
+    [
+     "xp",
+     2000
+    ],
+    [
+     "quest_done",
+     "prawdziwe_barwy",
+     "Stanąłem po stronie Jagny. Mam miejsce na łodzi z kości – jedno z dwunastu. Reszta Wrakarzy nie wie, że zostanie na wyspie."
+    ]
+   ],
+   "goto": "start"
+  },
+  "colors_refuse": {
+   "say": [
+    [
+     "npc",
+     "Prawo wiedzieć? To jest Zatoka, a nie sąd królewski."
+    ],
+    [
+     "npc",
+     "Mów komu chcesz. Zobaczymy, komu uwierzą."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "leader_enemy"
+    ],
+    [
+     "quest_entry",
+     "prawdziwe_barwy",
+     "Odmówiłem Jagnie. Rada kapitanów nie uwierzy mi na słowo – ale Mila zawsze wie, kto pływa nocą."
+    ]
+   ],
+   "goto": "start"
+  },
+  "rose": {
+   "branch": [
+    {
+     "if": [
+      [
+       "flag",
+       "sided_jagna"
+      ]
+     ],
+     "goto": "rose_yes"
+    }
+   ],
+   "goto": "rose_buy"
+  },
+  "rose_yes": {
+   "say": [
+    [
+     "npc",
+     "Róża? Na łodzi i tak będę patrzeć na gwiazdy, nie na kość."
+    ],
+    [
+     "narr",
+     "Jagna zdejmuje rzemień z szyi i rzuca ci różę."
+    ]
+   ],
+   "do": [
+    [
+     "give",
+     "roza_raf",
+     1
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Jagna oddała mi kościaną różę z szyi. Część raf."
+    ]
+   ],
+   "goto": "start"
+  },
+  "rose_buy": {
+   "say": [
+    [
+     "npc",
+     "Wszystko ma swoją cenę, kartografie. Ta – trzysta bursztynów."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Płacę.",
+     "goto": "rose_paid",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       300
+      ]
+     ]
+    },
+    {
+     "text": "Za drogo.",
+     "goto": "start"
+    }
+   ]
+  },
+  "rose_paid": {
+   "say": [
+    [
+     "npc",
+     "Interes to interes. Nie pytam, po co ci ona. I nie mów mi."
+    ]
+   ],
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     300
+    ],
+    [
+     "give",
+     "roza_raf",
+     1
+    ],
+    [
+     "quest_entry",
+     "klucz_plywow",
+     "Kupiłem od Jagny kościaną różę za trzysta bursztynów. Część raf."
+    ]
+   ],
+   "goto": "start"
+  },
+  "ally": {
+   "say": [
+    [
+     "npc",
+     "Na Grobli? Ja będę wtedy za rafami, kartografie. Albo na dnie."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "sojusz_jagna_no"
+    ],
+    [
+     "quest_entry",
+     "sojusz",
+     "Jagna nie stanie na Grobli – chce być za rafami. Dopóki ona rządzi Zatoką, sojuszu nie będzie. Gruby Teo umie liczyć miejsca na łodzi, a Mila widziała, dokąd Jagna pływa nocą."
+    ]
+   ],
+   "goto": "start"
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "npc",
+     "Ej! Łapy precz od cudzych rzeczy!"
+    ],
+    [
+     "narr",
+     "Cofasz rękę. Niczego nie zabrałeś."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "To nie tak, jak wygląda.",
+     "goto": "excuse"
+    },
+    {
+     "text": "Pięćdziesiąt bursztynów, żebyś nic nie widział?",
+     "goto": "bribe",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       50
+      ],
+      [
+       "!flag",
+       "theft_owner"
+      ]
+     ]
+    },
+    {
+     "text": "Odczep się.",
+     "goto": "defy"
+    }
+   ]
+  },
+  "excuse": {
+   "say": [
+    [
+     "npc",
+     "Wygląda dokładnie tak, jak wygląda. Pięćdziesiąt bursztynów kary albo wszyscy się dowiedzą."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Płacę.",
+     "goto": "pay",
+     "if": [
+      [
+       "has",
+       "bursztyn",
+       50
+      ]
+     ]
+    },
+    {
+     "text": "Nie mam tyle.",
+     "goto": "defy"
+    }
+   ]
+  },
+  "pay": {
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     50
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "I żebym cię więcej przy tym nie widział."
+    ]
+   ],
+   "goto": "end"
+  },
+  "bribe": {
+   "do": [
+    [
+     "take",
+     "bursztyn",
+     50
+    ],
+    [
+     "look_away"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Nic nie widziałem. I przez godzinę nic nie zobaczę."
+    ]
+   ],
+   "goto": "end"
+  },
+  "defy": {
+   "do": [
+    [
+     "thief"
+    ]
+   ],
+   "say": [
+    [
+     "npc",
+     "Zapamiętam tę gębę. Wszyscy zapamiętają."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

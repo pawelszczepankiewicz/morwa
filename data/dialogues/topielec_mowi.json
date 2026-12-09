@@ -1,0 +1,100 @@
+{
+ "nodes": {
+  "start": {
+   "say": [
+    [
+     "narr",
+     "Ostatni topielec opuszcza ręce. Nie ucieka. Klęka w błocie i wyciąga pustą dłoń, jak ktoś, kto chce coś pokazać."
+    ],
+    [
+     "npc",
+     "…nie… licz… z nim…"
+    ],
+    [
+     "hero",
+     "Ty mówisz?"
+    ],
+    [
+     "narr",
+     "Pod wodorostami, na rzemieniu, ma mosiężny cyrkiel. Znasz go. Ostrzyłeś mu nóżki przez dwanaście lat."
+    ],
+    [
+     "hero",
+     "To cyrkiel mojego mistrza. Skąd go masz?"
+    ],
+    [
+     "npc",
+     "…był… tutaj…"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Idź. Wróć do morza.",
+     "goto": "spare"
+    },
+    {
+     "text": "Ciebie już nie ma. Śpij.",
+     "goto": "kill"
+    }
+   ]
+  },
+  "spare": {
+   "say": [
+    [
+     "narr",
+     "Topielec patrzy na ciebie długo, jak na kogoś, kogo prawie pamięta. Zdejmuje z szyi cyrkiel i kładzie go w błocie."
+    ],
+    [
+     "narr",
+     "Potem wstaje i idzie w stronę wody. Nie ogląda się."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "topielec_spared"
+    ],
+    [
+     "give",
+     "cyrkiel_mistrza",
+     1
+    ],
+    [
+     "xp",
+     250
+    ],
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Ostatni topielec spod Przystani przestał walczyć i przemówił: „nie licz z nim”. Na szyi miał cyrkiel mojego mistrza. Mistrz był na tej wyspie. Nigdy mi o tym nie powiedział. Topielca puściłem wolno."
+    ]
+   ],
+   "goto": "end"
+  },
+  "kill": {
+   "say": [
+    [
+     "narr",
+     "Nie broni się. Cyrkiel zostaje ci w dłoni, jeszcze zimny od wody."
+    ]
+   ],
+   "do": [
+    [
+     "flag",
+     "topielec_killed"
+    ],
+    [
+     "give",
+     "cyrkiel_mistrza",
+     1
+    ],
+    [
+     "quest_start",
+     "slad_mistrza",
+     "Ostatni topielec spod Przystani przestał walczyć i przemówił: „nie licz z nim”. Na szyi miał cyrkiel mojego mistrza. Mistrz był na tej wyspie. Nigdy mi o tym nie powiedział. Topielec już nic więcej nie powie."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

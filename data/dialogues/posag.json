@@ -1,0 +1,36 @@
+{
+ "nodes": {
+  "pass": {
+   "say": [
+    [
+     "narr",
+     "Kamienny strażnik unosi głowę. Kamień zgrzyta o kamień, z ramion sypie się piasek."
+    ],
+    [
+     "npc",
+     "Bez żelaza."
+    ],
+    [
+     "npc",
+     "Przejdź."
+    ],
+    [
+     "narr",
+     "Strażnik opiera miecz o posadzkę i znowu nieruchomieje."
+    ]
+   ],
+   "do": [
+    [
+     "xp",
+     3000
+    ],
+    [
+     "quest_done",
+     "straznik_serca",
+     "Zszedłem do Serca bez broni. Kamienny strażnik podniósł głowę, powiedział „Bez żelaza” i mnie przepuścił."
+    ]
+   ],
+   "goto": "end"
+  }
+ }
+}

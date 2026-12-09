@@ -1,0 +1,6 @@
+{
+ "day": "res://assets/music/day.wav",
+ "night": "res://assets/music/night.wav",
+ "combat": "res://assets/music/combat.wav",
+ "volume_db": -10
+}
