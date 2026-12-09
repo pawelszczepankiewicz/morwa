@@ -1,0 +1,3985 @@
+{
+ "raw_out": "build/raw",
+ "camera": {
+  "elevation_deg": 35,
+  "ppu": 20
+ },
+ "light_dir": [
+  -0.55,
+  -0.3,
+  0.8
+ ],
+ "toon_ramp": [
+  [
+   0.0,
+   0.42
+  ],
+  [
+   0.45,
+   0.6
+  ],
+  [
+   0.65,
+   0.8
+  ],
+  [
+   0.86,
+   1.0
+  ]
+ ],
+ "style": {
+  "proportions": {
+   "width": 0.9,
+   "height": 1.14,
+   "head": 0.6,
+   "legs": 1.42,
+   "arms": 1.25
+  },
+  "grit": {
+   "sat": 0.68,
+   "val": 0.9,
+   "tint": [
+    1.0,
+    0.97,
+    0.9
+   ]
+  }
+ },
+ "postprocess": {
+  "colors": 96,
+  "outline": "#1f1a24"
+ },
+ "characters": [
+  {
+   "name": "knight",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "body_prefix": "Knight_",
+   "visible": [
+    "1H_Sword",
+    "Badge_Shield"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "skeleton",
+   "model": "assets_src/kaykit_skeletons/Skeleton_Warrior.glb",
+   "body_prefix": "Skeleton_Warrior_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_skeletons/weapons/Skeleton_Blade.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle_Combat",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_D_Skeletons",
+     "frames": 8,
+     "fps": 9,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_C_Skeletons",
+     "frames": 7,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "mage",
+   "model": "assets_src/kaykit_adventurers/Mage.glb",
+   "body_prefix": "Mage_",
+   "visible": [
+    "2H_Staff"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Mage_Hat",
+    "Mage_Head"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+     "meshes": [
+      "Rogue_Head_Hooded"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.2,
+     0.5,
+     0.27,
+     0.3,
+     0.75,
+     "rogue"
+    ]
+   ]
+  },
+  {
+   "name": "wit_rags",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_adventurers/items/sword_1handed.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    },
+    {
+     "name": "attack1",
+     "action": "1H_Melee_Attack_Slice_Diagonal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack2",
+     "action": "1H_Melee_Attack_Slice_Horizontal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack3",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack4",
+     "action": "1H_Melee_Attack_Stab",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "block",
+     "action": "Blocking",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "dodge",
+     "action": "Dodge_Backward",
+     "frames": 4,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "pickup",
+     "action": "PickUp",
+     "frames": 5,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ],
+   "hide": [
+    "Rogue_Cape"
+   ]
+  },
+  {
+   "name": "wit_wrecker",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_adventurers/items/sword_1handed.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    },
+    {
+     "name": "attack1",
+     "action": "1H_Melee_Attack_Slice_Diagonal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack2",
+     "action": "1H_Melee_Attack_Slice_Horizontal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack3",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack4",
+     "action": "1H_Melee_Attack_Stab",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "block",
+     "action": "Blocking",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "dodge",
+     "action": "Dodge_Backward",
+     "frames": 4,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "pickup",
+     "action": "PickUp",
+     "frames": 5,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+     "meshes": [
+      "Barbarian_Body",
+      "Barbarian_ArmLeft",
+      "Barbarian_ArmRight",
+      "Barbarian_LegLeft",
+      "Barbarian_LegRight",
+      "Barbarian_Cape"
+     ]
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ]
+  },
+  {
+   "name": "wit_guard",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_adventurers/items/sword_1handed.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    },
+    {
+     "name": "attack1",
+     "action": "1H_Melee_Attack_Slice_Diagonal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack2",
+     "action": "1H_Melee_Attack_Slice_Horizontal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack3",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack4",
+     "action": "1H_Melee_Attack_Stab",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "block",
+     "action": "Blocking",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "dodge",
+     "action": "Dodge_Backward",
+     "frames": 4,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "pickup",
+     "action": "PickUp",
+     "frames": 5,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Knight.glb",
+     "meshes": [
+      "Knight_Body",
+      "Knight_ArmLeft",
+      "Knight_ArmRight",
+      "Knight_LegLeft",
+      "Knight_LegRight",
+      "Knight_Cape"
+     ]
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ]
+  },
+  {
+   "name": "brog",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "body_prefix": "Barbarian_",
+   "visible": [
+    "1H_Axe"
+   ],
+   "hide": [
+    "Barbarian_Round_Shield"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "kostek",
+   "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+   "body_prefix": "Rogue_",
+   "visible": [
+    "Knife"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "marta",
+   "model": "assets_src/kaykit_adventurers/Mage.glb",
+   "body_prefix": "Mage_",
+   "visible": [],
+   "hide": [
+    "Mage_Hat"
+   ],
+   "tint": [
+    1.15,
+    0.85,
+    0.62
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "jagna",
+   "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+   "body_prefix": "Rogue_",
+   "visible": [
+    "Knife"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "recolor": [
+    [
+     0.2,
+     0.55,
+     -0.33,
+     1.25,
+     1.15
+    ]
+   ]
+  },
+  {
+   "name": "mila",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [
+    "Knife",
+    "Knife_Offhand"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "recolor": [
+    [
+     0.2,
+     0.55,
+     0.38,
+     0.9,
+     0.9
+    ]
+   ]
+  },
+  {
+   "name": "teo",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "body_prefix": "Barbarian_",
+   "visible": [
+    "Mug"
+   ],
+   "hide": [
+    "Barbarian_Hat",
+    "Barbarian_Round_Shield"
+   ],
+   "tint": [
+    1.12,
+    1.0,
+    0.86
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "halbor",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "body_prefix": "Knight_",
+   "visible": [
+    "2H_Sword"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "recolor": [
+    [
+     0.95,
+     1.0,
+     0.6,
+     1.0,
+     0.9
+    ],
+    [
+     0.0,
+     0.06,
+     0.6,
+     1.0,
+     0.9
+    ]
+   ],
+   "hide": [
+    "Knight_Helmet"
+   ]
+  },
+  {
+   "name": "kamien",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "body_prefix": "Barbarian_",
+   "visible": [
+    "1H_Axe",
+    "Barbarian_Round_Shield"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Barbarian_Body",
+    "Barbarian_ArmLeft",
+    "Barbarian_ArmRight",
+    "Barbarian_LegLeft",
+    "Barbarian_LegRight",
+    "Barbarian_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Knight.glb",
+     "meshes": [
+      "Knight_Body",
+      "Knight_ArmLeft",
+      "Knight_ArmRight",
+      "Knight_LegLeft",
+      "Knight_LegRight",
+      "Knight_Cape"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bodo",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "body_prefix": "Barbarian_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Barbarian_Body",
+    "Barbarian_ArmLeft",
+    "Barbarian_ArmRight",
+    "Barbarian_LegLeft",
+    "Barbarian_LegRight",
+    "Barbarian_Cape",
+    "Barbarian_Hat",
+    "Barbarian_Round_Shield"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Mage.glb",
+     "meshes": [
+      "Mage_Body",
+      "Mage_ArmLeft",
+      "Mage_ArmRight",
+      "Mage_LegLeft",
+      "Mage_LegRight",
+      "Mage_Cape"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     -0.55,
+     0.6,
+     0.9
+    ]
+   ]
+  },
+  {
+   "name": "hela",
+   "model": "assets_src/kaykit_adventurers/Mage.glb",
+   "body_prefix": "Mage_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Mage_Hat"
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     -0.38,
+     0.9,
+     1.15
+    ]
+   ]
+  },
+  {
+   "name": "tobiasz",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "body_prefix": "Barbarian_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Barbarian_Body",
+    "Barbarian_ArmLeft",
+    "Barbarian_ArmRight",
+    "Barbarian_LegLeft",
+    "Barbarian_LegRight",
+    "Barbarian_Cape",
+    "Barbarian_Hat",
+    "Barbarian_Round_Shield"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Mage.glb",
+     "meshes": [
+      "Mage_Body",
+      "Mage_ArmLeft",
+      "Mage_ArmRight",
+      "Mage_LegLeft",
+      "Mage_LegRight",
+      "Mage_Cape"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     0.0,
+     0.15,
+     1.05
+    ]
+   ]
+  },
+  {
+   "name": "lucek",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [
+    "Mug"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+     "meshes": [
+      "Barbarian_Body",
+      "Barbarian_ArmLeft",
+      "Barbarian_ArmRight",
+      "Barbarian_LegLeft",
+      "Barbarian_LegRight",
+      "Barbarian_Cape",
+      "Mug"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.2,
+     0.55,
+     0.12,
+     0.6,
+     0.85
+    ]
+   ]
+  },
+  {
+   "name": "wit_rags_u",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    }
+   ],
+   "hide": [
+    "Rogue_Cape"
+   ]
+  },
+  {
+   "name": "wit_wrecker_u",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    }
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+     "meshes": [
+      "Barbarian_Body",
+      "Barbarian_ArmLeft",
+      "Barbarian_ArmRight",
+      "Barbarian_LegLeft",
+      "Barbarian_LegRight",
+      "Barbarian_Cape"
+     ]
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ]
+  },
+  {
+   "name": "wit_guard_u",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    }
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Knight.glb",
+     "meshes": [
+      "Knight_Body",
+      "Knight_ArmLeft",
+      "Knight_ArmRight",
+      "Knight_LegLeft",
+      "Knight_LegRight",
+      "Knight_Cape"
+     ]
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ]
+  },
+  {
+   "name": "crab",
+   "creature": "crab",
+   "scale": 0.72,
+   "canvas": [
+    96,
+    80
+   ],
+   "foot_y": 46,
+   "anims": [
+    {
+     "name": "idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "frames": 6,
+     "fps": 12,
+     "loop": true
+    },
+    {
+     "name": "warn",
+     "frames": 4,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "oskolm",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "body_prefix": "Barbarian_",
+   "visible": [],
+   "hide": [
+    "Barbarian_Body",
+    "Barbarian_ArmLeft",
+    "Barbarian_ArmRight",
+    "Barbarian_LegLeft",
+    "Barbarian_LegRight",
+    "Barbarian_Cape",
+    "Barbarian_Round_Shield"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Mage.glb",
+     "meshes": [
+      "Mage_Body",
+      "Mage_ArmLeft",
+      "Mage_ArmRight",
+      "Mage_LegLeft",
+      "Mage_LegRight",
+      "Mage_Cape",
+      "2H_Staff"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     -0.3,
+     0.7,
+     0.9
+    ]
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "tarn",
+   "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+   "body_prefix": "Rogue_",
+   "visible": [
+    "2H_Crossbow"
+   ],
+   "recolor": [
+    [
+     0.2,
+     0.55,
+     -0.18,
+     0.7,
+     0.8
+    ]
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "ivi",
+   "model": "assets_src/kaykit_adventurers/Mage.glb",
+   "body_prefix": "Mage_",
+   "visible": [],
+   "hide": [
+    "Mage_Hat"
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     -0.17,
+     0.75,
+     1.35
+    ]
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "wit_mist",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_adventurers/items/sword_1handed.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    },
+    {
+     "name": "attack1",
+     "action": "1H_Melee_Attack_Slice_Diagonal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack2",
+     "action": "1H_Melee_Attack_Slice_Horizontal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack3",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack4",
+     "action": "1H_Melee_Attack_Stab",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "block",
+     "action": "Blocking",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "dodge",
+     "action": "Dodge_Backward",
+     "frames": 4,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "pickup",
+     "action": "PickUp",
+     "frames": 5,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Mage.glb",
+     "meshes": [
+      "Mage_Body",
+      "Mage_ArmLeft",
+      "Mage_ArmRight",
+      "Mage_LegLeft",
+      "Mage_LegRight",
+      "Mage_Cape"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     -0.27,
+     0.45,
+     1.45
+    ]
+   ]
+  },
+  {
+   "name": "wit_mist_u",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Mage.glb",
+     "meshes": [
+      "Mage_Body",
+      "Mage_ArmLeft",
+      "Mage_ArmRight",
+      "Mage_LegLeft",
+      "Mage_LegRight",
+      "Mage_Cape"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.6,
+     0.85,
+     -0.27,
+     0.45,
+     1.45
+    ]
+   ]
+  },
+  {
+   "name": "skeleton_captain",
+   "model": "assets_src/kaykit_skeletons/Skeleton_Warrior.glb",
+   "body_prefix": "Skeleton_Warrior_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_skeletons/weapons/Skeleton_Axe.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    184,
+    156
+   ],
+   "foot_y": 98,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle_Combat",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_D_Skeletons",
+     "frames": 8,
+     "fps": 9,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_C_Skeletons",
+     "frames": 7,
+     "fps": 10,
+     "loop": false
+    }
+   ],
+   "scale": 1.22,
+   "recolor": [
+    [
+     0.0,
+     0.12,
+     0.04,
+     1.4,
+     1.2
+    ],
+    [
+     0.9,
+     1.0,
+     0.1,
+     1.3,
+     1.2
+    ]
+   ]
+  },
+  {
+   "name": "kleszcz",
+   "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Knight.glb",
+     "meshes": [
+      "Knight_Body",
+      "Knight_ArmLeft",
+      "Knight_ArmRight",
+      "Knight_LegLeft",
+      "Knight_LegRight"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.2,
+     0.55,
+     0.0,
+     0.15,
+     0.55
+    ]
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "action": "Sit_Floor_Idle",
+     "frames": 4,
+     "fps": 3,
+     "loop": true
+    },
+    {
+     "name": "sleep",
+     "action": "Lie_Idle",
+     "frames": 2,
+     "fps": 2,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "knocked",
+     "action": "Death_B",
+     "frames": 5,
+     "fps": 9,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "wit_crab",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_adventurers/items/sword_1handed.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    },
+    {
+     "name": "attack1",
+     "action": "1H_Melee_Attack_Slice_Diagonal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack2",
+     "action": "1H_Melee_Attack_Slice_Horizontal",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack3",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "attack4",
+     "action": "1H_Melee_Attack_Stab",
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    },
+    {
+     "name": "block",
+     "action": "Blocking",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "dodge",
+     "action": "Dodge_Backward",
+     "frames": 4,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "pickup",
+     "action": "PickUp",
+     "frames": 5,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+     "meshes": [
+      "Barbarian_Body",
+      "Barbarian_ArmLeft",
+      "Barbarian_ArmRight",
+      "Barbarian_LegLeft",
+      "Barbarian_LegRight",
+      "Barbarian_Cape"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.02,
+     0.16,
+     -0.06,
+     1.6,
+     1.05,
+     "barbarian"
+    ]
+   ]
+  },
+  {
+   "name": "wit_crab_u",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 11,
+     "loop": true
+    }
+   ],
+   "hide": [
+    "Rogue_Body",
+    "Rogue_ArmLeft",
+    "Rogue_ArmRight",
+    "Rogue_LegLeft",
+    "Rogue_LegRight",
+    "Rogue_Cape"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+     "meshes": [
+      "Barbarian_Body",
+      "Barbarian_ArmLeft",
+      "Barbarian_ArmRight",
+      "Barbarian_LegLeft",
+      "Barbarian_LegRight",
+      "Barbarian_Cape"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.02,
+     0.16,
+     -0.06,
+     1.6,
+     1.05,
+     "barbarian"
+    ]
+   ]
+  },
+  {
+   "name": "skeleton_armored",
+   "model": "assets_src/kaykit_skeletons/Skeleton_Warrior.glb",
+   "body_prefix": "Skeleton_Warrior_",
+   "visible": [],
+   "attach": [
+    {
+     "model": "assets_src/kaykit_skeletons/weapons/Skeleton_Blade.gltf",
+     "bone": "handslot.r"
+    }
+   ],
+   "canvas": [
+    136,
+    128
+   ],
+   "foot_y": 90,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle_Combat",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_D_Skeletons",
+     "frames": 8,
+     "fps": 9,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_C_Skeletons",
+     "frames": 7,
+     "fps": 10,
+     "loop": false
+    }
+   ],
+   "hide": [
+    "Skeleton_Warrior_Body",
+    "Skeleton_Warrior_Cloak",
+    "Skeleton_Warrior_Helmet"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Knight.glb",
+     "meshes": [
+      "Knight_Body",
+      "Knight_Helmet",
+      "Rectangle_Shield"
+     ]
+    }
+   ],
+   "recolor": [
+    [
+     0.5,
+     0.75,
+     -0.13,
+     0.95,
+     0.8,
+     "knight"
+    ],
+    [
+     0.07,
+     0.19,
+     -0.05,
+     1.2,
+     0.7,
+     "knight"
+    ]
+   ],
+   "tint": [
+    0.8,
+    1.0,
+    0.9
+   ],
+   "scale": 1.08
+  },
+  {
+   "name": "stone_guardian",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "body_prefix": "Knight_",
+   "visible": [
+    "2H_Sword"
+   ],
+   "canvas": [
+    224,
+    168
+   ],
+   "foot_y": 112,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "2H_Melee_Idle",
+     "frames": 4,
+     "fps": 4,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 7,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "2H_Melee_Attack_Chop",
+     "frames": 7,
+     "fps": 9,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 7,
+     "fps": 8,
+     "loop": false
+    }
+   ],
+   "scale": 1.5,
+   "recolor": [
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.12,
+     0.72
+    ]
+   ],
+   "tint": [
+    0.86,
+    0.96,
+    1.04
+   ]
+  },
+  {
+   "name": "builder",
+   "model": "assets_src/kaykit_adventurers/Mage.glb",
+   "body_prefix": "Mage_",
+   "visible": [
+    "2H_Staff"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "work",
+     "action": "Interact",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    }
+   ],
+   "scale": 1.12,
+   "recolor": [
+    [
+     0.0,
+     1.0,
+     0.42,
+     0.35,
+     1.3
+    ]
+   ],
+   "tint": [
+    0.8,
+    0.95,
+    1.1
+   ],
+   "hide": [
+    "Mage_Hat",
+    "Mage_Head"
+   ],
+   "parts": [
+    {
+     "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+     "meshes": [
+      "Rogue_Head_Hooded"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "royal_marine",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "body_prefix": "Knight_",
+   "visible": [
+    "1H_Sword",
+    "Rectangle_Shield"
+   ],
+   "canvas": [
+    128,
+    120
+   ],
+   "foot_y": 84,
+   "anims": [
+    {
+     "name": "idle",
+     "action": "Idle",
+     "frames": 4,
+     "fps": 5,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "action": "Walking_A",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "action": "1H_Melee_Attack_Chop",
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "action": "Hit_A",
+     "frames": 3,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "action": "Death_A",
+     "frames": 7,
+     "fps": 10,
+     "loop": false
+    }
+   ],
+   "recolor": [
+    [
+     0.9,
+     1.0,
+     -0.3,
+     1.1,
+     0.9
+    ],
+    [
+     0.0,
+     0.035,
+     0.62,
+     1.1,
+     0.85
+    ],
+    [
+     0.09,
+     0.2,
+     0.0,
+     1.3,
+     1.1
+    ]
+   ]
+  }
+ ],
+ "props": [
+  {
+   "name": "tree_round_1",
+   "procedural": "tree_round",
+   "seed": 1,
+   "scale": 1.35
+  },
+  {
+   "name": "tree_round_2",
+   "procedural": "tree_round",
+   "seed": 7,
+   "scale": 1.45
+  },
+  {
+   "name": "tree_round_3",
+   "procedural": "tree_round",
+   "seed": 12,
+   "scale": 1.25
+  },
+  {
+   "name": "pine_1",
+   "procedural": "pine",
+   "seed": 3,
+   "scale": 1.4
+  },
+  {
+   "name": "bush_1",
+   "procedural": "bush",
+   "seed": 5,
+   "scale": 1.4
+  },
+  {
+   "name": "bush_2",
+   "procedural": "bush",
+   "seed": 9,
+   "scale": 1.2
+  },
+  {
+   "name": "house_a",
+   "model": "assets_src/kaykit_medieval/building_home_A_blue.gltf",
+   "scale": 5.5
+  },
+  {
+   "name": "house_b",
+   "model": "assets_src/kaykit_medieval/building_home_B_red.gltf",
+   "scale": 5.5
+  },
+  {
+   "name": "well",
+   "model": "assets_src/kaykit_medieval/building_well_blue.gltf",
+   "scale": 4.5
+  },
+  {
+   "name": "rock_a",
+   "model": "assets_src/kaykit_medieval/rock_single_A.gltf",
+   "scale": 4
+  },
+  {
+   "name": "rock_c",
+   "model": "assets_src/kaykit_medieval/rock_single_C.gltf",
+   "scale": 4
+  },
+  {
+   "name": "rock_e",
+   "model": "assets_src/kaykit_medieval/rock_single_E.gltf",
+   "scale": 4
+  },
+  {
+   "name": "barrel",
+   "model": "assets_src/kaykit_medieval/barrel.gltf",
+   "scale": 5
+  },
+  {
+   "name": "crate",
+   "model": "assets_src/kaykit_medieval/crate_A_big.gltf",
+   "scale": 5
+  },
+  {
+   "name": "bucket",
+   "model": "assets_src/kaykit_medieval/bucket_water.gltf",
+   "scale": 5
+  },
+  {
+   "name": "fence",
+   "model": "assets_src/kaykit_medieval/fence_wood_straight.gltf",
+   "scale": 1.39,
+   "rot": 90
+  },
+  {
+   "name": "chest",
+   "model": "assets_src/kaykit_dungeon/chest.glb",
+   "scale": 0.85
+  },
+  {
+   "name": "chest_open",
+   "model": "assets_src/kaykit_dungeon/chest.glb",
+   "scale": 0.85,
+   "pose": {
+    "chest_lid": [
+     -105,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cialo_poszukiwacza",
+   "model": "assets_src/kaykit_adventurers/Rogue_Hooded.glb",
+   "scale": 1.0,
+   "pose_action": "Death_B_Pose",
+   "body_prefix": "Rogue_",
+   "visible": [],
+   "rot": -60
+  },
+  {
+   "name": "campfire",
+   "procedural": "campfire",
+   "scale": 1.3
+  },
+  {
+   "name": "lantern",
+   "procedural": "lantern",
+   "scale": 1.3
+  },
+  {
+   "name": "hull_hut",
+   "procedural": "hull_hut",
+   "seed": 1,
+   "scale": 1.5
+  },
+  {
+   "name": "hull_hut_b",
+   "procedural": "hull_hut",
+   "seed": 2,
+   "scale": 1.5,
+   "rot": 90
+  },
+  {
+   "name": "wreck",
+   "procedural": "wreck",
+   "seed": 3,
+   "scale": 1.6,
+   "rot": -25
+  },
+  {
+   "name": "rowboat",
+   "procedural": "rowboat",
+   "seed": 4,
+   "scale": 1.4,
+   "rot": 15
+  },
+  {
+   "name": "pier",
+   "procedural": "pier",
+   "seed": 5,
+   "scale": 1.13
+  },
+  {
+   "name": "mast_flag",
+   "procedural": "mast_flag",
+   "seed": 6,
+   "scale": 1.3
+  },
+  {
+   "name": "net_rack",
+   "procedural": "net_rack",
+   "seed": 7,
+   "scale": 1.3
+  },
+  {
+   "name": "driftwood",
+   "procedural": "driftwood",
+   "seed": 8,
+   "scale": 1.2
+  },
+  {
+   "name": "castle",
+   "model": "assets_src/kaykit_medieval/building_castle_blue.gltf",
+   "scale": 3.6
+  },
+  {
+   "name": "lighthouse",
+   "model": "assets_src/kaykit_medieval/building_tower_B_blue.gltf",
+   "scale": 5.0
+  },
+  {
+   "name": "tower_small",
+   "model": "assets_src/kaykit_medieval/building_tower_A_blue.gltf",
+   "scale": 4.0
+  },
+  {
+   "name": "barracks",
+   "model": "assets_src/kaykit_medieval/building_barracks_blue.gltf",
+   "scale": 4.6
+  },
+  {
+   "name": "wall",
+   "model": "assets_src/kaykit_medieval/wall_straight.gltf",
+   "scale": 1.6
+  },
+  {
+   "name": "wall_v",
+   "model": "assets_src/kaykit_medieval/wall_straight.gltf",
+   "scale": 1.6,
+   "rot": 90
+  },
+  {
+   "name": "wall_gate",
+   "model": "assets_src/kaykit_medieval/wall_straight_gate.gltf",
+   "scale": 1.6
+  },
+  {
+   "name": "f_table",
+   "model": "assets_src/kaykit_furniture/table_medium.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_table_long",
+   "model": "assets_src/kaykit_furniture/table_medium_long.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_stool",
+   "model": "assets_src/kaykit_furniture/chair_stool_wood.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_chair",
+   "model": "assets_src/kaykit_furniture/chair_A_wood.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_bed",
+   "model": "assets_src/kaykit_furniture/bed_single_A.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_bed_double",
+   "model": "assets_src/kaykit_furniture/bed_double_A.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_shelf",
+   "model": "assets_src/kaykit_furniture/shelf_B_large_decorated.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_shelf_small",
+   "model": "assets_src/kaykit_furniture/shelf_A_small.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_cabinet",
+   "model": "assets_src/kaykit_furniture/cabinet_medium.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_rug",
+   "model": "assets_src/kaykit_furniture/rug_rectangle_A.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_rug_oval",
+   "model": "assets_src/kaykit_furniture/rug_oval_A.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_books",
+   "model": "assets_src/kaykit_furniture/book_set.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "f_candle",
+   "model": "assets_src/kaykit_furniture/lamp_table.gltf",
+   "scale": 0.8
+  },
+  {
+   "name": "grobla",
+   "procedural": "grobla",
+   "seed": 3,
+   "scale": 1.25
+  },
+  {
+   "name": "fireplace",
+   "procedural": "fireplace",
+   "seed": 1,
+   "scale": 1.3
+  },
+  {
+   "name": "cialo_straznika",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "scale": 1.0,
+   "pose_action": "Death_B_Pose",
+   "body_prefix": "Knight_",
+   "visible": [],
+   "rot": 40
+  },
+  {
+   "name": "alchemy_table",
+   "procedural": "alchemy",
+   "seed": 2,
+   "scale": 1.15
+  },
+  {
+   "name": "menhir",
+   "procedural": "menhir",
+   "seed": 1,
+   "scale": 1.2
+  },
+  {
+   "name": "menhir_b",
+   "procedural": "menhir",
+   "seed": 5,
+   "scale": 1.05
+  },
+  {
+   "name": "ziemianka",
+   "procedural": "ziemianka",
+   "seed": 1,
+   "scale": 1.35
+  },
+  {
+   "name": "bone_arch",
+   "procedural": "bone_arch",
+   "seed": 1,
+   "scale": 1.3
+  },
+  {
+   "name": "anvil",
+   "procedural": "anvil",
+   "seed": 1,
+   "scale": 1.2
+  },
+  {
+   "name": "royal_flag",
+   "procedural": "royal_flag",
+   "seed": 1,
+   "scale": 1.3
+  },
+  {
+   "name": "wreck_royal",
+   "procedural": "wreck",
+   "seed": 9,
+   "scale": 1.8,
+   "rot": 35
+  },
+  {
+   "name": "whale_bones",
+   "procedural": "whale_bones",
+   "seed": 5,
+   "scale": 1.25,
+   "rot": 25
+  },
+  {
+   "name": "stone_stairs",
+   "procedural": "stone_stairs",
+   "seed": 2,
+   "scale": 1.15
+  },
+  {
+   "name": "bone_boat",
+   "procedural": "bone_boat",
+   "seed": 3,
+   "scale": 1.35,
+   "rot": 20
+  },
+  {
+   "name": "tide_sign",
+   "procedural": "tide_sign",
+   "seed": 1,
+   "scale": 1.15
+  },
+  {
+   "name": "dovecote",
+   "procedural": "dovecote",
+   "seed": 1,
+   "scale": 1.1
+  },
+  {
+   "name": "skin_map",
+   "procedural": "skin_map",
+   "seed": 1,
+   "scale": 1.0
+  },
+  {
+   "name": "heart_of_tides",
+   "procedural": "heart_of_tides",
+   "seed": 1,
+   "scale": 1.25
+  },
+  {
+   "name": "ruin_column",
+   "procedural": "ruin_column",
+   "seed": 3,
+   "scale": 1.0
+  },
+  {
+   "name": "ruin_column_b",
+   "procedural": "ruin_column",
+   "seed": 8,
+   "scale": 1.0
+  },
+  {
+   "name": "royal_ship",
+   "procedural": "royal_ship",
+   "seed": 4,
+   "scale": 0.95,
+   "rot": -12
+  },
+  {
+   "name": "royal_flagship",
+   "procedural": "royal_flagship",
+   "seed": 4,
+   "scale": 1.0,
+   "rot": -12
+  },
+  {
+   "name": "royal_flagship_burnt",
+   "procedural": "royal_flagship_burnt",
+   "seed": 4,
+   "scale": 1.0,
+   "rot": -12
+  },
+  {
+   "name": "powder_kegs",
+   "procedural": "powder_kegs",
+   "seed": 1,
+   "scale": 0.85
+  },
+  {
+   "name": "lodka",
+   "procedural": "rowboat",
+   "seed": 2,
+   "scale": 1.0,
+   "rot": 30
+  }
+ ],
+ "icons": [
+  {
+   "name": "bursztyn",
+   "procedural": "amber",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "name": "zardzewialy_kord",
+   "model": "assets_src/kaykit_adventurers/items/dagger.gltf",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "topor_wrakarza",
+   "model": "assets_src/kaykit_adventurers/items/axe_1handed.gltf",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "miecz_straznika",
+   "model": "assets_src/kaykit_adventurers/items/sword_1handed.gltf",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "lachmany_wygnanca",
+   "model": "assets_src/kaykit_adventurers/Rogue.glb",
+   "meshes": [
+    "Rogue_Body"
+   ],
+   "elev": 10
+  },
+  {
+   "name": "kurtka_wrakarza",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "meshes": [
+    "Barbarian_Body"
+   ],
+   "elev": 10
+  },
+  {
+   "name": "pancerz_straznika",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "meshes": [
+    "Knight_Body"
+   ],
+   "elev": 10
+  },
+  {
+   "name": "pierscien_mgly",
+   "procedural": "ring",
+   "color": [
+    0.35,
+    0.65,
+    0.95
+   ]
+  },
+  {
+   "name": "suszona_ryba",
+   "procedural": "fish",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "elev": 15
+  },
+  {
+   "name": "napar_z_mchu",
+   "procedural": "potion",
+   "color": [
+    0.3,
+    0.72,
+    0.25
+   ]
+  },
+  {
+   "name": "esencja_plywow",
+   "procedural": "potion",
+   "color": [
+    0.2,
+    0.5,
+    0.95
+   ]
+  },
+  {
+   "name": "kosc_topielca",
+   "procedural": "bone",
+   "rot": [
+    0,
+    -35,
+    0
+   ],
+   "elev": 15
+  },
+  {
+   "name": "list_seweryna",
+   "procedural": "letter",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "ziele_mgly",
+   "procedural": "herb",
+   "color": [
+    0.72,
+    0.82,
+    0.98
+   ],
+   "elev": 20
+  },
+  {
+   "name": "kartka_z_dziennika",
+   "procedural": "page",
+   "elev": 5
+  },
+  {
+   "name": "klucz_poszukiwacza",
+   "model": "assets_src/kaykit_dungeon/key.gltf.glb",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "siec_marty",
+   "procedural": "net",
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "kufer_kapitana",
+   "model": "assets_src/kaykit_dungeon/chest.glb",
+   "rot": [
+    0,
+    0,
+    25
+   ],
+   "elev": 25
+  },
+  {
+   "name": "paczka_mili",
+   "procedural": "package",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "elev": 25
+  },
+  {
+   "name": "czarna_sol",
+   "procedural": "salt",
+   "elev": 25
+  },
+  {
+   "name": "mapa_plywow",
+   "procedural": "map",
+   "elev": 5
+  },
+  {
+   "name": "wytrych",
+   "procedural": "lockpick",
+   "rot": [
+    0,
+    -40,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "medalion_orda",
+   "procedural": "medallion",
+   "elev": 5
+  },
+  {
+   "name": "mieso_kraba",
+   "procedural": "crab_meat",
+   "elev": 15
+  },
+  {
+   "name": "skorupa_kraba",
+   "procedural": "shell",
+   "rot": [
+    30,
+    0,
+    15
+   ],
+   "elev": 25
+  },
+  {
+   "name": "pieczony_krab",
+   "procedural": "crab",
+   "color": [
+    0.85,
+    0.34,
+    0.1
+   ],
+   "elev": 15
+  },
+  {
+   "name": "spiewajacy_kamien",
+   "procedural": "singing_stone",
+   "elev": 20
+  },
+  {
+   "name": "plaszcz_mgiel",
+   "model": "assets_src/kaykit_adventurers/Mage.glb",
+   "meshes": [
+    "Mage_Body"
+   ],
+   "elev": 10
+  },
+  {
+   "name": "pieczec_seweryna",
+   "procedural": "letter_royal",
+   "rot": [
+    0,
+    -10,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "pancerz_krabi",
+   "model": "assets_src/kaykit_adventurers/Barbarian.glb",
+   "meshes": [
+    "Barbarian_Body"
+   ],
+   "elev": 10,
+   "recolor": [
+    [
+     0.02,
+     0.16,
+     -0.06,
+     1.6,
+     1.05,
+     "barbarian"
+    ]
+   ]
+  },
+  {
+   "name": "zebro_wieloryba",
+   "procedural": "rib",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "elev": 15
+  },
+  {
+   "name": "smola",
+   "procedural": "tar",
+   "elev": 25
+  },
+  {
+   "name": "zagiel_czapli",
+   "procedural": "sail",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "elev": 30
+  },
+  {
+   "name": "zab_oddechu",
+   "procedural": "tooth",
+   "elev": 5
+  },
+  {
+   "name": "napiersnik_z_herbem",
+   "model": "assets_src/kaykit_adventurers/Knight.glb",
+   "meshes": [
+    "Knight_Body"
+   ],
+   "elev": 10,
+   "recolor": [
+    [
+     0.5,
+     0.75,
+     -0.1,
+     0.55,
+     0.75,
+     "knight"
+    ],
+    [
+     0.07,
+     0.19,
+     -0.05,
+     1.2,
+     0.7,
+     "knight"
+    ]
+   ]
+  },
+  {
+   "name": "miecz_grobli",
+   "model": "assets_src/kaykit_adventurers/items/sword_2handed.gltf",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "kordelas",
+   "model": "assets_src/kaykit_skeletons/weapons/Skeleton_Blade.gltf",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "list_do_s",
+   "procedural": "letter",
+   "rot": [
+    0,
+    -8,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "skrzynka_z_pieczecia",
+   "procedural": "sealed_box",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "elev": 20
+  },
+  {
+   "name": "skrzynka_zlamana",
+   "procedural": "sealed_box",
+   "broken": true,
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "elev": 20
+  },
+  {
+   "name": "rozkaz_seweryna",
+   "procedural": "letter_royal",
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "rozkaz_seweryna_b",
+   "procedural": "letter_royal",
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "odpis_rozkazu",
+   "procedural": "letter",
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "odpis_rozkazu_b",
+   "procedural": "letter",
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "mapa_raf_skora",
+   "procedural": "skin_map",
+   "elev": 5
+  },
+  {
+   "name": "kopia_mapy_raf",
+   "procedural": "map",
+   "elev": 5
+  },
+  {
+   "name": "sygnet_dziesietnika",
+   "procedural": "ring",
+   "color": [
+    0.7,
+    0.15,
+    0.12
+   ]
+  },
+  {
+   "name": "pierscien_sternika",
+   "procedural": "ring",
+   "color": [
+    0.15,
+    0.6,
+    0.55
+   ]
+  },
+  {
+   "name": "luska_glebi",
+   "procedural": "ring",
+   "color": [
+    0.5,
+    0.85,
+    0.6
+   ]
+  },
+  {
+   "name": "tablica_budowniczych",
+   "procedural": "stone_tablet",
+   "elev": 10
+  },
+  {
+   "name": "oko_straznika",
+   "procedural": "stone_eye",
+   "elev": 5
+  },
+  {
+   "name": "list_zelazny",
+   "procedural": "letter",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "klin_grobli",
+   "procedural": "stone_tablet",
+   "elev": 30,
+   "rot": [
+    0,
+    0,
+    35
+   ]
+  },
+  {
+   "name": "roza_raf",
+   "procedural": "bone_rose",
+   "elev": 5
+  },
+  {
+   "name": "kamien_piesni",
+   "procedural": "singing_stone",
+   "elev": 10
+  },
+  {
+   "name": "klucz_plywow",
+   "procedural": "tide_key",
+   "elev": 10
+  },
+  {
+   "name": "rozkaz_mistrz",
+   "procedural": "letter_royal",
+   "rot": [
+    0,
+    -12,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "grog",
+   "procedural": "tankard",
+   "elev": 25
+  },
+  {
+   "name": "gulasz_rybny",
+   "procedural": "stew",
+   "elev": 30
+  },
+  {
+   "name": "przybory_kartografa",
+   "procedural": "mapping_tools",
+   "elev": 5
+  },
+  {
+   "name": "kiel_mgly",
+   "procedural": "fang",
+   "rot": [
+    0,
+    -35,
+    0
+   ],
+   "elev": 10
+  },
+  {
+   "name": "cyrkiel_mistrza",
+   "procedural": "dividers",
+   "rot": [
+    0,
+    -20,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "lista_skazancow",
+   "procedural": "page",
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "zeznanie_orda",
+   "procedural": "page",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "kartka_najemnika",
+   "procedural": "letter",
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "elev": 5
+  },
+  {
+   "name": "brudnopis_h",
+   "procedural": "package",
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "elev": 35
+  },
+  {
+   "name": "obraczka_josta",
+   "procedural": "ring",
+   "color": [
+    0.9,
+    0.68,
+    0.2
+   ]
+  },
+  {
+   "name": "harpun_josta",
+   "procedural": "harpoon",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "elev": 10
+  }
+ ]
+}
