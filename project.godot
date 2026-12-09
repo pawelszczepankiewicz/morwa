@@ -1,0 +1,41 @@
+; Engine configuration file.
+
+config_version=5
+
+[application]
+
+config/name="Morwa"
+config/version="0.9.0-beta.3"
+config/description="Pixel-artowe RPG o wyspie, Wielkim Odpływie i kartografie, który nie zabił swojego mistrza."
+config/icon="res://icon.png"
+run/main_scene="res://scenes/world.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+Game="*res://scripts/game.gd"
+Data="*res://scripts/data.gd"
+Audio="*res://scripts/audio.gd"
+State="*res://scripts/state.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/max_log_files=10
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.16, 0.26, 0.15, 1)
