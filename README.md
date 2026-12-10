@@ -3,9 +3,18 @@
 Wygnaniec na wyspie, z której nie da się uciec – poza Wielkim Odpływem raz na siedem lat.
 Świat, frakcje, fabuła i zasady: **[docs/GDD.md](docs/GDD.md)**.
 
-![wyspa](docs/mapa.png)
-![dialog](docs/dialog.png)
-![ekwipunek](docs/ekwipunek.png)
+![Wyspa Morwa: Przystań, Kamienne Kręgi, Zatoka Wraków, Wieża Odpływu i Łachy](docs/mapa.png)
+
+<p>
+<img src="docs/przystan.png" width="49%" alt="Przystań wieczorem, ludzie przy ognisku">
+<img src="docs/zatoka.png" width="49%" alt="Zatoka Wraków">
+<img src="docs/kregi.png" width="49%" alt="Kamienne Kręgi, obóz Ludu Mgieł">
+<img src="docs/walka.png" width="49%" alt="Walka z topielcem na Łachach">
+<img src="docs/dialog.png" width="49%" alt="Rozmowa z handlarzem">
+<img src="docs/handel.png" width="49%" alt="Handel">
+<img src="docs/ekwipunek.png" width="49%" alt="Ekwipunek">
+<img src="docs/postac.png" width="49%" alt="Karta postaci: co daje każda cecha">
+</p>
 
 ## Uruchomienie
 ```bash
@@ -128,6 +137,7 @@ Przebudowa wszystkiego (ok. 40 s): `tools/build_all.sh`
 Testy logiki (zadania, łupy, handel, nauka, zapis): 
 `Godot --path . -- --capture=/tmp/x.png --scenario=selftest` (także `savetest`, `explore`, `livetest`, `schedule`, `tidetest`, `baytest`, `doortest`, `heisttest`, `guardtest`, `defensetest`, `reacttest`, `ecotest`, `crafttest`, `misttest`, `maptest`, `chaptertest`, `factiontest`, `signtest`, `trespasstest`, `voicetest`, `pigeontest`, `ch3test`, `ch4test`, `ch5test`, `ch6test`, `menutest`).
 Wygodniej: `tools/run_test.sh <scenariusz>` (z limitem czasu), a wszystkie naraz z podsumowaniem: `tools/run_all_tests.sh` (ok. 10 min).
+Zrzuty ekranu do tego pliku: `tools/run_test.sh readme` (w oknie, nie `--headless`), potem `tools/build/test_readme_*.png` → `docs/`.
 Robot przechodzący całą fabułę jednej frakcji jak gracz: `tools/run_test.sh play_straznicy 2400` (też `play_wrakarze`, `play_mgla`);
 pomiar trudności walk: `tools/run_test.sh duels 600`.
 

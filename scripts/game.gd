@@ -2221,6 +2221,90 @@ func _capture(path: String) -> void:
 					if not p.is_in_group("npcs") and p.can_interact() and p.is_visible_in_tree() and not near.call(p.global_position, player.INTERACT_RANGE - 4.0):
 						lost.append(p.name)
 				ok.call("%s: all on foot (%d steps, %d places) %s" % [level, seen.size(), lv._spots.size(), ", ".join(lost)], lost.is_empty() and seen.size() > 200)
+		"readme":
+			# pictures for README.md (tools/build/test_readme_*.png): no banners, hints or news over the game
+			var ui: Node = t.get_first_node_in_group("ui")
+			var shot := func(name: String) -> void:
+				for c in ui._notes.get_children() + ui._journal.get_children():
+					c.free()
+				for l in [ui._banner, ui._banner_sub, ui._region, ui._hint]:
+					l.visible = false
+				ui._prompt.text = ""
+				if name != "walka":
+					ui._target_box.visible = false
+				ui.set_process(false)
+				await t.process_frame
+				await t.process_frame
+				await t.process_frame
+				get_viewport().get_texture().get_image().save_png(path.replace(".png", "_%s.png" % name))
+				ui.set_process(true)
+				print("README shot %s" % name)
+			var place := func(hour: float, at: Vector2) -> void:
+				State.time = 1440.0 + hour * 60.0
+				State.time_skipped.emit()
+				player = t.get_first_node_in_group("player")
+				player.global_position = at
+				player.get_node("Camera2D").reset_smoothing()
+			var world: Node = t.get_first_node_in_group("world")
+			for e in t.get_nodes_in_group("enemies"):
+				if e.global_position.y < 40 * 32:
+					e.queue_free()                       # nobody comes running into the village pictures
+			place.call(20.6, world.spot("campfire") + Vector2(-20, 44))
+			await t.create_timer(2.5).timeout
+			await shot.call("przystan")
+			place.call(10.5, world.spot("bay_fire") + Vector2(-40, 26))
+			await t.create_timer(2.0).timeout
+			await shot.call("zatoka")
+			place.call(9.5, world.spot("mgla_fire_f") + Vector2(0, 40))
+			await t.create_timer(2.0).timeout
+			await shot.call("kregi")
+			# a fight on Łachy: the drowned close in and swing
+			place.call(9.0, Vector2(18.2, 46.6) * 32)
+			player.weapon_out = true
+			var foes := t.get_nodes_in_group("enemies").filter(func(e) -> bool: return e.global_position.distance_to(player.global_position) < 200.0)
+			foes.sort_custom(func(a, b) -> bool: return a.global_position.distance_to(player.global_position) < b.global_position.distance_to(player.global_position))
+			if foes.size() > 0:
+				player.global_position = foes[0].global_position + Vector2(-34, 6)
+				player.facing = "right"
+				player.get_node("Camera2D").reset_smoothing()
+			if foes.size() > 1:
+				foes[1].global_position = player.global_position + Vector2(-30, -26)
+			await t.create_timer(0.7).timeout
+			await _tap("attack")
+			await t.create_timer(0.32).timeout
+			await _tap("attack")
+			await t.create_timer(0.25).timeout
+			await shot.call("walka")
+			player.weapon_out = false
+			for n in t.get_nodes_in_group("npcs"):
+				n.calm_down()
+			State.hero.hp = State.h("hp_max")
+			# windows, in the village by day
+			place.call(11.0, world.spot("campfire") + Vector2(-20, 44))
+			State.add_item("napar_z_mchu", 2, true)
+			State.add_item("topor_wrakarza", 1, true)
+			State.add_item("kurtka_wrakarza", 1, true)
+			State.add_item("list_seweryna", 1, true)
+			State.start_quest("topielce", "Wiedząca Ilma prosi, żebym pozbył się sześciu topielców krążących wokół Przystani.")
+			State.equip("kurtka_wrakarza")
+			await t.create_timer(1.0).timeout
+			State.hero.hp = State.h("hp_max")
+			for k in [["ekwipunek", KEY_I], ["postac", KEY_C], ["dziennik", KEY_L]]:
+				await _key(k[1])
+				await t.create_timer(0.5).timeout
+				await shot.call(k[0])
+				await _key(KEY_ESCAPE)
+				await t.create_timer(0.4).timeout
+			State.set_flag("met_kostek")
+			State.start_quest("kosci", "Kostek chce pięciu kości topielca.")
+			State.add_item("kosc_topielca", 5, true)
+			ui.start_dialogue("kostek")
+			await t.create_timer(0.6).timeout
+			await shot.call("dialog")
+			ui.dialogue._finish()
+			ui.open_window("trade", "kostek")
+			await t.create_timer(0.5).timeout
+			await shot.call("handel")
 		"sleeptest", "sleep":
 			# people sleep in their beds and on their bedrolls, not beside them – and get up again. "sleep": pictures of them all
 			var ok := func(name: String, cond: bool) -> void: print("BED %s: %s" % ["OK  " if cond else "FAIL", name])
